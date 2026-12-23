@@ -1350,6 +1350,23 @@
       z-index: 1;
     }
 
+    /* Word help popup */
+    [lang="en"] { cursor: pointer; }
+    .word-tip { font-size:.85rem; font-weight:700; opacity:.85; margin-top:6px; }
+    .word-pop-back { position:fixed; inset:0; z-index:1200; background:rgba(4,8,20,.55); display:none; align-items:flex-end; justify-content:center; padding:16px; }
+    .word-pop-back.open { display:flex; }
+    .word-pop { width:100%; max-width:520px; background:var(--bg-surface); color:var(--text-primary); border:2px solid var(--accent);
+      border-radius:18px; padding:18px 20px 16px; box-shadow:0 18px 44px rgba(0,0,0,.55); margin-bottom:4vh; font-family:var(--font-sans); }
+    .word-pop-head { display:flex; align-items:center; gap:10px; }
+    .word-pop-word { font-size:1.6rem; font-weight:900; flex:1; }
+    .word-pop-x { background:none; border:none; color:inherit; font-size:1.4rem; cursor:pointer; padding:4px 8px; }
+    .word-say { border:none; border-radius:999px; padding:6px 12px; font-size:1.1rem; cursor:pointer; background:var(--accent); color:#111; }
+    .word-pop-en { font-size:1.15rem; font-weight:700; margin:10px 0 8px; line-height:1.45; }
+    .word-pop-ex { font-size:.95rem; opacity:.88; margin:0 0 12px; padding:8px 10px; border-radius:10px; background:rgba(255,255,255,.06); }
+    .word-pop-ex b { color:var(--accent); }
+    .word-pop-ko { font-size:1.15rem; font-weight:800; margin-top:8px; padding:8px 10px; border-radius:10px; background:rgba(255,201,74,.14); }
+    .word-pop-miss { font-size:1rem; margin:10px 0 4px; line-height:1.5; }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1484,6 +1501,7 @@
     <div class="modal-box" id="passageModalBox"></div>
   </div>
 
+  <script src="words.js"></script>
   <script src="units.js"></script>
   <script src="units-more.js"></script>
   <script>
@@ -1679,6 +1697,150 @@
       document.addEventListener('click', function () { plTouch(); }, true);
       plKnownDone = plDoneSet();
       if (plHasData()) plSchedule(3000);
+
+
+      /* ------------------------------------------------------------------------
+         1-C. 단어 도움말 — 영어 단어를 누르면 쉬운 영어 설명 → [한글 뜻 보기]
+         ------------------------------------------------------------------------ */
+      const PL_DICT = (function () {
+        const d = {};
+        const base = window.PL_WORDS || {};
+        Object.keys(base).forEach(function (k) { d[k.toLowerCase()] = base[k]; });
+        (Array.isArray(UNITS) ? UNITS : []).forEach(function (u) {
+          const w = u && u.words;
+          if (w && typeof w === 'object') Object.keys(w).forEach(function (k) { if (!d[k.toLowerCase()]) d[k.toLowerCase()] = w[k]; });
+        });
+        return d;
+      })();
+      const PL_SKIP = {};
+      (window.PL_SKIP_WORDS || []).forEach(function (w) { PL_SKIP[w] = true; });
+
+      function plWordCandidates(word) {
+        let w = String(word || '').toLowerCase().replace(/’/g, "'").replace(/'s$/, '');
+        const out = [w];
+        function dbl(st) { return (st.length > 2 && st[st.length - 1] === st[st.length - 2]) ? [st.slice(0, -1)] : []; }
+        const ends = function (x) { return w.length > x.length && w.slice(-x.length) === x; };
+        if (ends('ies')) out.push(w.slice(0, -3) + 'y');
+        if (ends('es')) out.push(w.slice(0, -2));
+        if (ends('s')) out.push(w.slice(0, -1));
+        if (ends('ied')) out.push(w.slice(0, -3) + 'y');
+        if (ends('ed')) out.push.apply(out, [w.slice(0, -2), w.slice(0, -1)].concat(dbl(w.slice(0, -2))));
+        if (ends('ing')) out.push.apply(out, [w.slice(0, -3), w.slice(0, -3) + 'e'].concat(dbl(w.slice(0, -3))));
+        if (ends('est')) out.push.apply(out, [w.slice(0, -3), w.slice(0, -2)].concat(dbl(w.slice(0, -3))));
+        if (ends('ier')) out.push(w.slice(0, -3) + 'y');
+        if (ends('iest')) out.push(w.slice(0, -4) + 'y');
+        if (ends('er')) out.push.apply(out, [w.slice(0, -2), w.slice(0, -1)].concat(dbl(w.slice(0, -2))));
+        if (ends('ly')) out.push(w.slice(0, -2));
+        return out;
+      }
+      function plLookupWord(word) {
+        const c = plWordCandidates(word);
+        for (let i = 0; i < c.length; i++) { if (PL_DICT[c[i]]) return { key: c[i], entry: PL_DICT[c[i]] }; }
+        for (let i = 0; i < c.length; i++) { if (PL_SKIP[c[i]]) return { key: c[i], skip: true }; }
+        return null;
+      }
+      function plSay(text) {
+        try {
+          if (!window.speechSynthesis) return;
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'en-US'; u.rate = 0.85;
+          window.speechSynthesis.speak(u);
+        } catch (e) { /* ignore */ }
+      }
+      function plCloseWord() {
+        const b = document.getElementById('wordPopBack');
+        if (b) b.classList.remove('open');
+      }
+      function plShowWord(word, sentence) {
+        word = String(word || '').replace(/^[^A-Za-z]+|[^A-Za-z']+$/g, '');
+        if (!word || word.length < 2) return;
+        const hit = plLookupWord(word);
+        if (hit && hit.skip) return;
+        let back = document.getElementById('wordPopBack');
+        if (!back) {
+          back = document.createElement('div');
+          back.id = 'wordPopBack';
+          back.className = 'word-pop-back';
+          back.addEventListener('click', function (e) { if (e.target === back) plCloseWord(); });
+          document.body.appendChild(back);
+        }
+        let exHtml = '';
+        if (sentence) {
+          const safe = esc(String(sentence).trim());
+          const re = new RegExp('\\b(' + word.replace(/[^A-Za-z']/g, '') + ')\\b', 'i');
+          exHtml = '<p class="word-pop-ex" lang="en">📖 ' + safe.replace(re, '<b>$1</b>') + '</p>';
+        }
+        if (hit) {
+          back.innerHTML =
+            '<div class="word-pop" role="dialog" aria-label="단어 뜻">' +
+              '<div class="word-pop-head"><span class="word-pop-word">' + esc(word) + '</span>' +
+              '<button type="button" class="word-say" id="wordSayBtn" aria-label="소리 듣기">🔊</button>' +
+              '<button type="button" class="word-pop-x" id="wordCloseBtn" aria-label="닫기">✕</button></div>' +
+              '<div class="word-pop-en">' + esc(hit.entry[0]) + '</div>' + exHtml +
+              '<div id="wordKoSlot"><button type="button" class="btn btn-secondary" id="wordKoBtn">그래도 모르겠으면 · 한글 뜻 보기</button></div>' +
+            '</div>';
+        } else {
+          back.innerHTML =
+            '<div class="word-pop" role="dialog" aria-label="단어 뜻">' +
+              '<div class="word-pop-head"><span class="word-pop-word">' + esc(word) + '</span>' +
+              '<button type="button" class="word-say" id="wordSayBtn" aria-label="소리 듣기">🔊</button>' +
+              '<button type="button" class="word-pop-x" id="wordCloseBtn" aria-label="닫기">✕</button></div>' +
+              '<div class="word-pop-miss">이 단어는 아직 단어장에 없어요. 앞뒤 문장으로 뜻을 짐작해 보자! 엄마한테도 알려 둘게.</div>' + exHtml +
+            '</div>';
+        }
+        back.classList.add('open');
+        plLog('word', { w: hit ? hit.key : word.toLowerCase(), found: Boolean(hit) });
+        document.getElementById('wordCloseBtn').addEventListener('click', plCloseWord);
+        document.getElementById('wordSayBtn').addEventListener('click', function () { plSay(word); });
+        const koBtn = document.getElementById('wordKoBtn');
+        if (koBtn) koBtn.addEventListener('click', function () {
+          document.getElementById('wordKoSlot').innerHTML = '<div class="word-pop-ko">' + esc(hit.entry[1]) + '</div>';
+          plLog('wordKo', { w: hit.key });
+        });
+      }
+      function plWordAtPoint(x, y) {
+        let node = null, offset = 0;
+        if (document.caretPositionFromPoint) {
+          const pos = document.caretPositionFromPoint(x, y);
+          if (pos) { node = pos.offsetNode; offset = pos.offset; }
+        } else if (document.caretRangeFromPoint) {
+          const r = document.caretRangeFromPoint(x, y);
+          if (r) { node = r.startContainer; offset = r.startOffset; }
+        }
+        if (!node || node.nodeType !== 3) return null;
+        const text = node.textContent || '';
+        let a = offset, b = offset;
+        while (a > 0 && /[A-Za-z'’]/.test(text[a - 1])) a--;
+        while (b < text.length && /[A-Za-z'’]/.test(text[b])) b++;
+        if (b <= a) return null;
+        // 실제로 그 글자 위를 눌렀는지 확인 (줄 끝 빈 곳을 누른 경우 제외)
+        try {
+          const range = document.createRange();
+          range.setStart(node, a); range.setEnd(node, b);
+          const rect = range.getBoundingClientRect();
+          if (x < rect.left - 2 || x > rect.right + 2 || y < rect.top - 2 || y > rect.bottom + 2) return null;
+        } catch (e) { /* ignore */ }
+        return { word: text.slice(a, b), node: node, a: a };
+      }
+      function plSentenceAround(el, word) {
+        const t = String((el && el.textContent) || '').replace(/\s+/g, ' ');
+        const parts = t.split(/(?<=[.!?])\s+/);
+        const re = new RegExp('\\b' + word.replace(/[^A-Za-z']/g, '') + '\\b', 'i');
+        return parts.find(function (p) { return re.test(p); }) || '';
+      }
+      document.addEventListener('click', function (e) {
+        const t = e.target;
+        if (!t || !t.closest) return;
+        if (t.closest('#readingParaBox, button, input, textarea, select, pre, code, a, .word-pop-back, .mom-float, #momModal')) return;
+        const host = t.closest('[lang="en"]');
+        if (!host) return;
+        if (window.getSelection && String(window.getSelection())) return;
+        const hit = plWordAtPoint(e.clientX, e.clientY);
+        if (!hit) return;
+        plShowWord(hit.word, plSentenceAround(host, hit.word));
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') plCloseWord(); });
 
       function makeRetryKey(fromUnit, code, inputs, expected) {
         return [
@@ -2740,7 +2902,8 @@
             '<main class="panel-card">' +
               '<span class="level-badge">' + (isWarmup ? '워밍업' : ('Level ' + esc(level.n))) + '</span>' +
               '<h1 class="level-title">' + esc(level.title || '') + '</h1>' +
-              '<div class="goal-box">' + esc(level.goal || '') + '</div>' +
+              '<div class="goal-box">' + esc(level.goal || '') +
+                (['reading', 'math', 'concept'].indexOf(level.type) >= 0 ? '<div class="word-tip">👆 모르는 영어 단어는 눌러 보면 뜻이 나와요</div>' : '') + '</div>' +
               '<div id="levelBody"></div>' +
               '<div id="celebrateSlot"></div>' +
               '<div class="bottom-nav" id="levelBottomNav">' +
@@ -2954,7 +3117,7 @@
               if (authorObj) {
                 numSectionHtml += '<div class="feedback info" style="margin-top:0; margin-bottom:10px;">🔢 이 문단에서 가장 중요한 숫자 1개를 찾아 탭해 봐.</div>';
               }
-              numSectionHtml += '<div class="feedback warn" style="margin-top:0; margin-bottom:12px;">✏️ 모르는 단어가 있으면 탭해서 밑줄을 그어 둬. 뜻은 앞뒤 문장으로 추측해 봐.</div>';
+              numSectionHtml += '<div class="feedback warn" style="margin-top:0; margin-bottom:12px;">✏️ 모르는 단어는 먼저 앞뒤 문장으로 뜻을 짐작해 보고, 그래도 모르겠으면 탭해 봐. 밑줄이 그어지고 뜻이 나와.</div>';
 
               let noteWidgetHtml = '';
               if (authorObj && sel && !sel.confirmed) {
@@ -3127,10 +3290,16 @@
                 saveStore();
                 paintReading();
               } else if (tType === 'word') {
+                const adding = !r.underlines[tKey];
                 if (r.underlines[tKey]) delete r.underlines[tKey];
                 else r.underlines[tKey] = tVal;
                 saveStore();
                 paintReading();
+                if (adding) {
+                  const kp = String(tKey).split('-');
+                  const sent = splitSentences(paragraphs[Number(kp[0])] || '')[Number(kp[1])] || '';
+                  plShowWord(tVal, sent);
+                }
               }
             });
           }

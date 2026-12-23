@@ -102,11 +102,11 @@
   function analyze(d) {
     var st = d.store || {}, log = d.log || [], act = d.activity || {};
     var days = {};
-    Object.keys(act).forEach(function (day) { days[day] = days[day] || { minutes: 0, done: [], wrong: [], hint: [], mathWrong: [] }; days[day].minutes = act[day].minutes || 0; days[day].first = act[day].first; days[day].end = act[day].end; });
+    Object.keys(act).forEach(function (day) { days[day] = days[day] || { minutes: 0, done: [], wrong: [], hint: [], mathWrong: [], word: [], wordKo: [] }; days[day].minutes = act[day].minutes || 0; days[day].first = act[day].first; days[day].end = act[day].end; });
     var loggedDone = {};
     log.forEach(function (e) {
       var day = localDate(e.t);
-      var D = days[day] || (days[day] = { minutes: 0, done: [], wrong: [], hint: [], mathWrong: [] });
+      var D = days[day] || (days[day] = { minutes: 0, done: [], wrong: [], hint: [], mathWrong: [], word: [], wordKo: [] });
       if (e.type === 'done') { D.done.push(e); loggedDone[e.u + '-' + e.n] = e.t; }
       else if (D[e.type]) D[e.type].push(e);
     });
@@ -114,7 +114,7 @@
   }
 
   function renderToday(A, day) {
-    var D = A.days[day] || { minutes: 0, done: [], wrong: [], hint: [], mathWrong: [] };
+    var D = A.days[day] || { minutes: 0, done: [], wrong: [], hint: [], mathWrong: [], word: [], wordKo: [] };
     var answerViews = D.hint.filter(function (h) { return h.stage >= 3; }).length;
     var html = '<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">📅 하루 기록</h2>' +
       '<select id="daySel">' + Object.keys(A.days).sort().reverse().map(function (k) { return '<option value="' + k + '"' + (k === day ? ' selected' : '') + '>' + niceDate(k) + '</option>'; }).join('') + '</select></div>';
@@ -128,6 +128,14 @@
       html += '<h3 style="font-size:14px;margin:12px 0 0">끝낸 레벨</h3><ul>' + D.done.sort(function (a, b) { return a.t - b.t; }).map(function (e) { return '<li>' + esc(lvName(e.u, e.n)) + ' <span class="tag">' + clock(e.t).split(' ')[1] + '</span></li>'; }).join('') + '</ul>';
     } else {
       html += '<p class="muted">이날 끝낸 레벨은 없어요.</p>';
+    }
+    if (D.word.length) {
+      var koSet = {}; D.wordKo.forEach(function (e) { koSet[e.w] = true; });
+      var seen = {}, wl = [];
+      D.word.forEach(function (e) { if (!seen[e.w]) { seen[e.w] = true; wl.push(e); } });
+      html += '<h3 style="font-size:14px;margin:12px 0 0">찾아본 단어 (' + wl.length + '개)</h3><p style="margin:4px 0">' + wl.map(function (e) {
+        return esc(e.w) + (koSet[e.w] ? '<span class="tag">한글 뜻까지 봄</span>' : '') + (e.found === false ? '<span class="tag" style="color:#c2410c">단어장에 없음</span>' : '');
+      }).join(' · ') + '</p>';
     }
     var trouble = {};
     D.wrong.concat(D.mathWrong).concat(D.hint).forEach(function (e) { if (!e.u) return; var k = e.u + '-' + e.n; trouble[k] = (trouble[k] || 0) + 1; });
@@ -187,8 +195,19 @@
       });
     });
     items.sort(function (a, b) { return b.score - a.score; });
-    var html = '<div class="card"><h2>🔍 약한 부분</h2>';
-    html += items.length ? items.slice(0, 12).map(function (i) { return i.html; }).join('') + (items.length > 12 ? '<p class="muted">그 외 ' + (items.length - 12) + '개</p>' : '') : '<p class="muted">아직 눈에 띄게 막힌 곳이 없어요.</p>';
+    var wc = {}, ko = {}, missing = {};
+    A.log.forEach(function (e) {
+      if (e.type === 'word') { wc[e.w] = (wc[e.w] || 0) + 1; if (e.found === false) missing[e.w] = true; }
+      if (e.type === 'wordKo') ko[e.w] = (ko[e.w] || 0) + 1;
+    });
+    var topWords = Object.keys(wc).filter(function (w) { return !missing[w]; }).sort(function (a, b) { return (ko[b] || 0) - (ko[a] || 0) || wc[b] - wc[a]; }).slice(0, 20);
+    var wordsHtml = '';
+    if (topWords.length) wordsHtml += '<div class="weak"><b>📚 찾아본 단어</b><span class="tag">한글 뜻까지 본 단어가 먼저</span><br>' + topWords.map(function (w) {
+      return esc(w) + ' <span class="muted">(' + wc[w] + (ko[w] ? ', 한글 ' + ko[w] : '') + ')</span>'; }).join(' · ') + '</div>';
+    var miss = Object.keys(missing);
+    if (miss.length) wordsHtml += '<div class="weak bad"><b>단어장에 없던 단어</b><br>' + miss.map(esc).join(' · ') + '<br><span class="muted">이 단어들은 단어장에 추가하면 다음부터 뜻이 나와요.</span></div>';
+    var html = '<div class="card"><h2>🔍 약한 부분</h2>' + wordsHtml;
+    html += (items.length || wordsHtml) ? items.slice(0, 12).map(function (i) { return i.html; }).join('') + (items.length > 12 ? '<p class="muted">그 외 ' + (items.length - 12) + '개</p>' : '') : '<p class="muted">아직 눈에 띄게 막힌 곳이 없어요.</p>';
     return html + '</div>';
   }
   function coach(uid, n) { var l = levelOf(uid, n); return l && l.coach ? '<div class="coach">💬 ' + esc(l.coach) + '</div>' : ''; }

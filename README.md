@@ -30,3 +30,9 @@
 - `netlify/functions/log.mjs`: 기록을 Netlify Blobs에 기기별로 1개씩 보관. 읽기는 리포트 열쇠가 있어야 함.
 - `report.html`: 엄마 리포트(하루 기록 / 약한 부분 / 누적). 처음 한 번은 열쇠가 붙은 주소로 열어야 함.
 - `netlify.toml`: 사이트의 `*.html`, `*.js`만 `dist`로 복사해서 올림. 새 파일도 루트에 두면 자동 포함.
+
+## 단어 도움말
+- 영어 글(lang="en")의 단어를 누르면 쉬운 영어 설명 → [한글 뜻 보기] 순서로 나옴. 🔊로 발음 듣기.
+- 뜻은 `words.js`(공통 단어장) + 각 Unit의 `"words"` 칸에서 찾음. 새 Unit은 words.js에 없는 단어를 `"words"`에 넣음.
+- `verify_units_more.py units-more.js words.js`가 뜻이 빠진 단어를 찾아 줌.
+- 누른 단어는 엄마 리포트의 '찾아본 단어'에 나옴. 단어장에 없는 단어도 따로 보여 줌.
