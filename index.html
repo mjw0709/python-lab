@@ -1971,6 +1971,21 @@
           .replace(/[\u2018\u2019]/g, "'");
       }
 
+      // 예측 채점용: 쉼표 뒤 띄어쓰기는 달라도 같은 답으로 봄 ([22,24,26] = [22, 24, 26])
+      function samePrediction(a, b) {
+        const f = function (x) { return normalizeOutput(x).replace(/,[ \t]+/g, ','); };
+        return f(a) === f(b);
+      }
+      // 변수 상자 채점용: 공백 무시, 숫자의 천 단위 쉼표(5,202)만 무시
+      function sameBoxValue(a, b) {
+        const f = function (x) {
+          let t = String(x == null ? '' : x).replace(/\s+/g, '');
+          if (!/[\[\]()'"]/.test(t)) t = t.replace(/(\d),(?=\d{3}(\D|$))/g, '$1');
+          return t.toLowerCase();
+        };
+        return f(a) === f(b);
+      }
+
       function normalizeOutput(str) {
         const lines = String(str == null ? '' : str)
           .replace(/\r\n/g, '\n')
@@ -2606,7 +2621,7 @@
             const outEl = document.getElementById('pout_' + key);
             const pred = normalizeOutput(lp.preds[key] || '');
             const actual = normalizeOutput(res.printOnlyOutput);
-            const match = pred !== '' && pred === actual;
+            const match = pred !== '' && samePrediction(pred, actual);
             outEl.innerHTML =
               (normalizeOutput(res.displayOutput) !== actual
                 ? '<div class="output-box"><div class="compare-label">실행 화면</div><pre class="output-pre">' + esc(res.displayOutput.trim()) + '</pre></div>'
@@ -2636,7 +2651,7 @@
               lp.chalDone = true;
               const predVal = normalizeOutput(lp.preds[key] || '');
               const actualVal = normalizeOutput(res.printOnlyOutput);
-              if (predVal !== actualVal && unit) {
+              if (!samePrediction(predVal, actualVal) && unit) {
                 recordWrongPrediction(unit, levelN, challenge.code || '', challenge.inputs || [], challenge.expected || actualVal);
               }
               saveStore();
@@ -3602,7 +3617,7 @@
             const outEl = document.getElementById('pout_' + key);
             const pred = normalizeOutput(lp.preds[key] || '');
             const actual = normalizeOutput(res.printOnlyOutput);
-            const match = justMatched !== undefined ? justMatched : (pred !== '' && pred === actual);
+            const match = justMatched !== undefined ? justMatched : (pred !== '' && samePrediction(pred, actual));
             outEl.innerHTML =
               (normalizeOutput(res.displayOutput) !== actual
                 ? '<div class="output-box"><div class="compare-label">실행 화면</div><pre class="output-pre">' + esc(res.displayOutput.trim()) + '</pre></div>'
@@ -3632,7 +3647,7 @@
               attemptedMap[key] = true;
               const pred = normalizeOutput(lp.preds[key] || '');
               const actual = normalizeOutput(res.printOnlyOutput);
-              const match = pred !== '' && pred === actual;
+              const match = pred !== '' && samePrediction(pred, actual);
               if (match) {
                 removeRetryItem(rItem.key);
               } else {
@@ -3668,7 +3683,7 @@
               const outEl = document.getElementById('pout_' + key);
               const pred = normalizeOutput(lp.preds[key] || '');
               const actual = normalizeOutput(res.printOnlyOutput);
-              const match = pred !== '' && pred === actual;
+              const match = pred !== '' && samePrediction(pred, actual);
               outEl.innerHTML =
                 (normalizeOutput(res.displayOutput) !== actual
                   ? '<div class="output-box"><div class="compare-label">실행 화면</div><pre class="output-pre">' + esc(res.displayOutput.trim()) + '</pre></div>'
@@ -3699,7 +3714,7 @@
                 attemptedMap[key] = true;
                 const pred = normalizeOutput(lp.preds[key] || '');
                 const actual = normalizeOutput(res.printOnlyOutput);
-                if (pred !== actual) {
+                if (!samePrediction(pred, actual)) {
                   recordWrongPrediction(unit, level.n, item.code || '', item.inputs || [], item.expected || actual);
                 }
                 saveStore();
@@ -3959,7 +3974,7 @@
             const outEl = document.getElementById('pout_' + key);
             const pred = normalizeOutput(lp.preds[key] || '');
             const actual = normalizeOutput(res.printOnlyOutput);
-            const match = pred !== '' && pred === actual;
+            const match = pred !== '' && samePrediction(pred, actual);
             outEl.innerHTML =
               (normalizeOutput(res.displayOutput) !== actual
                 ? '<div class="output-box"><div class="compare-label">실행 화면</div><pre class="output-pre">' + esc(res.displayOutput.trim()) + '</pre></div>'
@@ -3989,7 +4004,7 @@
               lp.ran[key] = res;
               const predVal = normalizeOutput(lp.preds[key] || '');
               const actualVal = normalizeOutput(res.printOnlyOutput);
-              if (predVal !== actualVal && unit) {
+              if (!samePrediction(predVal, actualVal) && unit) {
                 recordWrongPrediction(unit, level.n, p.code || '', p.inputs || [], p.expected || actualVal);
               }
               const allRan = predicts.every(function (_, idx) { return Boolean(lp.ran['p_' + idx]); });
@@ -4176,7 +4191,7 @@
                   const inp = document.getElementById('cvar_' + pKey);
                   const typed = inp ? inp.value.trim() : '';
                   lp.comboVarPreds[pKey] = typed;
-                  if (normalizeMath(typed) !== normalizeMath(curVars[k])) {
+                  if (!sameBoxValue(typed, curVars[k])) {
                     allMatch = false;
                   }
                 });

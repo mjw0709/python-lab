@@ -1,10 +1,15 @@
 """Python Lab units-more.js 검증기
 사용법: python verify_units_more.py units-more.js words.js
 (words.js는 https://raw.githubusercontent.com/mjw0709/python-lab/main/words.js 에서 받음)
-모든 예측·도전·미션 코드의 출력값, trace 줄 순서, 지문의 중심 문장·숫자를 검사하고
-마지막 줄에 FAILURES 0 이 나와야 통과입니다.
+Python 3.12 권장. 신뢰할 수 있는 교재 코드만 실행하세요. 별도의 격리 환경은 제공하지 않습니다.
+기존 검사와 단계별 변수·출력·수식 상자·예측 노출 조건을 확인합니다.
+수학 정답, 자유 실험, 지문 내용 및 브라우저 동작은 별도 확인하세요.
+모든 검사가 통과하면
+마지막 줄에 FAILURES 0 이 나옵니다.
 """
 import io, json, re, sys, traceback
+if len(sys.argv) != 3:
+    sys.exit("사용법: python verify_units_more.py units-more.js words.js")
 
 src = open(sys.argv[1], encoding="utf-8").read()
 m = re.search(r"window\.PL_UNITS_MORE\s*=\s*(\[.*\])\s*;\s*$", src, re.S)
@@ -24,20 +29,6 @@ def run(code, inputs=()):
     text = "\n".join(l.rstrip() for l in out.getvalue().rstrip("\n").split("\n"))
     return text, err, g
 
-def lines_of(code, inputs):
-    seen = []
-    def tr(f, e, a):
-        if f.f_code.co_filename == "<c>" and e == "line":
-            seen.append(f.f_lineno)
-        return tr
-    it = iter(inputs); old = sys.stdout; sys.stdout = io.StringIO()
-    sys.settrace(tr)
-    try:
-        exec(compile(code, "<c>", "exec"), {"input": lambda p="": next(it)})
-    finally:
-        sys.settrace(None); sys.stdout = old
-    return seen
-
 bad = 0
 def fail(msg):
     global bad
@@ -51,14 +42,161 @@ def chk(tag, code, inputs, expected):
     else:
         print("OK  ", tag)
 
-def same_trace(py, tr):
-    # 파이썬은 반복문이 끝날 때 for 줄을 한 번 더 확인함: trace에서 그 마지막 확인은 빼도 됨
-    if py == tr:
-        return True
-    for i in range(len(py)):
-        if py[:i] + py[i + 1:] == tr:
-            return True
-    return False
+def observed_steps(code, inputs):
+    """모듈 및 함수에서 다음 줄 진입 직전의 상태를 앞줄의 결과로 저장한다."""
+    import ast, contextlib, types
+    tree = ast.parse(code, filename="<trace>")
+    loops = {n.lineno: n for n in ast.walk(tree) if isinstance(n, ast.For)}
+    out = io.StringIO()
+    it = iter(inputs)
+    def read_input(prompt=""):
+        return next(it)
+    g = {"input": read_input}
+    events = []
+    active = {}
+    def visible(frame):
+        env = dict(g)
+        env.update(frame.f_locals)
+        return {k: v for k, v in env.items() if k != "__builtins__"
+                and v is not read_input and not k.startswith(".")
+                and not isinstance(v, (types.ModuleType, types.FunctionType, type))}
+    def record(frame, event, arg):
+        if frame.f_code.co_filename != "<trace>":
+            return None
+        if event not in ("line", "return"):
+            return record
+        if frame in active:
+            step = active.pop(frame)
+            step["vars"] = {k: str(v) for k,v in visible(frame).items()}
+            step["output"] = "\n".join(x.rstrip() for x in
+                out.getvalue()[step["pos"]:].rstrip("\n").split("\n"))
+            node = loops.get(step["line"])
+            if node:
+                # 종료 확인은 같은 프레임의 다음 줄이 반복 본문 밖에 있을 때만 생략 가능.
+                enters = (event == "line" and
+                          node.body[0].lineno <= frame.f_lineno <= node.body[-1].end_lineno)
+                step["optional"] = (not enters and not step["output"] and
+                                    node.body[0].lineno != node.lineno)
+            events.append(step)
+        if event == "line":
+            env = visible(frame)
+            step = {"line":frame.f_lineno, "pos":out.tell(), "optional":False,
+                    "before":{k:str(v) for k,v in env.items()},
+                    "literals":{k:v for k,v in env.items()
+                                if type(v) in (int,float,bool,str,type(None))}}
+            active[frame] = step
+        return record
+    old = sys.gettrace()
+    with contextlib.redirect_stdout(out):
+        sys.settrace(record)
+        try:
+            exec(compile(tree,"<trace>","exec"),g)
+        finally:
+            sys.settrace(old)
+    return events,tree
+
+def expression_values(tree, event):
+    """실제 소스에 등장한 산술·비교식과 그 숫자 대입형만 상자로 인정한다.
+    상자 이름으로 들어온 문자열을 실행하지 않는다.
+    """
+    import ast,copy
+    allowed = (ast.Expression,ast.Constant,ast.Name,ast.Load,ast.Compare,ast.BinOp,
+               ast.UnaryOp,ast.UAdd,ast.USub,ast.Not,ast.Add,ast.Sub,ast.Mult,
+               ast.Div,ast.FloorDiv,ast.Mod,ast.Pow,ast.Gt,ast.GtE,ast.Lt,ast.LtE,
+               ast.Eq,ast.NotEq)
+    class Replace(ast.NodeTransformer):
+        def visit_Name(self,node):
+            return ast.copy_location(ast.Constant(event["literals"][node.id]),node)
+    values = {}
+    for node in ast.walk(tree):
+        if (not isinstance(node,(ast.BinOp,ast.Compare,ast.UnaryOp))
+                or node.lineno != event["line"]):
+            continue
+        if any(not isinstance(n,allowed) for n in ast.walk(node)):
+            continue
+        try:
+            literal = Replace().visit(copy.deepcopy(node))
+            val = eval(compile(ast.Expression(literal),"<formula>","eval"),{"__builtins__":{}})
+        except (KeyError,ArithmeticError,TypeError,ValueError):
+            continue
+        for form in (node,literal):
+            values[ast.unparse(form)] = str(val)
+    return values
+
+def check_steps(tag, level):
+    import ast
+    from functools import lru_cache
+    before_errors=bad
+    steps = level.get("trace")
+    if not isinstance(steps,list) or not steps:
+        fail(f"{tag}: trace가 비어 있어요")
+        return
+    if len(steps)>12:
+        fail(f"{tag}: trace {len(steps)}단계 (최대 12)")
+    if any(not isinstance(s,dict) or type(s.get("line")) is not int or
+           type(s.get("ask")) is not bool or not isinstance(s.get("output"),str)
+           or not isinstance(s.get("vars"),dict)
+           or not all(isinstance(v,str) for v in s["vars"].values()) for s in steps):
+        fail(f"{tag}: line 정수, vars 문자열 값, output 문자열, ask 참·거짓이 필요해요")
+        return
+    if sum(s["ask"] for s in steps)>3:
+        fail(f"{tag}: ask는 최대 3개예요")
+    try:
+        events,tree=observed_steps(level["code"],level.get("inputs",[]))
+    except Exception as e:
+        fail(f"{tag}: trace 실행 오류 {e}")
+        return
+    @lru_cache(None)
+    def align(i,j):
+        if i==len(events):
+            return () if j==len(steps) else None
+        if j<len(steps) and events[i]["line"]==steps[j]["line"]:
+            rest=align(i+1,j+1)
+            if rest is not None:
+                return (i,)+rest
+        if events[i]["optional"]:
+            return align(i+1,j)
+        return None
+    indices=align(0,0)
+    if indices is None:
+        fail(f"{tag}: trace 줄 순서 {[s['line'] for s in steps]} / 실제 {[e['line'] for e in events]}")
+        return
+    prev={}
+    for n,(s,index) in enumerate(zip(steps,indices),1):
+        e=events[index]
+        loc=f"{tag} {n}단계({s['line']}행)"
+        if e["output"]!=s["output"]:
+            fail(f"{loc} 출력 기록 {s['output']!r} / 실제 {e['output']!r}")
+        boxes=s["vars"]
+        for key,val in e["vars"].items():
+            if boxes.get(key)!=val:
+                fail(f"{loc} {key} 기록 {boxes.get(key)!r} / 실제 {val!r}")
+        expressions=expression_values(tree,e)
+        for k,v in boxes.items():
+            if k in e["vars"]:
+                continue
+            if k.isidentifier():
+                fail(f"{loc} 실제로 없는 변수 {k}")
+                continue
+            try:
+                normalized=ast.unparse(ast.parse(k.strip(),mode="eval").body)
+            except (SyntaxError,ValueError):
+                normalized=None
+            if not k.strip() or normalized is None:
+                fail(f"{loc} 올바르지 않은 수식 상자 {k!r}")
+            elif normalized in expressions:
+                if expressions[normalized]!=v:
+                    fail(f"{loc} 비교·계산 상자 {k} 기록 {v!r} / 실제 {expressions[normalized]!r}")
+            elif prev.get(k)!=v:
+                fail(f"{loc} 실제 줄과 연결되지 않는 수식 상자 {k!r}")
+        if s["ask"] and not any(prev.get(k)!=v for k,v in boxes.items()):
+            fail(f"{loc} ask=true지만 바뀐 상자가 없어 예측 질문이 뜨지 않아요")
+        prev=boxes
+    outs="\n".join(s["output"] for s in steps if s["output"])
+    if outs!=level["expected"]:
+        fail(f"{tag}: 단계 출력을 이은 값과 expected가 달라요")
+    if before_errors==bad:
+        print("OK  ",tag,"trace",len(steps),"단계")
 
 split = lambda p: re.split(r"(?<=[.!?])\s+", p.strip())
 num = re.compile(r"\d+(?:,\d{3})*(?:\.\d+)?(?:\^\d+)?")
@@ -106,22 +244,11 @@ for U in units:
                 chk(f"{t} challenge", c["code"], c.get("inputs", []), c["expected"])
         elif ty == "combo":
             chk(f"{t} combo", L["code"], L.get("inputs", []), L["expected"])
-            tr = [s["line"] for s in L["trace"]]
-            py = lines_of(L["code"], L.get("inputs", []))
-            if not same_trace(py, tr):
-                fail(f"{t}: trace 줄 순서 {tr} 가 실제 실행 순서 {py} 와 달라요")
-            if len(tr) > 12:
-                fail(f"{t}: trace는 12단계 이하여야 해요 ({len(tr)}단계)")
-            asks = sum(1 for s in L["trace"] if s.get("ask", True))
-            if asks > 3:
-                fail(f"{t}: ask: true는 3개 이하여야 해요 ({asks}개)")
-            _, _, g = run(L["code"], L.get("inputs", []))
-            for k2, v in L["trace"][-1]["vars"].items():
-                if k2.isidentifier() and str(g.get(k2)) != v:
-                    fail(f"{t}: 마지막 trace의 {k2}={v!r} 가 실제 값 {g.get(k2)!r} 와 달라요")
-            outs = "\n".join(s["output"] for s in L["trace"] if s["output"])
-            if outs != L["expected"]:
-                fail(f"{t}: trace의 output을 이으면 expected와 같아야 해요")
+            check_steps(t,L)
+            c=L.get("challenge")
+            if c and c.get("kind") in ("predict","write"):
+                source=c["solution"] if c["kind"]=="write" else c["code"]
+                chk(t+" combo challenge",source,c.get("inputs",[]),c["expected"])
         elif ty == "mission":
             for P in L["parts"]:
                 chk(f"{t} part {P['id']}(solution)", P["solution"], P.get("inputs", []), P["expected"])
@@ -192,3 +319,4 @@ for U in units:
         print("OK  ", U.get("id"), "단어장")
 
 print("FAILURES", bad)
+sys.exit(int(bad != 0))
