@@ -593,5 +593,804 @@ window.PL_UNITS_MORE = [
         "coach": "a는 Unit 2, 4처럼 에러 없이 결과만 이상한 버그예요. '24가 나왔네, 72는 어디 갔을까?'만 물어봐 주세요."
       }
     ]
+  },
+  {
+    "id": "unit6",
+    "number": 6,
+    "title": "The Secret Code",
+    "titleKo": "시저 암호",
+    "subject": "History & Computer Science",
+    "concepts": [
+      "strings with +=",
+      "indexing [ ]",
+      "len()",
+      ".index()",
+      "for ch in a string"
+    ],
+    "theme": {
+      "main": "#251445",
+      "accent": "#c1fa65",
+      "soft": "#43266c"
+    },
+    "words": {
+      "across": [
+        "from one side to the other",
+        "건너서, 가로질러"
+      ],
+      "alphabet": [
+        "all the letters of a language in order",
+        "알파벳, 순서대로 늘어놓은 글자들"
+      ],
+      "army": [
+        "a large group of soldiers",
+        "군대"
+      ],
+      "b": [
+        "the letter just after A",
+        "알파벳 글자 B"
+      ],
+      "battlefield": [
+        "a place where two armies fight",
+        "전쟁터"
+      ],
+      "c": [
+        "the letter just after B",
+        "알파벳 글자 C"
+      ],
+      "caesar": [
+        "a Roman leader who wrote secret messages",
+        "카이사르, 비밀 편지를 쓴 로마의 지도자"
+      ],
+      "carry": [
+        "to take something with you",
+        "가지고 가다"
+      ],
+      "ch": [
+        "a short name for a box holding one character",
+        "글자 하나를 담는 변수 이름"
+      ],
+      "character": [
+        "one letter, number, space, or other mark in text",
+        "문자 하나, 공백도 포함"
+      ],
+      "cipher": [
+        "a rule for changing letters to hide a message",
+        "글자를 바꿔 뜻을 숨기는 암호 방식"
+      ],
+      "come": [
+        "to follow something in a list",
+        "순서상 뒤에 오다"
+      ],
+      "could": [
+        "was able to do something",
+        "~할 수 있었다"
+      ],
+      "cross": [
+        "to go from one side to the other",
+        "건너다"
+      ],
+      "d": [
+        "the letter just after C",
+        "알파벳 글자 D"
+      ],
+      "end": [
+        "the part that comes last",
+        "끝, 맨 뒤"
+      ],
+      "enemy": [
+        "someone fighting against your side",
+        "적"
+      ],
+      "english": [
+        "the language you are reading now",
+        "영어, 영어의"
+      ],
+      "extra": [
+        "more than the amount already counted",
+        "추가로 남은"
+      ],
+      "finger": [
+        "one of the long parts of your hand",
+        "손가락"
+      ],
+      "forward": [
+        "toward the next letters, from A toward B",
+        "앞으로, 알파벳 순서대로"
+      ],
+      "grab": [
+        "to take something quickly with your hand",
+        "홱 낚아채다"
+      ],
+      "has": [
+        "holds something or includes it",
+        "가지고 있다, 포함하다"
+      ],
+      "hid": [
+        "kept something secret in the past",
+        "숨겼다, hide의 과거형"
+      ],
+      "hide": [
+        "to keep something from being seen or understood",
+        "숨기다"
+      ],
+      "history": [
+        "the study of things that happened long ago",
+        "역사"
+      ],
+      "index": [
+        "a position number that starts at zero in Python",
+        "인덱스, 0부터 시작하는 자리 번호"
+      ],
+      "indexing": [
+        "using a position number to get a character",
+        "인덱싱, 자리 번호로 문자 꺼내기"
+      ],
+      "join": [
+        "to put parts together to make one thing",
+        "이어 붙이다"
+      ],
+      "julius": [
+        "the first part of the name Julius Caesar",
+        "율리우스, 카이사르의 이름 일부"
+      ],
+      "lap": [
+        "one trip all the way around a circle",
+        "한 바퀴"
+      ],
+      "leader": [
+        "a person who guides a group of people",
+        "지도자"
+      ],
+      "learn": [
+        "to find out how something works",
+        "배우다"
+      ],
+      "len": [
+        "a Python tool that counts characters in a string",
+        "문자열의 길이를 알려 주는 파이썬 함수"
+      ],
+      "length": [
+        "how many characters a string has",
+        "길이, 문자열에 들어 있는 문자 수"
+      ],
+      "letter": [
+        "one part of the alphabet, like A or B",
+        "알파벳 글자 하나"
+      ],
+      "little": [
+        "small in size",
+        "작은"
+      ],
+      "machine": [
+        "a tool with parts that work together",
+        "기계"
+      ],
+      "meaning": [
+        "the idea that words give you",
+        "뜻, 의미"
+      ],
+      "message": [
+        "something you want to tell another person",
+        "전할 말, 메시지"
+      ],
+      "miss": [
+        "to fail to understand something",
+        "뜻을 알아차리지 못하다"
+      ],
+      "note": [
+        "a short message written on paper",
+        "쪽지"
+      ],
+      "now": [
+        "at this point in the activity",
+        "이제"
+      ],
+      "order": [
+        "the way things follow one another",
+        "순서"
+      ],
+      "page": [
+        "one side of a sheet of paper",
+        "종이 한 쪽, 페이지"
+      ],
+      "paper": [
+        "a thin sheet you can write on",
+        "종이"
+      ],
+      "pick": [
+        "to choose one thing from a group",
+        "고르다"
+      ],
+      "place": [
+        "one spot in a row or on a wheel",
+        "자리, 칸"
+      ],
+      "plan": [
+        "what you decide to do before you do it",
+        "계획, 작전"
+      ],
+      "pointer": [
+        "a little arrow that shows a spot on a wheel",
+        "원판의 한 칸을 가리키는 바늘"
+      ],
+      "position": [
+        "the spot where a letter sits in a string",
+        "문자열에서 글자가 있는 위치"
+      ],
+      "river": [
+        "a long stream of water flowing across land",
+        "강"
+      ],
+      "roman": [
+        "from the city of Rome long ago",
+        "고대 로마의"
+      ],
+      "science": [
+        "the study of how things work",
+        "과학"
+      ],
+      "secret": [
+        "something only certain people should know",
+        "비밀, 비밀의"
+      ],
+      "send": [
+        "to make a message go to another person",
+        "보내다"
+      ],
+      "still": [
+        "even with all that",
+        "그런데도, 여전히"
+      ],
+      "stranger": [
+        "someone you do not know",
+        "낯선 사람"
+      ],
+      "string": [
+        "a piece of text, even one with no letters",
+        "문자열, 비어 있을 수도 있는 글자의 모음"
+      ],
+      "touch": [
+        "to put your finger on something",
+        "손가락으로 짚다"
+      ],
+      "try": [
+        "to do something to see what happens",
+        "시도하다, 해 보다"
+      ],
+      "version": [
+        "one way of doing or making something",
+        "방식, 여기서 쓰는 방법"
+      ],
+      "visit": [
+        "to go to each letter one by one",
+        "글자를 차례로 살펴보다"
+      ],
+      "wheel": [
+        "a round object with letters around its edge",
+        "가장자리에 글자를 적은 원판"
+      ],
+      "x": [
+        "the letter just before Y",
+        "알파벳 글자 X"
+      ],
+      "z": [
+        "the last letter of the English alphabet",
+        "영어 알파벳의 마지막 글자 Z"
+      ]
+    },
+    "levels": [
+      {
+        "n": 0,
+        "type": "warmup",
+        "title": "Warm-up: Add and Repeat",
+        "goal": "더한 값을 모으는 법과 나머지를 구하는 법을 떠올리기",
+        "items": [
+          {
+            "kind": "predict",
+            "from": "unit5",
+            "code": "total = 8\ntotal += 5\nprint(total)",
+            "inputs": [],
+            "expected": "13"
+          },
+          {
+            "kind": "predict",
+            "from": "unit1",
+            "code": "print(28 % 26)",
+            "inputs": [],
+            "expected": "2"
+          },
+          {
+            "kind": "order",
+            "from": "unit5",
+            "prompt": "1부터 3까지 더한 뒤 마지막에 6만 한 번 나오게 해 봐. 반복할 줄만 안으로 들여써 줘.",
+            "lines": [
+              {
+                "text": "total = 0",
+                "indent": 0
+              },
+              {
+                "text": "for i in range(1, 4):",
+                "indent": 0
+              },
+              {
+                "text": "total += i",
+                "indent": 1
+              },
+              {
+                "text": "print(total)",
+                "indent": 0
+              }
+            ],
+            "inputs": [],
+            "expected": "6"
+          }
+        ],
+        "coach": "두 번째 문제의 나머지 2가 Level 9에서 다시 나와요. 줄 맞추기에서 1, 3, 6이 모두 보이면 print가 어디에 있는지만 살펴보게 해 주세요."
+      },
+      {
+        "n": 1,
+        "type": "reading",
+        "title": "Read: How Did Caesar Send Secret Messages?",
+        "goal": "카이사르가 글자를 바꾼 까닭과 Z 다음의 규칙 찾기",
+        "paragraphs": [
+          "Imagine you are carrying a note to a friend across a battlefield. What if an enemy grabs it and reads the plan? Julius Caesar, a Roman leader, used a secret way to write messages. A stranger could see every mark on the page and still miss the meaning.",
+          "In our version of the Caesar cipher, each letter moves forward 3 places. Try it with your finger. Start on A and touch B, C, and D in order. Write D instead of A. Now start on B and make the same jumps. Which letter will you write this time?",
+          "What happens when your finger reaches the end of the alphabet? On a wheel of 26 English letters, the next letter after Z is A. A little pointer can move around the wheel again and again. After a full lap, the pointer is back where it started."
+        ],
+        "predict": {
+          "question": "Look at the title. What will you learn about?",
+          "choices": [
+            "How a Roman army crossed a river",
+            "How Caesar hid a message by changing letters",
+            "How people made paper for notes"
+          ],
+          "answer": 1
+        },
+        "numberNotes": [
+          null,
+          {
+            "number": "3",
+            "note": "한 글자에서 앞으로 이동하는 칸 수"
+          },
+          {
+            "number": "26",
+            "note": "영어 알파벳 원판을 한 바퀴 도는 데 필요한 칸 수"
+          }
+        ],
+        "keySentences": [
+          "Julius Caesar, a Roman leader, used a secret way to write messages.",
+          "In our version of the Caesar cipher, each letter moves forward 3 places.",
+          "On a wheel of 26 English letters, the next letter after Z is A."
+        ],
+        "keyReasons": [
+          "앞에서는 적이 쪽지를 읽을 위험을, 뒤에서는 뜻을 알기 어려운 결과를 보여 줘. 둘을 이어 주는 카이사르의 방법이 이 문장에 나와.",
+          "A로 시작해도 B로 시작해도 쓰는 규칙은 같아. 두 예를 모두 설명하는 문장이야.",
+          "첫 질문에 바로 답해 줘. Z와 A가 이웃이라서 끝에 닿아도 계속 갈 수 있어."
+        ],
+        "coach": "첫 장면은 상상한 상황이에요. 카이사르가 사적인 편지에 쓴 방식은 수에토니우스 《카이사르의 생애》 56.6(https://lexundria.com/suet_jul/56.6/r)에 나와요. A에서 D까지 3칸 옮기는 예와 Z 다음에 A로 이어지는 규칙은 케임브리지대 출판부 《Codes and Ciphers》 2장(https://doi.org/10.1017/CBO9780511542978.003)을 참고했어요. 영어 알파벳 26자와 0~25 번호는 하버드대 CS50의 Caesar(https://cs50.harvard.edu/x/psets/2/caesar/)를 따랐어요. 원판은 오늘의 영어 실습용이에요. B에서 출발할 때 첫발이 C인지 봐 주세요."
+      },
+      {
+        "n": 2,
+        "type": "math",
+        "title": "Think: The Alphabet Wheel",
+        "goal": "큰 수를 한 바퀴씩 묶고 남은 칸만 움직여 도착할 글자 찾기",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "A machine reads 102 notes. Each note has 17 letters. How many letters does it read in all?",
+            "answers": [
+              "1734"
+            ],
+            "hint": "쪽지 102장을 100장과 2장으로 나눠 봐. 17 × 100에 17 × 2를 더하면 돼."
+          },
+          {
+            "id": "q2",
+            "prompt": "The pointer moves 3 places for each letter. How many places does it move for 1,734 letters?",
+            "answers": [
+              "5202"
+            ],
+            "hint": "글자마다 3칸씩이야. 1,700 × 3과 34 × 3을 더해 봐."
+          },
+          {
+            "id": "q3",
+            "prompt": "One lap takes 26 moves, so 100 laps take 2,600 moves. How many full laps can the pointer make in 5,202 moves?",
+            "answers": [
+              "200"
+            ],
+            "hint": "2,600 + 2,600 = 5,200이야. 100바퀴씩 몇 묶음이지? 남은 2칸으로는 한 바퀴를 더 돌 수 없어."
+          },
+          {
+            "id": "q4",
+            "prompt": "The pointer makes 5,202 moves. It uses 5,200 of them for full laps. How many extra moves does it make?",
+            "answers": [
+              "2"
+            ],
+            "hint": "전체 5,202칸에서 바퀴를 다 도는 데 쓴 5,200칸을 빼 봐."
+          },
+          {
+            "id": "q5",
+            "prompt": "The pointer starts on X. After 5,200 moves, it is back on X. Which letter does it reach after 5,202 moves in all?",
+            "answers": [
+              "Z"
+            ],
+            "hint": "5,200칸째에 X야. 5,201칸째는 Y야. 한 칸 더 가면 어디일까?"
+          }
+        ],
+        "coach": "쪽지 수와 글자 수는 실습용으로 정했어요. 3번에서는 2,600칸이 100바퀴라는 단서로 5,200칸에 100바퀴 묶음이 몇 개 들어가는지 보게 해 주세요. 4번과 5번에는 한 바퀴씩 묶어 쓴 5,200칸을 다시 제시했어요. 3번에서 막혀도 X에서 두 칸만 움직여 마지막 문제를 풀 수 있어요."
+      },
+      {
+        "n": 3,
+        "type": "concept",
+        "title": "Join Strings",
+        "goal": "글자에 +=를 써서 비밀 단어 만들기",
+        "explain": "A string is text inside quotation marks. With strings, += adds new text at the end.",
+        "example": "word = \"BO\"\nword += \"X\"",
+        "block": "(BO) 과(와) (X) 을(를) 합친 값",
+        "predicts": [
+          {
+            "code": "word = \"BO\"\nword += \"X\"\nprint(word)",
+            "inputs": [],
+            "expected": "BOX"
+          },
+          {
+            "code": "word = \"8\"\nword += \"5\"\nprint(word)",
+            "inputs": [],
+            "expected": "85"
+          }
+        ],
+        "challenge": {
+          "kind": "write",
+          "prompt": "두 번째 줄의 따옴표 안만 바꿔서 MAP을 만들어 봐.",
+          "code": "word = \"MA\"\nword += \"X\"\nprint(word)",
+          "inputs": [],
+          "expected": "MAP",
+          "hints": [
+            "MA까지는 이미 있어. 마지막에 무슨 글자가 필요할까?",
+            "\"X\"를 \"P\"로 바꿔 봐."
+          ],
+          "solution": "word = \"MA\"\nword += \"P\"\nprint(word)"
+        },
+        "coach": "워밍업의 숫자 8과 5는 더하면 13이에요. 이번에는 따옴표가 있어서 8 옆에 5가 붙어요. 두 결과가 다른 까닭을 아이가 직접 짚어 보게 해 주세요."
+      },
+      {
+        "n": 4,
+        "type": "concept",
+        "title": "Pick a Letter",
+        "goal": "0부터 시작하는 번호로 원하는 글자 꺼내기",
+        "explain": "An index is a position number. Python starts at 0, so word[0] gives you the first letter.",
+        "example": "word = \"BOX\"\nprint(word[0])",
+        "block": "(BOX) 의 (1) 번째 글자",
+        "predicts": [
+          {
+            "code": "word = \"BOX\"\nprint(word[0], word[2])",
+            "inputs": [],
+            "expected": "B X"
+          },
+          {
+            "code": "word = \"MAP\"\nprint(word[1])",
+            "inputs": [],
+            "expected": "A"
+          }
+        ],
+        "challenge": {
+          "kind": "write",
+          "prompt": "BOX의 가운데 글자 O만 나오게 대괄호 안의 숫자를 바꿔 봐.",
+          "code": "word = \"BOX\"\nprint(word[2])",
+          "inputs": [],
+          "expected": "O",
+          "hints": [
+            "B가 0번이야. 그다음 번호는 뭘까?",
+            "B, O, X 아래에 0, 1, 2를 나란히 써 봐."
+          ],
+          "solution": "word = \"BOX\"\nprint(word[1])"
+        },
+        "coach": "엔트리의 첫 번째 글자가 파이썬의 0번이에요. 단어 아래에 번호를 적어 보고 B가 몇 번인지부터 물어보세요."
+      },
+      {
+        "n": 5,
+        "type": "concept",
+        "title": "Find the Length",
+        "goal": "len()으로 글자 수를 세고 마지막 자리 번호와 구별하기",
+        "explain": "len() counts the characters in a string. A space counts as one character too.",
+        "example": "word = \"BOX\"\nprint(len(word))",
+        "block": "(BOX) 의 글자 수",
+        "predicts": [
+          {
+            "code": "word = \"BOX\"\nabc = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\nprint(len(word), len(abc))",
+            "inputs": [],
+            "expected": "3 26"
+          },
+          {
+            "code": "print(len(\"A B\"))",
+            "inputs": [],
+            "expected": "3"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "따옴표 사이에 아무것도 없어. 길이는 얼마일까?",
+          "code": "word = \"\"\nprint(len(word))",
+          "inputs": [],
+          "expected": "0",
+          "hints": [
+            "공백이 한 칸이라도 있는지 살펴봐.",
+            "따옴표는 세지 않아. 안에 글자도 공백도 없으면 0이야."
+          ],
+          "solution": "0"
+        },
+        "coach": "BOX는 3글자이고 마지막 글자 X는 2번이에요. 도전의 빈 문자열은 마지막 미션에서 완성한 글자를 모을 때 쓰게 돼요."
+      },
+      {
+        "n": 6,
+        "type": "concept",
+        "title": "Find the Index",
+        "goal": "글자를 주면 .index()로 그 글자의 자리 번호 찾기",
+        "explain": "Use .index() to find the first position of a letter in a string. The first position is 0.",
+        "example": "word = \"BOX\"\nprint(word.index(\"X\"))",
+        "block": "(BOX) 에서 (X) 의 시작 위치",
+        "predicts": [
+          {
+            "code": "word = \"BOX\"\nprint(word.index(\"B\"))",
+            "inputs": [],
+            "expected": "0"
+          },
+          {
+            "code": "abc = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\nprint(abc.index(\"X\"))",
+            "inputs": [],
+            "expected": "23"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "O가 두 번 있어. .index()는 어느 자리 번호를 줄까?",
+          "code": "word = \"MOON\"\nprint(word.index(\"O\"))",
+          "inputs": [],
+          "expected": "1",
+          "hints": [
+            "왼쪽부터 M은 0번이야.",
+            "처음 만나는 O에서 멈춰. 두 번째 O까지 가지 않아."
+          ],
+          "solution": "1"
+        },
+        "coach": "엔트리의 시작 위치는 1부터 세고 파이썬은 0부터 세요. word[2]와 word.index(\"X\")에서 무엇을 주고 무엇을 돌려받는지 바꿔 말해 보세요."
+      },
+      {
+        "n": 7,
+        "type": "concept",
+        "title": "One Letter at a Time",
+        "goal": "for로 한 글자씩 꺼내기 · print가 밖에 있으면 다 모은 뒤 한 번만 출력해",
+        "explain": "A for loop can visit each letter in a string. Each time, ch holds the next letter.",
+        "example": "for ch in \"GO\":\n    print(ch)",
+        "predicts": [
+          {
+            "code": "for ch in \"X\":\n    print(ch)",
+            "inputs": [],
+            "expected": "X"
+          },
+          {
+            "code": "word = \"\"\nfor ch in \"GO\":\n    word += ch\nprint(word)",
+            "inputs": [],
+            "expected": "GO"
+          }
+        ],
+        "challenge": {
+          "kind": "write",
+          "prompt": "GO를 BOX로 바꿔서 B, O, X가 한 줄에 하나씩 나오게 해 봐.",
+          "code": "for ch in \"GO\":\n    print(ch)",
+          "inputs": [],
+          "expected": "B\nO\nX",
+          "hints": [
+            "따옴표 안의 단어만 바꿔.",
+            "첫 줄을 for ch in \"BOX\": 로 바꿔 봐."
+          ],
+          "solution": "for ch in \"BOX\":\n    print(ch)"
+        },
+        "coach": "Unit 4의 i에 숫자가 들어간 것처럼 이번에는 ch에 글자가 들어가요. 두 번째 예측에서는 반복이 끝난 뒤 GO가 한꺼번에 나와요. 도전에서는 print가 안쪽이라 세 글자가 따로 나와요."
+      },
+      {
+        "n": 8,
+        "type": "combo",
+        "title": "Move Three Places",
+        "goal": "for, .index(), [ ]를 함께 써서 GO를 한 글자씩 바꾸기",
+        "intro": "G와 O를 차례로 꺼내자. i는 그 글자의 번호야. 거기에 3을 더한 자리에 어떤 글자가 있을까? 상자에 글자를 쓸 때는 따옴표를 빼 줘.",
+        "code": "abc = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\nfor ch in \"GO\":\n    i = abc.index(ch)\n    print(abc[i + 3])",
+        "inputs": [],
+        "expected": "J\nR",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "abc": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "abc": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+              "ch": "G"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "abc": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+              "ch": "G",
+              "i": "6"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 4,
+            "vars": {
+              "abc": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+              "ch": "G",
+              "i": "6"
+            },
+            "output": "J",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "abc": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+              "ch": "O",
+              "i": "6"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "abc": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+              "ch": "O",
+              "i": "14"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "abc": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+              "ch": "O",
+              "i": "14"
+            },
+            "output": "R",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "write",
+          "prompt": "GO를 NO로 바꿔서 Q와 R이 한 줄에 하나씩 나오게 해 봐.",
+          "code": "abc = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\nfor ch in \"GO\":\n    i = abc.index(ch)\n    print(abc[i + 3])",
+          "inputs": [],
+          "expected": "Q\nR",
+          "hints": [
+            "첫 글자 G만 N으로 바꿔 봐.",
+            "for ch in \"NO\": 로 시작하면 N은 Q로, O는 R로 바뀌어."
+          ],
+          "solution": "abc = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\nfor ch in \"NO\":\n    i = abc.index(ch)\n    print(abc[i + 3])"
+        },
+        "coach": "G가 처음 ch에 담길 때와 i에 6이 들어갈 때만 물어요. 반복문의 첫 줄로 돌아갔을 때 ch가 O로 바뀌는지 보세요. 이 단계에서는 A부터 W까지만 써요."
+      },
+      {
+        "n": 9,
+        "type": "combo",
+        "title": "What Comes After Z?",
+        "goal": ".index(), %, [ ]로 Z를 지나도 처음으로 이어지게 만들기",
+        "intro": "A는 0번, Z는 25번이야. 3칸을 더 가면 번호가 너무 커져. 원판 한 바퀴를 빼고 남은 번호만 써 보자. %는 나머지를 구해 줘.",
+        "code": "abc = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\ni = abc.index(\"Z\")\nstep = i + 3\nspot = step % 26\nprint(abc[spot])",
+        "inputs": [],
+        "expected": "C",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "abc": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "abc": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+              "i": "25"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "abc": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+              "i": "25",
+              "step": "28"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 4,
+            "vars": {
+              "abc": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+              "i": "25",
+              "step": "28",
+              "spot": "2"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 5,
+            "vars": {
+              "abc": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+              "i": "25",
+              "step": "28",
+              "spot": "2"
+            },
+            "output": "C",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "Y에서 세 칸을 가면 어디에 닿을까? 알파벳 한 글자만 써 봐.",
+          "code": "abc = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\ni = abc.index(\"Y\")\nstep = i + 3\nspot = step % 26\nprint(abc[spot])",
+          "inputs": [],
+          "expected": "B",
+          "hints": [
+            "손가락을 Y에 놓고 Z, A, 그다음까지 가 봐.",
+            "24에 3을 더하면 27이야. 27 % 26은 1이니 1번 글자를 찾아봐."
+          ],
+          "solution": "B"
+        },
+        "coach": "step이 처음 25를 넘을 때와 spot이 2로 돌아올 때 물어요. 워밍업의 28 % 26을 다시 만나는 순간이에요. 2번 칸은 A, B, C 중 어디일까요?"
+      },
+      {
+        "n": 10,
+        "type": "mission",
+        "title": "Bug Hunt & Secret Mission",
+        "goal": "마지막 글자의 번호를 고치고 BOX를 비밀 단어로 바꾸기",
+        "parts": [
+          {
+            "id": "a",
+            "kind": "bug",
+            "title": "Fix the Last Index",
+            "guide": "마지막 글자 Z를 꺼내려는데 IndexError가 났어. 대괄호 안의 숫자 하나만 고쳐 줘.",
+            "code": "abc = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\nprint(abc[26])",
+            "inputs": [],
+            "expected": "Z",
+            "hints": [
+              "IndexError는 그 번호의 칸이 없다는 뜻이야. A가 몇 번이지?",
+              "26글자에 0부터 번호를 붙이면 마지막은 25야."
+            ],
+            "solution": "abc = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\nprint(abc[25])"
+          },
+          {
+            "id": "b",
+            "kind": "blank",
+            "title": "Send a Secret Message",
+            "guide": "BOX를 한 글자씩 3칸 앞으로 옮겨 봐. 원판은 26칸이야. ___ 두 곳에 숫자를 넣으면 secret에 글자가 하나씩 붙어.",
+            "code": "abc = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\nsecret = \"\"\nfor ch in \"BOX\":\n    i = abc.index(ch)\n    spot = (i + ___) % ___\n    secret += abc[spot]\nprint(secret)",
+            "inputs": [],
+            "expected": "ERA",
+            "hints": [
+              "첫 빈칸에는 한 글자가 움직일 칸 수, 두 번째에는 한 바퀴의 칸 수를 넣어.",
+              "spot = (i + 3) % 26으로 만들어 봐. X는 23번이라서 딱 한 바퀴가 돼."
+            ],
+            "solution": "abc = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\nsecret = \"\"\nfor ch in \"BOX\":\n    i = abc.index(ch)\n    spot = (i + 3) % 26\n    secret += abc[spot]\nprint(secret)"
+          }
+        ],
+        "celebrate": "비밀 쪽지 완성! BOX가 ERA로 바뀌었어. 마지막 X가 23번에서 세 칸 움직여 딱 0번 A에 도착했네!",
+        "coach": "첫 문제는 실제로 IndexError가 나요. 26은 개수이고 마지막 번호는 25예요. 두 번째 문제에서 X가 어떻게 A가 됐는지 물어보세요. 아이가 원하면 완성 후 BOX를 자기만의 영어 대문자 단어로 바꿔 보세요. 공백 없이 A~Z만 써요."
+      }
+    ]
   }
 ];
