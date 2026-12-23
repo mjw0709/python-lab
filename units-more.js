@@ -1392,5 +1392,798 @@ window.PL_UNITS_MORE = [
         "coach": "첫 문제는 실제로 IndexError가 나요. 26은 개수이고 마지막 번호는 25예요. 두 번째 문제에서 X가 어떻게 A가 됐는지 물어보세요. 아이가 원하면 완성 후 BOX를 자기만의 영어 대문자 단어로 바꿔 보세요. 공백 없이 A~Z만 써요."
       }
     ]
+  },
+  {
+    "id": "unit7",
+    "number": 7,
+    "title": "Rocket Weather Lab",
+    "titleKo": "로켓 발사와 기온 데이터",
+    "subject": "Space Science & Data",
+    "concepts": [
+      "lists",
+      "list indexing",
+      "len() on a list",
+      "adding list items",
+      "updating the highest value"
+    ],
+    "theme": {
+      "main": "#101f3d",
+      "accent": "#ffae57",
+      "soft": "#22446a"
+    },
+    "words": {
+      "above": [
+        "higher than something else",
+        "~보다 위에"
+      ],
+      "air": [
+        "the mix of gases we breathe",
+        "공기"
+      ],
+      "average": [
+        "the total divided by the number of values",
+        "평균"
+      ],
+      "balloon": [
+        "a bag of gas that can float in the air",
+        "기구, 하늘에 띄우는 큰 풍선"
+      ],
+      "beside": [
+        "right next to something",
+        "~ 바로 옆에"
+      ],
+      "both": [
+        "the two of them together",
+        "둘 다"
+      ],
+      "bracket": [
+        "one of the marks [ and ] around a list",
+        "대괄호 한쪽"
+      ],
+      "build": [
+        "to make something by putting parts together",
+        "만들다, 조립하다"
+      ],
+      "built": [
+        "made something by putting parts together",
+        "만들었다, build의 과거형"
+      ],
+      "calm": [
+        "with little or no wind",
+        "바람이 거의 없는"
+      ],
+      "celsius": [
+        "a way to measure temperature with water freezing at zero",
+        "섭씨, 물이 어는 온도를 0도로 정한 온도 단위"
+      ],
+      "collect": [
+        "to gather things and keep them together",
+        "모으다, 수집하다"
+      ],
+      "comma": [
+        "a small mark (,) between items in a list",
+        "쉼표"
+      ],
+      "data": [
+        "facts or numbers you collect to answer a question",
+        "자료, 모은 정보나 숫자"
+      ],
+      "degree": [
+        "a unit for measuring how hot or cold something is",
+        "온도를 재는 단위인 도(°)"
+      ],
+      "delay": [
+        "the extra time you wait after the planned start",
+        "예정보다 늦어진 시간, 지연"
+      ],
+      "difference": [
+        "how far apart two numbers are",
+        "두 수의 차이"
+      ],
+      "digit": [
+        "a single mark from 0 to 9 in a number",
+        "수를 이루는 숫자 한 자리"
+      ],
+      "engine": [
+        "the part that pushes a rocket forward",
+        "로켓을 밀어 주는 엔진"
+      ],
+      "far": [
+        "so far means up to this moment",
+        "so far로 쓰여 지금까지"
+      ],
+      "flag": [
+        "a piece of cloth that moves in the wind",
+        "깃발"
+      ],
+      "food": [
+        "things people eat",
+        "음식"
+      ],
+      "game": [
+        "an activity you play by following rules",
+        "놀이, 여기서는 가상의 실험"
+      ],
+      "height": [
+        "how far something is above the ground",
+        "높이"
+      ],
+      "high": [
+        "far above the ground or large in value",
+        "높은, 코드에서는 지금까지의 최고 기록"
+      ],
+      "item": [
+        "one value in a list",
+        "리스트의 항목 하나"
+      ],
+      "lab": [
+        "a place to try ideas and run experiments",
+        "실험실"
+      ],
+      "launch": [
+        "the start of a rocket flight",
+        "로켓 발사"
+      ],
+      "lift": [
+        "lift off means to leave the ground",
+        "lift off로 쓰여 지면에서 떠오르다"
+      ],
+      "list": [
+        "a group of values kept in a certain order",
+        "리스트, 값을 순서대로 모아 둔 것"
+      ],
+      "nasa": [
+        "the US space agency that studies Earth and space",
+        "미국 항공우주국"
+      ],
+      "reading": [
+        "one value shown by a measuring tool",
+        "한 번 측정한 값"
+      ],
+      "record": [
+        "to write down a result or the result itself",
+        "기록하다, 측정 기록"
+      ],
+      "report": [
+        "a short account of what someone found",
+        "관측 결과를 정리한 보고서"
+      ],
+      "rocket": [
+        "a vehicle that can carry things into space",
+        "로켓"
+      ],
+      "sensor": [
+        "a tool that can measure things like temperature",
+        "센서, 기온 같은 값을 재는 장치"
+      ],
+      "separate": [
+        "to show where one item ends and another begins",
+        "나누다, 구분하다"
+      ],
+      "site": [
+        "a place where something happens",
+        "장소, 여기서는 발사장"
+      ],
+      "square": [
+        "square brackets are the marks [ and ]",
+        "square brackets로 쓰여 대괄호"
+      ],
+      "station": [
+        "a place with tools for a special job",
+        "관측소, 특정 일을 하는 장소"
+      ],
+      "study": [
+        "to look at something carefully to learn about it",
+        "자세히 살펴보다"
+      ],
+      "team": [
+        "a group of people working together",
+        "팀, 함께 일하는 사람들"
+      ],
+      "tell": [
+        "to give someone information",
+        "알려 주다"
+      ],
+      "temperature": [
+        "how hot or cold something is",
+        "온도, 여기서는 기온"
+      ],
+      "temps": [
+        "a short name for a list of temperatures",
+        "기온 리스트에 붙인 변수 이름"
+      ],
+      "tool": [
+        "something that helps you do a job",
+        "도구, 여기서는 프로그램"
+      ],
+      "tower": [
+        "a tall structure that can hold weather sensors",
+        "탑, 여기서는 기상 관측탑"
+      ],
+      "t": [
+        "the name for the current temperature in this loop",
+        "반복할 때 지금 꺼낸 기온을 담는 변수"
+      ],
+      "weather": [
+        "what the air and sky are like outside",
+        "날씨"
+      ],
+      "wind": [
+        "air moving from one place to another",
+        "바람"
+      ]
+    },
+    "levels": [
+      {
+        "n": 0,
+        "type": "warmup",
+        "title": "Warm-up: Letters and Numbers",
+        "goal": "글자의 자리 번호와 합계를 구한 뒤 X를 세 칸 옮기기",
+        "items": [
+          {
+            "kind": "predict",
+            "from": "unit6",
+            "code": "abc = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\nprint(abc.index(\"Z\"))",
+            "inputs": [],
+            "expected": "25"
+          },
+          {
+            "kind": "predict",
+            "from": "unit5",
+            "code": "total = 0\nfor i in range(2, 8, 2):\n    total += i\nprint(total)",
+            "inputs": [],
+            "expected": "12"
+          },
+          {
+            "kind": "order",
+            "from": "unit6",
+            "prompt": "X를 세 칸 앞으로 옮겨 A를 출력하자. 알파벳 준비 → X의 번호 찾기 → 새 번호 계산 → 글자 출력 순서야. 네 줄 모두 왼쪽에 맞춰 줘.",
+            "lines": [
+              {
+                "text": "abc = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"",
+                "indent": 0
+              },
+              {
+                "text": "i = abc.index(\"X\")",
+                "indent": 0
+              },
+              {
+                "text": "spot = (i + 3) % 26",
+                "indent": 0
+              },
+              {
+                "text": "print(abc[spot])",
+                "indent": 0
+              }
+            ],
+            "inputs": [],
+            "expected": "A"
+          }
+        ],
+        "coach": "Z는 26번째 글자이고 번호는 25예요. 번호와 개수의 차이를 기억하면 리스트에서도 첫 자리를 찾기 쉬워요. 2번에서 막히면 8에 닿기 전에 어떤 수를 만나는지 물어보세요."
+      },
+      {
+        "n": 1,
+        "type": "reading",
+        "title": "Read: Rocket Launches and the Weather",
+        "goal": "발사장의 평균 기온이 같아도 가장 더웠던 순간이 다를 수 있는 이유 찾기",
+        "paragraphs": [
+          "The flag beside a rocket does not move. Is the air calm high above the ground, too? Before a rocket lifts off, the launch team checks the weather at different heights. Weather towers and balloons carry sensors that measure the air temperature and wind speed. A NASA team built a Python tool to show this data.",
+          "Now imagine a weather station at a rocket launch site. A sensor can collect many temperature readings in a single day. In our game, it takes a reading every 5 minutes. By the end of your first day, you have a long list of numbers. What can they tell you?",
+          "Two teams send you their reports. Both give an average temperature of 24 degrees Celsius. Did the air get just as hot at both sites? The same average can hide a big difference in the highest readings. Look at the highest reading on each list. Which site has the higher record?"
+        ],
+        "predict": {
+          "question": "Look at the title. What will you learn about?",
+          "choices": [
+            "How teams study the weather before a rocket launch",
+            "How teams build a rocket engine",
+            "How a rocket carries food into space"
+          ],
+          "answer": 0
+        },
+        "numberNotes": [
+          null,
+          {
+            "number": "5",
+            "note": "가상 기상 관측소에서 기온을 한 번씩 재는 간격(분)"
+          },
+          {
+            "number": "24",
+            "note": "두 발사장이 보고한 같은 평균 기온(℃)"
+          }
+        ],
+        "keySentences": [
+          "Before a rocket lifts off, the launch team checks the weather at different heights.",
+          "A sensor can collect many temperature readings in a single day.",
+          "The same average can hide a big difference in the highest readings."
+        ],
+        "keyReasons": [
+          "깃발 옆의 공기만 보고 높은 곳의 날씨까지 알 수 있을까? 이 문장이 답을 주고, 다음 문장이 여러 높이에서 관측하는 방법을 보여 줘.",
+          "5분마다 기온을 재면 하루가 끝날 때 긴 목록이 생겨. 그 두 장면을 한 문장으로 설명해 줘.",
+          "두 보고서의 평균은 같아. 그래도 가장 더웠을 때의 기온은 다를 수 있다는 말이야. 그래서 마지막 문장에서 최고 기록을 찾아보라고 해."
+        ],
+        "coach": "첫 문단의 깃발은 상상 장면이에요. NASA 기술보고서 「The Weather Analysis Display (WAND) Tool」 PDF 1쪽에서 발사 당일 파이썬으로 기상 자료를 표시한 사례와 관측탑 및 저해상도 AMPS 기구의 기온·바람 관측을 확인했어요. https://ntrs.nasa.gov/api/citations/20190000739/downloads/20190000739.pdf\n5분 간격과 센서 수, 두 발사장의 측정값과 평균 24℃, 미션의 지연 시간은 모두 실습용 가상 조건이에요. 실제 발사 허용 기준을 정하는 활동은 다루지 않아요. ‘두 팀에 기록 하나씩만 더 보내 달라고 한다면 어떤 기록을 고를래?’라고 물어보세요."
+      },
+      {
+        "n": 2,
+        "type": "math",
+        "title": "Think: Same Average, Different Records",
+        "goal": "측정 횟수를 계산하고 두 발사장의 평균과 최고 기온 비교하기 · 숫자만 입력해 봐",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "In our game, one sensor takes 12 readings each hour. How many readings does it take in 24 hours?",
+            "answers": [
+              "288"
+            ],
+            "hint": "12 × 24가 커 보이면 12 × 20과 12 × 4를 따로 구해 더해 봐."
+          },
+          {
+            "id": "q2",
+            "prompt": "Each sensor takes 288 readings a day. How many readings do 10 sensors take in 7 days?",
+            "answers": [
+              "20160"
+            ],
+            "hint": "센서 10대가 하루에 모으는 기록은 2,880개야. 일주일은 며칠이지?"
+          },
+          {
+            "id": "q3",
+            "prompt": "To find the average, add the numbers and divide by how many there are. For 2, 4 and 6, the average is (2 + 4 + 6) ÷ 3 = 4. At Site A, the temperatures are 22℃, 24℃ and 26℃. What is the average in ℃?",
+            "answers": [
+              "24"
+            ],
+            "hint": "세 기온을 더하면 72야. 세 번 잰 값이니까 72를 몇으로 나눌까?"
+          },
+          {
+            "id": "q4",
+            "prompt": "At Site B, the temperatures are 20℃, 32℃ and 20℃. What is the average in ℃?",
+            "answers": [
+              "24"
+            ],
+            "hint": "20이 두 번 있어도 두 번 다 더해. 모두 세 번 측정했어."
+          },
+          {
+            "id": "q5",
+            "prompt": "Site A recorded 22℃, 24℃ and 26℃. Site B recorded 20℃, 32℃ and 20℃. Find the highest reading at each site. What is the difference in degrees?",
+            "answers": [
+              "6"
+            ],
+            "hint": "가장 큰 수를 하나씩 골라 봐. A는 맨 끝에, B는 가운데에 있어. 두 수의 차이는 얼마일까?"
+          }
+        ],
+        "coach": "3번의 2, 4, 6은 풀이 예시예요. 3번과 4번의 답이 모두 24인 이유를 묻고 싶다면 ‘두 팀이 세 번씩 잰 기온을 모두 더하면 각각 얼마지?’라고 해 보세요. 최고 기록은 26℃와 32℃로 6℃ 차이가 나요."
+      },
+      {
+        "n": 3,
+        "type": "concept",
+        "title": "A List of Temperatures",
+        "goal": "기온을 한 줄에 모으기 · 예측할 때 숫자 양쪽에 [ ]도 적어 줘",
+        "explain": "A list keeps values in order. Put the values inside square brackets and use commas to separate them.",
+        "example": "temps = [22, 24, 26]\nprint(temps)",
+        "predicts": [
+          {
+            "code": "temps = [22]\nprint(temps)",
+            "inputs": [],
+            "expected": "[22]"
+          }
+        ],
+        "challenge": {
+          "kind": "write",
+          "prompt": "기온 한 개가 빠졌어. 22와 26 사이에 24를 넣어 세 번의 기록을 완성해 봐.",
+          "code": "temps = [22, 26]\nprint(temps)",
+          "inputs": [],
+          "expected": "[22, 24, 26]",
+          "hints": [
+            "숫자 사이는 쉼표로 나눠.",
+            "첫 줄을 temps = [22, 24, 26]으로 바꿔 봐."
+          ],
+          "solution": "temps = [22, 24, 26]\nprint(temps)"
+        },
+        "coach": "22는 숫자 하나이고 [22]는 숫자 한 개가 담긴 리스트예요. 숫자 하나만 예측했으면 바깥의 대괄호를 손으로 짚어 주세요."
+      },
+      {
+        "n": 4,
+        "type": "concept",
+        "title": "Pick a Reading",
+        "goal": "0번부터 세어 원하는 시각의 기온 꺼내기",
+        "explain": "The first reading is at index 0, just like the first letter in a string. Use temps[1] for the second reading.",
+        "example": "temps = [22, 24, 26]\nprint(temps[0])",
+        "block": "[temps] 의 (1) 번째 항목",
+        "predicts": [
+          {
+            "code": "temps = [22, 24, 26]\nprint(temps[1])",
+            "inputs": [],
+            "expected": "24"
+          },
+          {
+            "code": "temps = [20, 32, 20]\nprint(temps[2])",
+            "inputs": [],
+            "expected": "20"
+          }
+        ],
+        "challenge": {
+          "kind": "write",
+          "prompt": "A 발사장의 마지막 기온 26을 출력해 봐. 두 번째 줄의 번호 하나만 바꾸면 돼.",
+          "code": "temps = [22, 24, 26]\nprint(temps[0])",
+          "inputs": [],
+          "expected": "26",
+          "hints": [
+            "첫 자리는 0번이야. 세 번째 자리까지 세어 봐.",
+            "22, 24, 26 아래에 0, 1, 2를 써 보면 26은 2번이야."
+          ],
+          "solution": "temps = [22, 24, 26]\nprint(temps[2])"
+        },
+        "coach": "엔트리의 첫 번째 항목과 파이썬의 0번 항목이 같아요. B 발사장의 2번 값이 처음과 같은 20인 것도 짚어 보세요."
+      },
+      {
+        "n": 5,
+        "type": "concept",
+        "title": "Count the Readings",
+        "goal": "수가 몇 자리든 리스트에서는 항목 한 개로 세기",
+        "explain": "In a string, len() counts characters. In a list, len() counts items, even if one number has many digits.",
+        "example": "temps = [22, 24, 26]\nprint(len(temps))",
+        "block": "[temps] 항목 수",
+        "predicts": [
+          {
+            "code": "print(len(\"12345\"))",
+            "inputs": [],
+            "expected": "5"
+          },
+          {
+            "code": "print(len([12345]))",
+            "inputs": [],
+            "expected": "1"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "12와 345를 담았어. len()은 몇 개로 셀까?",
+          "code": "print(len([12, 345]))",
+          "inputs": [],
+          "expected": "2",
+          "hints": [
+            "쉼표 왼쪽과 오른쪽에 숫자가 하나씩 있어.",
+            "12가 한 개, 345가 한 개야."
+          ],
+          "solution": "2"
+        },
+        "coach": "같은 12345도 따옴표 안에서는 다섯 글자, 대괄호 안에서는 값 한 개예요. 길이가 길어 보이는 수를 써도 측정 횟수는 달라지지 않아요."
+      },
+      {
+        "n": 6,
+        "type": "concept",
+        "title": "Add Every Reading",
+        "goal": "리스트를 처음부터 끝까지 돌며 모든 기온 더하기",
+        "explain": "A for loop puts each reading into t, one at a time. Add t to total inside the loop.",
+        "example": "total = 0\nfor t in [2, 4, 6]:\n    total += t\nprint(total)",
+        "predicts": [
+          {
+            "code": "total = 0\nfor t in [22, 24, 26]:\n    total += t\nprint(total)",
+            "inputs": [],
+            "expected": "72"
+          }
+        ],
+        "challenge": {
+          "kind": "write",
+          "prompt": "20, 32, 20을 차례로 더하고 싶어. 빠진 마지막 20을 리스트 끝에 넣어 봐.",
+          "code": "total = 0\nfor t in [20, 32]:\n    total += t\nprint(total)",
+          "inputs": [],
+          "expected": "72",
+          "hints": [
+            "같은 온도도 측정한 횟수만큼 기록해.",
+            "두 번째 줄의 리스트를 [20, 32, 20]으로 바꿔 봐."
+          ],
+          "solution": "total = 0\nfor t in [20, 32, 20]:\n    total += t\nprint(total)"
+        },
+        "coach": "Unit 6에서는 한 글자씩 꺼냈고 여기서는 숫자 하나씩 꺼내요. t는 지금 읽은 값, total은 지금까지 더한 값이에요. 두 발사장의 합계가 같다는 점을 아이가 발견하는지 보세요."
+      },
+      {
+        "n": 7,
+        "type": "concept",
+        "title": "Keep the Highest Reading",
+        "goal": "새 기온이 더 높을 때만 최고 기록 바꾸기",
+        "explain": "The variable high holds the highest temperature so far. Change it only if the new reading is higher.",
+        "example": "high = 18\nif 21 > high:\n    high = 21\nprint(high)",
+        "block": "만일 <(21) > (high)> 이라면",
+        "predicts": [
+          {
+            "code": "high = 22\nif 26 > high:\n    high = 26\nprint(high)",
+            "inputs": [],
+            "expected": "26"
+          },
+          {
+            "code": "high = 22\nif 20 > high:\n    high = 20\nprint(high)",
+            "inputs": [],
+            "expected": "22"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "이번에는 새 기온과 최고 기록이 같아. 마지막에 어떤 숫자가 보일까?",
+          "code": "high = 24\nif 24 > high:\n    high = 24\nprint(high)",
+          "inputs": [],
+          "expected": "24",
+          "hints": [
+            "24가 24보다 클까?",
+            "같으면 > 조건은 False야. 원래 기록 24가 그대로 남아."
+          ],
+          "solution": "24"
+        },
+        "coach": "두 번째 예측에서 20을 골랐다면 ‘20이 나온 순간 22였던 기록을 지워도 될까?’라고 물어보세요. 들여쓴 줄을 건너뛰고도 마지막 print는 실행돼요."
+      },
+      {
+        "n": 8,
+        "type": "combo",
+        "title": "Find the Average",
+        "goal": "기온을 더하고 측정 횟수로 나누어 A의 평균 구하기",
+        "intro": "A 발사장에서 기온을 세 번 쟀어. t에는 지금 읽는 기온, total에는 지금까지 더한 값이 들어가. 마지막에는 len(temps)로 몇 번 쟀는지 세어 나눠. 예를 들어 12 / 3의 출력은 4.0이야.",
+        "code": "temps = [22, 24, 26]\ntotal = 0\nfor t in temps:\n    total += t\nprint(total / len(temps))",
+        "inputs": [],
+        "expected": "24.0",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "temps": "[22, 24, 26]"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "temps": "[22, 24, 26]",
+              "total": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "temps": "[22, 24, 26]",
+              "total": "0",
+              "t": "22"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 4,
+            "vars": {
+              "temps": "[22, 24, 26]",
+              "total": "22",
+              "t": "22"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "temps": "[22, 24, 26]",
+              "total": "22",
+              "t": "24"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "temps": "[22, 24, 26]",
+              "total": "46",
+              "t": "24"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "temps": "[22, 24, 26]",
+              "total": "46",
+              "t": "26"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "temps": "[22, 24, 26]",
+              "total": "72",
+              "t": "26"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 5,
+            "vars": {
+              "temps": "[22, 24, 26]",
+              "total": "72",
+              "t": "26"
+            },
+            "output": "24.0",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "기온을 두 번만 쟀어. 마지막에 어떤 평균이 나올까? /로 나눈 결과이니 소수점까지 적어 봐.",
+          "code": "temps = [20, 26]\ntotal = 0\nfor t in temps:\n    total += t\nprint(total / len(temps))",
+          "inputs": [],
+          "expected": "23.0",
+          "hints": [
+            "합은 46이야. 이번에는 몇 번 쟀지?",
+            "46을 2로 나누면 23이야. 파이썬의 / 결과는 23.0으로 보여."
+          ],
+          "solution": "23.0"
+        },
+        "coach": "첫 기온이 t에 담기는 순간과 두 번째 값까지 더하는 순간을 물어요. 72는 합계이고 24.0은 평균이에요. Unit 1의 /는 나누어떨어져도 소수점이 보인다는 걸 연결해 주세요."
+      },
+      {
+        "n": 9,
+        "type": "combo",
+        "title": "Find the Highest Temperature",
+        "goal": "첫 기온부터 하나씩 비교해 B의 최고 기록 찾기",
+        "intro": "B의 평균 기온은 A와 같은 24℃야. 최고 기온도 A의 26℃와 같을까? 첫 기온을 high에 넣고 출발해. 마지막 기온이 더 낮아지면 최고 기록도 내려갈까? 어느 줄을 건너뛰는지 지켜봐. 비교 상자에는 True 또는 False를 써 줘.",
+        "code": "temps = [20, 32, 20]\nhigh = temps[0]\nfor t in temps:\n    if t > high:\n        high = t\nprint(high)",
+        "inputs": [],
+        "expected": "32",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "temps": "[20, 32, 20]"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "temps": "[20, 32, 20]",
+              "high": "20"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "temps": "[20, 32, 20]",
+              "high": "20",
+              "t": "20"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "temps": "[20, 32, 20]",
+              "high": "20",
+              "t": "20"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "temps": "[20, 32, 20]",
+              "high": "20",
+              "t": "32"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "temps": "[20, 32, 20]",
+              "high": "20",
+              "t": "32"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 5,
+            "vars": {
+              "temps": "[20, 32, 20]",
+              "high": "32",
+              "t": "32"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "temps": "[20, 32, 20]",
+              "high": "32",
+              "t": "20"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "temps": "[20, 32, 20]",
+              "high": "32",
+              "t": "20",
+              "20 > 32": "False"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 6,
+            "vars": {
+              "temps": "[20, 32, 20]",
+              "high": "32",
+              "t": "20"
+            },
+            "output": "32",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "마지막에 21을 확인하고 나면 최고 기록은 얼마일까? 숫자 하나만 써 봐.",
+          "code": "temps = [19, 27, 21]\nhigh = temps[0]\nfor t in temps:\n    if t > high:\n        high = t\nprint(high)",
+          "inputs": [],
+          "expected": "27",
+          "hints": [
+            "기록은 19에서 시작해. 다음 기온 27은 더 높아.",
+            "21은 27보다 낮아. high를 바꾸는 줄은 건너뛰어."
+          ],
+          "solution": "27"
+        },
+        "coach": "32를 만났을 때의 기록과 마지막 비교의 참·거짓만 물어요. A와 B의 평균은 둘 다 24℃예요. 가장 더웠던 순간은 B가 A보다 6℃ 더 높아요. 아이가 지금 기온 t와 최고 기록 high를 구분하면 충분해요."
+      },
+      {
+        "n": 10,
+        "type": "mission",
+        "title": "Bug Hunt: Rocket Launch Delays",
+        "goal": "로켓 세 대의 기록에서 가장 긴 지연 시간과 평균 지연 시간 구하기",
+        "parts": [
+          {
+            "id": "a",
+            "kind": "bug",
+            "title": "Find the Longest Delay",
+            "guide": "로켓 세 대가 각각 5분, 20분, 5분 늦게 출발했어. 가장 긴 시간을 찾는데 5분이 나와. if 줄의 비교 기호 하나만 고쳐 봐.",
+            "code": "delays = [5, 20, 5]\nhigh = delays[0]\nfor t in delays:\n    if t < high:\n        high = t\nprint(high)",
+            "inputs": [],
+            "expected": "20",
+            "hints": [
+              "high보다 작은 시간이 나올 때 기록을 바꾸고 있어.",
+              "if t < high: 에서 <를 >로 바꿔 봐."
+            ],
+            "solution": "delays = [5, 20, 5]\nhigh = delays[0]\nfor t in delays:\n    if t > high:\n        high = t\nprint(high)"
+          },
+          {
+            "id": "b",
+            "kind": "blank",
+            "title": "Find the Average Delay",
+            "guide": "로켓 한 대가 평균 몇 분 늦었을까? ___ 두 곳만 채워 봐. 첫 칸에는 이번에 더할 값의 이름, 둘째 칸에는 개수를 세는 함수 이름이 들어가.",
+            "code": "delays = [5, 20, 5]\ntotal = 0\nfor t in delays:\n    total += ___\nprint(total / ___(delays))",
+            "inputs": [],
+            "expected": "10.0",
+            "hints": [
+              "for 다음에 있는 글자가 이번 지연 시간을 받아. 개수를 셀 때는 Level 5를 떠올려 봐.",
+              "첫 칸에는 t, 둘째 칸에는 len만 써. 괄호는 이미 있어."
+            ],
+            "solution": "delays = [5, 20, 5]\ntotal = 0\nfor t in delays:\n    total += t\nprint(total / len(delays))"
+          }
+        ],
+        "celebrate": "발사 기록 분석 완료! 가장 오래 기다린 로켓은 20분, 세 로켓은 평균 10.0분 늦었어. 기온을 살핀 방법이 시간에도 통했네!",
+        "coach": "세 로켓의 지연 시간을 분 단위로 정한 가상 자료예요. a는 실행되지만 작은 값을 고르는 버그예요. b에서는 t가 이번 로켓의 지연 시간이고 len(delays)가 로켓의 수라는 점을 아이가 설명해 보면 좋아요."
+      }
+    ]
   }
 ];
