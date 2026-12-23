@@ -1,0 +1,5 @@
+# 사이트 파일(*.html, *.js)만 dist로 복사해서 올리고, 기록 저장 함수는 netlify/functions에서 가져옴
+[build]
+  command = "rm -rf dist && mkdir dist && cp *.html *.js dist/"
+  publish = "dist"
+  functions = "netlify/functions"

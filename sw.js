@@ -1,7 +1,7 @@
 // Python Lab 오프라인 저장 장치 (서비스 워커)
 // - 사이트 파일: 인터넷이 되면 최신 파일을 받고, 안 되거나 4초 넘게 느리면 저장된 파일을 씀
 // - 파이썬 엔진(cdn.jsdelivr.net): 한 번 받으면 저장해 두고 그다음부터는 저장본을 씀
-// - 기록 전송(구글): 저장하지 않고 그대로 통과
+// - 기록 전송(/api/): 저장하지 않고 그대로 통과
 const SITE_CACHE = 'pl-site-v1';
 const LIB_CACHE = 'pl-lib-pyodide-0.26.4';
 const KEEP = [SITE_CACHE, LIB_CACHE];
@@ -26,6 +26,7 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.hostname.endsWith('google.com') || url.hostname.endsWith('googleusercontent.com')) return;
+  if (url.origin === self.location.origin && url.pathname.startsWith('/api/')) return;
   if (url.hostname === 'cdn.jsdelivr.net') {
     event.respondWith(cacheFirst(req));
     return;

@@ -1510,6 +1510,7 @@
         } catch (e) {
           // Safe in-memory fallback when localStorage is unavailable
         }
+        if (typeof plAfterSave === 'function') plAfterSave();
       }
 
       function loadRetryQueue() {
@@ -1532,7 +1533,129 @@
         } catch (e) {
           // Safe in-memory fallback
         }
+        if (typeof plSchedule === 'function') plSchedule(5000);
       }
+
+
+      /* ------------------------------------------------------------------------
+         1-B. 기록 전송 (엄마 리포트용) — 진행 상태 전체를 /api/log로 보냄.
+              인터넷이 없으면 노트북에 두었다가 연결되면 다시 보냄.
+         ------------------------------------------------------------------------ */
+      const PL_LOG_KEY = 'python_lab_log_v1';
+      const PL_ACT_KEY = 'python_lab_activity_v1';
+      const PL_DEV_KEY = 'python_lab_device_v1';
+      const PL_DIRTY_KEY = 'python_lab_unsent_v1';
+      const PL_SYNC_URL = '/api/log';
+
+      function plRead(key, fallback) {
+        try { const raw = window.localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+        catch (e) { return fallback; }
+      }
+      function plWrite(key, val) {
+        try { window.localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* ignore */ }
+      }
+      function plLocalDate(t) {
+        const d = new Date(t);
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      let plDevice = plRead(PL_DEV_KEY, null);
+      if (!plDevice || !/^[a-z0-9]{8,32}$/.test(plDevice)) {
+        plDevice = '';
+        for (let i = 0; i < 16; i++) plDevice += 'abcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 36)];
+        plWrite(PL_DEV_KEY, plDevice);
+      }
+      let plLogArr = plRead(PL_LOG_KEY, []);
+      if (!Array.isArray(plLogArr)) plLogArr = [];
+      let plAct = plRead(PL_ACT_KEY, {});
+      if (!plAct || typeof plAct !== 'object') plAct = {};
+      let plKnownDone = null;
+      let plTimer = null;
+      let plSending = false;
+
+      function plWhere() {
+        const m = String(window.location.hash || '').match(/^#([A-Za-z0-9_]+)-(\d+)$/);
+        return m ? { u: m[1], n: Number(m[2]) } : { u: null, n: null };
+      }
+      function plTouch() {
+        const now = Date.now();
+        const day = plLocalDate(now);
+        const minute = Math.floor(now / 60000);
+        const a = plAct[day] || (plAct[day] = { minutes: 0, last: 0, first: now });
+        if (a.last !== minute) { a.minutes += 1; a.last = minute; }
+        a.end = now;
+        plWrite(PL_ACT_KEY, plAct);
+      }
+      function plLog(type, extra) {
+        const w = plWhere();
+        const e = Object.assign({ t: Date.now(), type: type, u: w.u, n: w.n }, extra || {});
+        plLogArr.push(e);
+        if (plLogArr.length > 4000) plLogArr = plLogArr.slice(-4000);
+        plWrite(PL_LOG_KEY, plLogArr);
+        plSchedule(4000);
+      }
+      function plDoneSet() {
+        const set = {};
+        Object.keys(store || {}).forEach(function (uid) {
+          const up = store[uid];
+          if (!up || typeof up !== 'object') return;
+          Object.keys(up).forEach(function (n) { if (up[n] && up[n].completed) set[uid + '-' + n] = true; });
+        });
+        return set;
+      }
+      function plAfterSave() {
+        const now = plDoneSet();
+        if (plKnownDone) {
+          Object.keys(now).forEach(function (k) {
+            if (!plKnownDone[k]) {
+              const i = k.lastIndexOf('-');
+              plLogArr.push({ t: Date.now(), type: 'done', u: k.slice(0, i), n: Number(k.slice(i + 1)) });
+            }
+          });
+          plWrite(PL_LOG_KEY, plLogArr);
+        }
+        plKnownDone = now;
+        plTouch();
+        plSchedule(5000);
+      }
+      function plHasData() {
+        return Object.keys(plDoneSet()).length > 0 || plLogArr.length > 0 || Object.keys(plAct).length > 0;
+      }
+      function plSchedule(ms) {
+        plWrite(PL_DIRTY_KEY, true);
+        if (plTimer) clearTimeout(plTimer);
+        plTimer = setTimeout(plSend, ms);
+      }
+      function plPayload() {
+        const ua = navigator.userAgent || '';
+        const label = (/Windows/.test(ua) ? 'Windows' : /Mac OS/.test(ua) ? 'Mac' : /Android/.test(ua) ? 'Android' :
+          /iPhone|iPad/.test(ua) ? 'iPhone/iPad' : /CrOS/.test(ua) ? 'Chromebook' : 'Other') +
+          (/Edg\//.test(ua) ? ' Edge' : /Chrome\//.test(ua) ? ' Chrome' : /Safari\//.test(ua) ? ' Safari' : '');
+        return JSON.stringify({ device: plDevice, label: label, sentAt: Date.now(), store: store, retry: retryQueue, log: plLogArr, activity: plAct });
+      }
+      function plSend(useBeacon) {
+        plTimer = null;
+        if (!plRead(PL_DIRTY_KEY, false) || !plHasData()) return;
+        if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
+        const body = plPayload();
+        if (useBeacon === true && navigator.sendBeacon) {
+          try { if (navigator.sendBeacon(PL_SYNC_URL, new Blob([body], { type: 'application/json' }))) plWrite(PL_DIRTY_KEY, false); } catch (e) { /* ignore */ }
+          return;
+        }
+        if (plSending) { plSchedule(3000); return; }
+        plSending = true;
+        fetch(PL_SYNC_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: body, keepalive: body.length < 60000 })
+          .then(function (res) { if (res.ok) plWrite(PL_DIRTY_KEY, false); else plSchedule(60000); })
+          .catch(function () { plSchedule(60000); })
+          .then(function () { plSending = false; });
+      }
+      window.addEventListener('online', function () { plSchedule(1500); });
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden' && plRead(PL_DIRTY_KEY, false)) plSend(true);
+      });
+      document.addEventListener('click', function () { plTouch(); }, true);
+      plKnownDone = plDoneSet();
+      if (plHasData()) plSchedule(3000);
 
       function makeRetryKey(fromUnit, code, inputs, expected) {
         return [
@@ -1545,6 +1668,7 @@
 
       function recordWrongPrediction(unit, levelN, code, inputs, expected) {
         if (!unit || !code) return;
+        plLog('wrong', { u: unit.id, n: levelN, code: String(code).slice(0, 300), expected: String(expected == null ? '' : expected).slice(0, 200) });
         const key = makeRetryKey(unit.id, code, inputs, expected);
         const existing = retryQueue.find(function (item) { return item && item.key === key; });
         if (existing) {
@@ -2248,6 +2372,7 @@
         if (btn) {
           btn.addEventListener('click', function () {
             lp.hints[hintKey] = stage + 1;
+            plLog('hint', { k: hintKey, stage: stage + 1 });
             saveStore();
             renderHints(containerId, lp, hintKey, hintsArr, solution);
           });
@@ -3132,6 +3257,7 @@
               }
             } else {
               lp.mathAttempts[q.id] = (lp.mathAttempts[q.id] || 0) + 1;
+              plLog('mathWrong', { q: q.id, answer: String(rawVal).slice(0, 40) });
               const msg = lp.mathAttempts[q.id] === 1
                 ? ('💡 ' + (q.hint || '다시 생각해 봐.'))
                 : '📖 Level 1 글을 다시 읽어 봐';
