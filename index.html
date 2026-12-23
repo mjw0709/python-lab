@@ -200,6 +200,29 @@
       gap: 18px;
     }
 
+    /* Compact unit tiles (many units) */
+    .continue-card { display:flex; align-items:center; gap:16px; width:100%; text-align:left; cursor:pointer;
+      border-radius: var(--radius-lg); padding:16px 20px; margin-bottom:16px; border:2px solid; font-family: var(--font-sans);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.26); transition: transform .16s ease; }
+    .continue-card:hover { transform: translateY(-2px); }
+    .continue-play { font-size:1.9rem; line-height:1; }
+    .continue-label { font-size:.85rem; font-weight:800; opacity:.85; }
+    .continue-title { font-size:1.15rem; font-weight:800; margin-top:2px; }
+    .continue-sub { font-size:.92rem; font-weight:600; opacity:.85; }
+    .unit-tiles { display:grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap:10px; }
+    .unit-tile { position:relative; border-radius:14px; padding:10px 11px 11px; border:2px solid transparent; cursor:pointer;
+      text-align:left; font-family: var(--font-sans); display:flex; flex-direction:column; gap:6px; min-height:104px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.24); transition: transform .14s ease; }
+    .unit-tile:hover { transform: translateY(-2px); }
+    .unit-tile.done { opacity: .78; }
+    .tile-num { font-size:1.35rem; font-weight:900; line-height:1; }
+    .tile-check { position:absolute; top:8px; right:10px; font-size:1rem; font-weight:900; }
+    .tile-name { font-size:.9rem; font-weight:700; line-height:1.25; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .tile-bar { margin-top:auto; height:6px; border-radius:999px; background:rgba(255,255,255,.18); overflow:hidden; }
+    .tile-bar i { display:block; height:100%; }
+    .tile-count { font-size:.75rem; font-weight:700; opacity:.8; }
+    @media (max-width: 480px) { .unit-tiles { grid-template-columns: repeat(3, 1fr); gap:8px; } .unit-tile { min-height:92px; padding:8px; } .tile-name { font-size:.8rem; } }
+
     .unit-card {
       border-radius: var(--radius-lg);
       padding: 22px;
@@ -2498,6 +2521,35 @@
       /* ------------------------------------------------------------------------
          6. Screen 1: Main Screen
          ------------------------------------------------------------------------ */
+      const PL_LAST_KEY = 'python_lab_last_v1';
+      function isLevelDone(unit, lv) {
+        const up = store[unit.id];
+        return Boolean(up && up[String(lv.n)] && up[String(lv.n)].completed);
+      }
+      function firstOpenLevel(unit) {
+        const lvls = (unit.levels || []).slice().sort(function (a, b) { return a.n - b.n; });
+        return lvls.find(function (lv) { return !isLevelDone(unit, lv); }) || null;
+      }
+      function findContinue(list) {
+        let last = null;
+        try { last = JSON.parse(window.localStorage.getItem(PL_LAST_KEY) || 'null'); } catch (e) { last = null; }
+        const startIdx = last ? list.findIndex(function (u) { return u && u.id === last.u; }) : -1;
+        if (startIdx >= 0) {
+          const u = list[startIdx];
+          const lv = (u.levels || []).find(function (l) { return l.n === last.n; });
+          if (lv && !isLevelDone(u, lv)) return { unit: u, level: lv };
+          for (let i = startIdx; i < list.length; i++) {
+            const open = firstOpenLevel(list[i]);
+            if (open) return { unit: list[i], level: open };
+          }
+        }
+        for (let i = 0; i < list.length; i++) {
+          const open = firstOpenLevel(list[i]);
+          if (open) return { unit: list[i], level: open };
+        }
+        return null;
+      }
+
       function renderMainScreen() {
         applyTheme({ main: '#071026', accent: '#ffc94a', soft: '#101f44' }, true);
         const root = document.getElementById('appRoot');
@@ -2518,7 +2570,29 @@
             getPyPillHtml() +
           '</header>' +
           colabBannerHtml() +
-          '<section class="unit-grid" id="unitGrid"></section>';
+          '<div id="continueSlot"></div>' +
+          '<section class="unit-tiles" id="unitGrid"></section>';
+
+        const cont = findContinue(list.filter(function (u) { try { validateUnit(u); return true; } catch (e) { return false; } }));
+        if (cont) {
+          const ct = cont.unit.theme || { main: '#0b1a3a', accent: '#ffc94a' };
+          const cbtn = document.createElement('button');
+          cbtn.type = 'button';
+          cbtn.className = 'continue-card';
+          cbtn.style.background = ct.main || '#0b1a3a';
+          cbtn.style.color = contrastText(ct.main || '#0b1a3a');
+          cbtn.style.borderColor = ct.accent || '#ffc94a';
+          const anyDone = list.some(function (u) { return countCompletedLevels(u) > 0; });
+          cbtn.innerHTML =
+            '<span class="continue-play">▶</span>' +
+            '<span><div class="continue-label">' + (anyDone ? '이어서 하기' : '여기서 시작!') + '</div>' +
+            '<div class="continue-title">Unit ' + esc(cont.unit.number) + ' · ' + (cont.level.n === 0 ? '워밍업' : 'Level ' + esc(cont.level.n)) + '</div>' +
+            '<div class="continue-sub">' + esc(cont.unit.titleKo || cont.unit.title) + '</div></span>';
+          cbtn.addEventListener('click', function () {
+            window.location.hash = '#' + cont.unit.id + '-' + cont.level.n;
+          });
+          document.getElementById('continueSlot').appendChild(cbtn);
+        }
 
         const grid = document.getElementById('unitGrid');
         list.forEach(function (unit) {
@@ -2527,54 +2601,36 @@
             const t = unit.theme || { main: '#0b1a3a', accent: '#ffc94a', soft: '#1c3366' };
             const cardBg = t.main || '#0b1a3a';
             const cardAccent = t.accent || '#ffc94a';
-            const cardSoft = t.soft || '#1c3366';
             const fg = contrastText(cardBg);
-            const accentFg = contrastText(cardAccent);
-            const softFg = contrastText(cardSoft);
             const regs = getRegularLevels(unit);
             const total = regs.length;
             const done = countCompletedLevels(unit);
             const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-            const warmupLv = getWarmupLevel(unit);
-            const warmupDone = warmupLv && store[unit.id] && store[unit.id][String(warmupLv.n)] && store[unit.id][String(warmupLv.n)].completed;
+            const allDone = total > 0 && done === total;
 
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = 'unit-card';
+            btn.className = 'unit-tile' + (allDone ? ' done' : '');
             btn.style.background = cardBg;
             btn.style.color = fg;
-            btn.style.borderColor = cardAccent;
-
-            const chipsHtml = (Array.isArray(unit.concepts) ? unit.concepts : []).map(function (c) {
-              return '<span class="concept-chip" style="background:' + esc(cardSoft) + '; color:' + esc(softFg) + ';">' + esc(c) + '</span>';
-            }).join('');
-
+            btn.style.borderColor = (cont && cont.unit.id === unit.id) ? cardAccent : 'transparent';
+            btn.title = (unit.title || '') + (unit.subject ? ' · ' + unit.subject : '');
             btn.innerHTML =
-              '<div class="unit-card-top">' +
-                '<div>' +
-                  '<span class="unit-badge" style="background:' + esc(cardAccent) + '; color:' + esc(accentFg) + ';">Unit ' + esc(unit.number) + '</span>' +
-                  (warmupDone ? '<span class="warmup-chip-badge">워밍업 ✓</span>' : '') +
-                '</div>' +
-                '<span class="unit-subject">' + esc(unit.subject || '') + '</span>' +
-              '</div>' +
-              '<div>' +
-                '<h2 class="unit-card-title">' + esc(unit.title) + '</h2>' +
-                '<p class="unit-card-title-ko">' + esc(unit.titleKo || '') + '</p>' +
-              '</div>' +
-              '<div class="chip-row">' + chipsHtml + '</div>' +
-              '<div class="progress-wrap">' +
-                '<div class="progress-meta"><span>진행률</span><span>' + done + ' / ' + total + '</span></div>' +
-                '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%; background:' + esc(cardAccent) + ';"></div></div>' +
-              '</div>';
-
+              '<span class="tile-num" style="color:' + esc(cardAccent) + ';">' + esc(unit.number) + '</span>' +
+              (allDone ? '<span class="tile-check" style="color:' + esc(cardAccent) + ';">✓</span>' : '') +
+              '<span class="tile-name">' + esc(unit.titleKo || unit.title) + '</span>' +
+              '<span class="tile-count">' + done + ' / ' + total + '</span>' +
+              '<span class="tile-bar"><i style="width:' + pct + '%; background:' + esc(cardAccent) + ';"></i></span>';
             btn.addEventListener('click', function () {
               window.location.hash = '#' + unit.id;
             });
             grid.appendChild(btn);
           } catch (e) {
             const errCard = document.createElement('div');
-            errCard.className = 'unit-card error-card';
-            errCard.innerHTML = '<strong>⚠️ 이 Unit 데이터에 문제가 있어요</strong>';
+            errCard.className = 'unit-tile';
+            errCard.style.background = 'var(--err-bg)';
+            errCard.style.color = 'var(--err-text)';
+            errCard.innerHTML = '<span class="tile-num">⚠️</span><span class="tile-name">데이터 문제</span>';
             grid.appendChild(errCard);
           }
         });
@@ -4131,6 +4187,7 @@
             const lv = u.levels.find(function (l) { return l && l.n === maybeLevelN; });
             if (lv) {
               currentRoute = { view: 'level', unit: u, level: lv };
+              try { window.localStorage.setItem(PL_LAST_KEY, JSON.stringify({ u: u.id, n: lv.n })); } catch (e) { /* ignore */ }
               renderLevelScreen(u, lv);
               window.scrollTo({ top: 0 });
               return;
