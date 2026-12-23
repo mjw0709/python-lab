@@ -2185,5 +2185,758 @@ window.PL_UNITS_MORE = [
         "coach": "세 로켓의 지연 시간을 분 단위로 정한 가상 자료예요. a는 실행되지만 작은 값을 고르는 버그예요. b에서는 t가 이번 로켓의 지연 시간이고 len(delays)가 로켓의 수라는 점을 아이가 설명해 보면 좋아요."
       }
     ]
+  },
+  {
+    "id": "unit8",
+    "number": 8,
+    "title": "The Dice Experiment",
+    "titleKo": "주사위 실험",
+    "subject": "Math & Probability",
+    "concepts": [
+      "import random",
+      "random.randint()",
+      "random.seed()",
+      "counting rolls",
+      "roll == 6"
+    ],
+    "theme": {
+      "main": "#0c3631",
+      "accent": "#b8f584",
+      "soft": "#16554c"
+    },
+    "words": {
+      "case": [
+        "one way things could happen",
+        "경우, 상황"
+      ],
+      "castle": [
+        "a large building with strong walls and towers",
+        "성"
+      ],
+      "chance": [
+        "how likely something is to happen",
+        "가능성, 기회"
+      ],
+      "dice": [
+        "more than one die, used in many games",
+        "주사위들, die의 복수형"
+      ],
+      "die": [
+        "a small cube with numbers or dots on its sides",
+        "주사위 한 개"
+      ],
+      "dragon": [
+        "a large creature in stories that may breathe fire",
+        "이야기 속 용"
+      ],
+      "early": [
+        "before another time or event",
+        "이른, 앞선"
+      ],
+      "equal": [
+        "the same in size, number, or amount",
+        "같은, 동등한"
+      ],
+      "equally": [
+        "in the same amount or the same way",
+        "똑같이"
+      ],
+      "experiment": [
+        "a test you do to find something out",
+        "실험"
+      ],
+      "fair": [
+        "giving each number the same chance to appear",
+        "각 눈이 나올 가능성이 같은, 공정한"
+      ],
+      "five": [
+        "the number after four and before six",
+        "다섯, 5"
+      ],
+      "gate": [
+        "a large door that opens to let you through",
+        "성문, 출입문"
+      ],
+      "hit": [
+        "one roll that shows the number you want",
+        "원하는 눈이 한 번 나온 것"
+      ],
+      "import": [
+        "to bring tools into your Python program",
+        "파이썬에서 쓸 도구를 불러오다"
+      ],
+      "land": [
+        "to come to rest after moving through the air",
+        "굴러서 멈추다, 내려앉다"
+      ],
+      "large": [
+        "big in size or number",
+        "큰"
+      ],
+      "let": [
+        "to allow someone or something to do a job",
+        "~하게 하다"
+      ],
+      "memory": [
+        "the ability to remember what happened before",
+        "기억, 기억하는 능력"
+      ],
+      "must": [
+        "to have to do something",
+        "반드시 ~해야 하다"
+      ],
+      "open": [
+        "to move a door so you can pass through",
+        "열다"
+      ],
+      "per": [
+        "for each one",
+        "~마다, ~당"
+      ],
+      "player": [
+        "a person taking part in a game",
+        "게임 참가자"
+      ],
+      "pretend": [
+        "made up to act like the real thing",
+        "진짜처럼 만든, 가상의"
+      ],
+      "randint": [
+        "a Python tool that picks a whole number at random",
+        "정해진 범위에서 정수 하나를 무작위로 뽑는 함수"
+      ],
+      "random": [
+        "picked by chance, like a number on a die",
+        "무작위의, 파이썬에서는 무작위로 뽑는 도구 모음"
+      ],
+      "ready": [
+        "all set to begin",
+        "준비된"
+      ],
+      "replay": [
+        "to run the same thing again",
+        "다시 실행하다, 재생하다"
+      ],
+      "roll": [
+        "to toss a die, or one turn doing this",
+        "주사위를 굴리다, 한 번 굴린 결과"
+      ],
+      "round": [
+        "one part of a game that can be repeated",
+        "게임이나 실험 한 판"
+      ],
+      "row": [
+        "in a row means one right after another",
+        "in a row로 쓰여 연달아"
+      ],
+      "seed": [
+        "a number that sets where a random sequence starts",
+        "무작위 수를 뽑는 순서의 출발점을 정하는 시드"
+      ],
+      "set": [
+        "to choose a value for something",
+        "정하다, 설정하다"
+      ],
+      "teach": [
+        "to show someone how to do something",
+        "가르치다"
+      ],
+      "test": [
+        "a check that gives a yes or no answer",
+        "조건이 맞는지 확인하는 검사"
+      ],
+      "thousand": [
+        "ten groups of one hundred",
+        "천, 1,000"
+      ],
+      "top": [
+        "the part that faces up",
+        "위쪽, 윗면"
+      ],
+      "trap": [
+        "to keep someone in a place they cannot leave",
+        "가두다, 빠져나가지 못하게 하다"
+      ],
+      "wake": [
+        "to stop sleeping",
+        "잠에서 깨다"
+      ],
+      "whether": [
+        "used to ask if something will happen or not",
+        "~인지 아닌지"
+      ],
+      "appear": [
+        "to show up where you can see it",
+        "나타나다, 눈이 나오다"
+      ]
+    },
+    "levels": [
+      {
+        "n": 0,
+        "type": "warmup",
+        "title": "Warm-up: Check the Records",
+        "goal": "기록에서 한 값 꺼내기, 합계 구하기, 최고 기록 바꾸기",
+        "items": [
+          {
+            "kind": "predict",
+            "from": "unit7",
+            "code": "temps = [20, 32, 20]\nprint(temps[1])",
+            "inputs": [],
+            "expected": "32"
+          },
+          {
+            "kind": "predict",
+            "from": "unit5",
+            "code": "total = 0\nfor i in range(2, 8, 2):\n    total += i\nprint(total)",
+            "inputs": [],
+            "expected": "12"
+          },
+          {
+            "kind": "order",
+            "from": "unit7",
+            "prompt": "기록은 22에서 시작해. 새 기온 26이 더 높으면 기록을 바꾸고, 마지막에 최고 기록을 출력해 봐. 기록을 바꾸는 줄만 → 한 번 눌러 줘.",
+            "lines": [
+              {
+                "text": "high = 22",
+                "indent": 0
+              },
+              {
+                "text": "if 26 > high:",
+                "indent": 0
+              },
+              {
+                "text": "high = 26",
+                "indent": 1
+              },
+              {
+                "text": "print(high)",
+                "indent": 0
+              }
+            ],
+            "inputs": [],
+            "expected": "26"
+          }
+        ],
+        "coach": "지난 기온 기록으로 시작해요. 2번은 2, 4, 6을 모두 더해요. 나중에 같은 수를 놓고 개수만 셀 때 무엇이 달라지는지 연결해 주세요."
+      },
+      {
+        "n": 1,
+        "type": "reading",
+        "title": "Read: The Dragon and the Dice",
+        "goal": "다섯 번 동안 6이 안 나오면 마지막에는 꼭 6이 나올지 생각해 보기",
+        "paragraphs": [
+          "You are trapped in a castle with a sleeping dragon. To open the gate, you must roll a six before the dragon wakes up. You get 6 tries. Your first five rolls are two, five, one, three, and one. Does the last roll have to be a six?",
+          "The die has no memory of your earlier rolls. Each roll of a fair die gives every side the same chance to land on top. You could roll the same number twice in a row. You could even use up all your tries without a single six.",
+          "How long would it take to roll a die 6,000 times by hand? A computer can roll a pretend die and count the sixes for you. Imagine making a mark on paper for each six. Can you teach Python when to add a mark and when to skip it?"
+        ],
+        "predict": {
+          "question": "What will you try to find out in this story?",
+          "choices": [
+            "How long a dragon can sleep",
+            "Whether a six must appear in six rolls",
+            "How to build a castle gate"
+          ],
+          "answer": 1
+        },
+        "numberNotes": [
+          {
+            "number": "6",
+            "note": "용이 깨기 전까지 주사위를 굴릴 수 있는 총횟수"
+          },
+          null,
+          {
+            "number": "6,000",
+            "note": "컴퓨터로 주사위를 굴려 보려는 총횟수"
+          }
+        ],
+        "keySentences": [
+          "Does the last roll have to be a six?",
+          "Each roll of a fair die gives every side the same chance to land on top.",
+          "A computer can roll a pretend die and count the sixes for you."
+        ],
+        "keyReasons": [
+          "앞의 다섯 번에 6이 한 번도 안 나왔어. 이 질문을 읽으면 마지막 기회에 무엇을 알아보고 싶은지 알 수 있어.",
+          "같은 눈이 또 나올 수도 있고 6이 끝까지 안 나올 수도 있어. 두 가지 일이 모두 가능한 이유를 설명하는 문장이야.",
+          "손으로 수천 번 굴리는 문제를 어떻게 해결할지 알려 줘. 컴퓨터가 주사위를 굴리고 6의 횟수도 세어 줄 수 있대."
+        ],
+        "coach": "영국 오픈대학교 OpenLearn 「Dice rolls and probability」에서 공정한 육면체 주사위의 각 눈이 나올 가능성이 같고 앞선 결과가 다음 눈에 영향을 주지 않는다는 내용을 확인했어요. https://www.open.edu/openlearn/mod/oucontent/view.php?id=140372&section=_unit2.2.1\n용과 성문, 여섯 번의 기회, 6,000번 실험과 수학 문제의 시간·인원은 가상 설정이에요. 첫 다섯 눈은 이 수업의 파이썬에서 시드 1로 실행한 결과예요. 여섯 번째 눈은 L5 선택 도전에서 확인할 수 있어요."
+      },
+      {
+        "n": 2,
+        "type": "math",
+        "title": "Think: How Many Rolls?",
+        "goal": "손으로 굴리면 걸리는 시간과 여섯 눈이 똑같이 나올 때의 횟수 구하기 · 숫자만 써 줘",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "In one round, 12 players each roll a die 50 times. How many rolls are there in one round?",
+            "answers": [
+              "600"
+            ],
+            "hint": "한 명이 50번씩이야. 10명이 굴린 횟수에 2명이 굴린 횟수를 더해 봐."
+          },
+          {
+            "id": "q2",
+            "prompt": "Each round has 600 rolls in all. How many rolls are there in 10 rounds?",
+            "answers": [
+              "6000"
+            ],
+            "hint": "한 묶음이 600번이야. 같은 묶음이 열 개 있으면 얼마지?"
+          },
+          {
+            "id": "q3",
+            "prompt": "One player rolls a die 6,000 times by hand. Each roll takes 2 seconds. How many seconds does the player need?",
+            "answers": [
+              "12000"
+            ],
+            "hint": "한 번에 2초니까 6,000초가 두 묶음이야."
+          },
+          {
+            "id": "q4",
+            "prompt": "The rolls take 12,000 seconds. There are 60 seconds in a minute. How many minutes is that?",
+            "answers": [
+              "200"
+            ],
+            "hint": "6,000초가 100분이야. 12,000초는 그 두 배니까 몇 분일까?"
+          },
+          {
+            "id": "q5",
+            "prompt": "Imagine that all 6 numbers appear equally often in 6,000 rolls. How many times does the number 6 appear in that case?",
+            "answers": [
+              "1000"
+            ],
+            "hint": "1부터 6까지 상자가 여섯 개야. 6,000개의 기록을 똑같이 나누면 한 상자에 몇 개가 들어갈까?"
+          }
+        ],
+        "coach": "4번은 분으로만 답해요. 5번에서는 모든 눈이 똑같이 나왔다고 가정해요. 1,000은 마지막 실험과 비교할 기준이에요. 실제로 몇 번 나올지는 미리 알려 주지 마세요."
+      },
+      {
+        "n": 3,
+        "type": "concept",
+        "title": "Get the Dice Ready",
+        "goal": "import로 주사위에 쓸 도구 불러오기",
+        "explain": "Use import random to get the tools for our dice game. Only print shows a message here.",
+        "example": "import random\nprint(\"Go!\")",
+        "predicts": [
+          {
+            "code": "import random\nprint(\"Ready\")",
+            "inputs": [],
+            "expected": "Ready"
+          }
+        ],
+        "challenge": {
+          "kind": "write",
+          "prompt": "주사위 도구의 이름이 빠졌어. 첫 줄의 ___를 채워서 Go!가 나오게 해 봐.",
+          "code": "import ___\nprint(\"Go!\")",
+          "inputs": [],
+          "expected": "Go!",
+          "hints": [
+            "맨 위 예제의 첫 줄을 봐. import 뒤에 어떤 이름이 있지?",
+            "밑줄 세 개를 지우고 random을 넣어 봐."
+          ],
+          "solution": "import random\nprint(\"Go!\")"
+        },
+        "coach": "import random을 실행해도 그 말이 출력되지는 않아요. “주사위 도구를 준비하는 줄과 화면에 글자를 보여 주는 줄은 각각 어디지?”라고 물어보세요."
+      },
+      {
+        "n": 4,
+        "type": "concept",
+        "title": "Roll a Die",
+        "goal": "randint로 뽑을 수 있는 수 찾기 · seed 줄은 다음에 배워. 오늘은 양 끝의 수를 봐.",
+        "explain": "Use random.randint(1, 6) to pick a whole number from 1 to 6. Both ends count, so the number can be 1 or 6.",
+        "example": "import random\nprint(random.randint(1, 6))",
+        "block": "(1) 부터 (6) 사이의 무작위 수",
+        "predicts": [
+          {
+            "code": "import random\nrandom.seed(37)\nprint(random.randint(6, 6))",
+            "inputs": [],
+            "expected": "6"
+          }
+        ],
+        "challenge": {
+          "kind": "free",
+          "prompt": "예측에서는 양쪽 끝이 모두 6이었어. 이제 진짜처럼 1부터 6까지 뽑아 봐. 실행 버튼을 여러 번 눌러도 좋아.",
+          "code": "import random\nprint(random.randint(1, 6))",
+          "inputs": [],
+          "expected": "",
+          "hints": [
+            "숫자 하나가 나올 때마다 한 번 굴린 거야.",
+            "같은 숫자가 연달아 나와도 괜찮아."
+          ],
+          "solution": "1부터 6까지의 수 중 하나가 나와. 같은 눈이 또 나올 수도 있어."
+        },
+        "coach": "예측 코드의 seed 줄은 다음 레벨에서 살펴볼 실험 설정이에요. 양 끝이 6이면 가능한 수는 6 하나예요. 자유 실험은 시드를 고정하지 않아 같은 눈이 다시 나올 수도, 다른 눈이 나올 수도 있어요."
+      },
+      {
+        "n": 5,
+        "type": "concept",
+        "title": "Replay the Rolls",
+        "goal": "같은 시드로 다시 굴리기 · 시드 37로 처음 굴리면 6이 나와",
+        "explain": "A seed tells Python where to start. Use the same seed and run the same code to see the same numbers again.",
+        "example": "import random\nrandom.seed(37)\nprint(random.randint(1, 6))",
+        "predicts": [
+          {
+            "code": "import random\nrandom.seed(37)\nroll = random.randint(1, 6)\nprint(roll)",
+            "inputs": [],
+            "expected": "6"
+          }
+        ],
+        "challenge": {
+          "kind": "free",
+          "prompt": "성문 앞의 마지막 눈을 확인하자! 시드 1로 두 번 실행해서 여섯 줄을 비교해 봐. 이번엔 seed(1)의 1만 37로 바꾸면 6이 몇 번 나올까?",
+          "code": "import random\nrandom.seed(1)\nfor i in range(6):\n    print(random.randint(1, 6))",
+          "inputs": [],
+          "expected": "",
+          "hints": [
+            "맨 아래 줄이 여섯 번째 눈이야. 같은 설정으로 한 번 더 눌러 봐.",
+            "두 번째 줄만 바꿔. 1과 37을 해 봤다면 시드 2도 해 봐."
+          ],
+          "solution": "시드 1 → 2, 5, 1, 3, 1, 4 / 시드 37 → 6, 5, 1, 5, 6, 6 / 시드 2 → 1, 1, 1, 3, 2, 6"
+        },
+        "coach": "37은 실험을 시작할 위치를 정해 줘요. 결과를 계산해 맞힐 필요가 없어 처음 나온 눈을 목표에 밝혔어요. 시드는 반복문 위에서 한 번만 설정해요. 같은 환경에서 같은 순서로 뽑아야 재현돼요. 파이썬 3.12 공식 문서 https://docs.python.org/ko/3.12/library/random.html"
+      },
+      {
+        "n": 6,
+        "type": "concept",
+        "title": "One Mark per Roll",
+        "goal": "hits에 주사위를 굴린 횟수 세기 · 한 번 굴릴 때마다 1을 더해",
+        "explain": "Start with zero marks. Add one mark for each roll, even when the number on the die is large.",
+        "example": "hits = 0\nfor roll in [6, 6]:\n    hits += 1\nprint(hits)",
+        "block": "[hits] 에 (1) 만큼 더하기",
+        "predicts": [
+          {
+            "code": "hits = 0\nfor roll in [2, 4, 6]:\n    hits += 1\nprint(hits)",
+            "inputs": [],
+            "expected": "3"
+          }
+        ],
+        "challenge": {
+          "kind": "write",
+          "prompt": "주사위를 네 번 굴렸는데 눈을 전부 더하고 있어. 세 번째 줄에서 더하는 것만 바꿔서 횟수 4가 나오게 해 봐.",
+          "code": "hits = 0\nfor roll in [6, 2, 5, 6]:\n    hits += roll\nprint(hits)",
+          "inputs": [],
+          "expected": "4",
+          "hints": [
+            "눈이 6이어도 한 번 굴린 거야.",
+            "hits += roll을 hits += 1로 바꿔 봐."
+          ],
+          "solution": "hits = 0\nfor roll in [6, 2, 5, 6]:\n    hits += 1\nprint(hits)"
+        },
+        "coach": "워밍업에서 더한 2, 4, 6을 다시 써요. 눈의 합은 12이고 횟수는 3이에요. 같은 숫자에서 질문이 달라지면 더할 값이 달라진다는 걸 발견하면 돼요."
+      },
+      {
+        "n": 7,
+        "type": "concept",
+        "title": "Is It a Six?",
+        "goal": "6이 맞으면 True, 아니면 False라고 쓰기 · 첫 글자는 대문자야",
+        "explain": "The test roll == 6 asks if the roll is a six. Python prints True for yes and False for no.",
+        "example": "roll = 2\nprint(roll == 6)",
+        "block": "(roll) = (6)",
+        "predicts": [
+          {
+            "code": "roll = 6\nprint(roll == 6)",
+            "inputs": [],
+            "expected": "True"
+          },
+          {
+            "code": "roll = 5\nprint(roll == 6)",
+            "inputs": [],
+            "expected": "False"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "이번에는 6이 나오면 문이 열리는 게임이야. 눈이 1이면 비교 결과가 뭘까?",
+          "code": "roll = 1\nprint(roll == 6)",
+          "inputs": [],
+          "expected": "False",
+          "hints": [
+            "등호 두 개는 같은지 묻는 표시야.",
+            "1과 6은 달라. 첫 글자가 대문자인 False야."
+          ],
+          "solution": "False"
+        },
+        "coach": "등호 하나는 값을 담는 기호이고 두 개는 같은지 묻는 기호예요. 다음 레벨에서는 True일 때만 표시를 하나 더해요."
+      },
+      {
+        "n": 8,
+        "type": "combo",
+        "title": "Count Only the Sixes",
+        "goal": "리스트에서 6을 만났을 때만 표시 하나 더하기",
+        "intro": "roll은 지금 나온 눈, hits는 지금까지 6이 나온 횟수야. 6이 나오면 종이에 선을 하나 긋듯이 hits에 1을 더해. 가운데 5를 만날 때 어느 줄을 건너뛸까?",
+        "code": "hits = 0\nfor roll in [6, 5, 6]:\n    if roll == 6:\n        hits += 1\nprint(hits)",
+        "inputs": [],
+        "expected": "2",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "hits": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "hits": "0",
+              "roll": "6"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "hits": "0",
+              "roll": "6"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "hits": "1",
+              "roll": "6"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 2,
+            "vars": {
+              "hits": "1",
+              "roll": "5"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "hits": "1",
+              "roll": "5",
+              "5 == 6": "False"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 2,
+            "vars": {
+              "hits": "1",
+              "roll": "6"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "hits": "1",
+              "roll": "6"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "hits": "2",
+              "roll": "6"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 5,
+            "vars": {
+              "hits": "2",
+              "roll": "6"
+            },
+            "output": "2",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "세 번 다 성문이 열리지 않았어. 마지막에 hits는 얼마일까?",
+          "code": "hits = 0\nfor roll in [2, 5, 1]:\n    if roll == 6:\n        hits += 1\nprint(hits)",
+          "inputs": [],
+          "expected": "0",
+          "hints": [
+            "hits는 0에서 시작해.",
+            "6이 하나도 없으니 1을 더하는 줄이 한 번도 실행되지 않아."
+          ],
+          "solution": "0"
+        },
+        "coach": "Unit 7의 리스트 순회, L7의 비교, L6의 한 번씩 세기를 연결해요. 첫 번째 6에서 한 번 세고 5에서는 세는 줄을 건너뛰어요. “같은 6이 또 나오면 다시 세어야 할까?”라고 물어보세요."
+      },
+      {
+        "n": 9,
+        "type": "combo",
+        "title": "Let Python Roll the Die",
+        "goal": "파이썬이 뽑은 눈을 보고 6이 나온 횟수 세기",
+        "intro": "이번에는 리스트 대신 컴퓨터가 주사위를 두 번 굴려. 첫 두 줄은 실험 준비야. i는 0부터 시작하는 반복 번호야. roll에 눈이 나타나면 6인지 확인하고, 맞을 때만 hits를 올려 봐.",
+        "code": "import random\nrandom.seed(37)\nhits = 0\nfor i in range(2):\n    roll = random.randint(1, 6)\n    if roll == 6:\n        hits += 1\nprint(hits)",
+        "inputs": [],
+        "expected": "1",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {},
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {},
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "hits": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "hits": "0",
+              "i": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 5,
+            "vars": {
+              "hits": "0",
+              "i": "0",
+              "roll": "6"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 6,
+            "vars": {
+              "hits": "0",
+              "i": "0",
+              "roll": "6",
+              "6 == 6": "True"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 7,
+            "vars": {
+              "hits": "1",
+              "i": "0",
+              "roll": "6"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 4,
+            "vars": {
+              "hits": "1",
+              "i": "1",
+              "roll": "6"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 5,
+            "vars": {
+              "hits": "1",
+              "i": "1",
+              "roll": "5"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 6,
+            "vars": {
+              "hits": "1",
+              "i": "1",
+              "roll": "5",
+              "5 == 6": "False"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 8,
+            "vars": {
+              "hits": "1",
+              "i": "1",
+              "roll": "5"
+            },
+            "output": "1",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "free",
+          "prompt": "먼저 여섯 번 굴려 봐. 더 해 보고 싶으면 range(6)의 6만 60이나 600으로 바꿔 봐. 마지막 미션 뒤에 돌아와 6000, 60000도 시험해 볼 수 있어.",
+          "code": "import random\nrandom.seed(37)\nhits = 0\nfor i in range(6):\n    roll = random.randint(1, 6)\n    if roll == 6:\n        hits += 1\nprint(hits)",
+          "inputs": [],
+          "expected": "",
+          "hints": [
+            "네 번째 줄의 range 안 숫자만 바꿔. 숫자에는 쉼표를 넣지 마.",
+            "randint(1, 6)은 주사위의 눈이야. if 줄의 6도 그대로 두면 6이 나온 횟수를 셀 수 있어."
+          ],
+          "solution": "6번 → 3회 / 60번 → 13회 / 600번 → 99회 / 6,000번 → 976회 / 60,000번 → 9998회"
+        },
+        "coach": "Unit 4에서 반복한 횟수만큼 L4~5의 주사위를 굴리고 L8의 방법으로 6만 세어요. 눈이 나온 다음에만 예측을 물어요. 시드 37의 첫 두 눈은 6과 5예요. 자유 실험은 같은 순서의 앞부분을 점점 길게 보는 활동이에요. 6번 → 3회 / 60번 → 13회 / 600번 → 99회 / 6,000번 → 976회 / 60,000번 → 9998회예요. 여러 번 돌려도 자동으로 똑같이 나뉘지는 않아요."
+      },
+      {
+        "n": 10,
+        "type": "mission",
+        "title": "Mission: The Dragon Wakes Up",
+        "goal": "6번과 6,000번을 굴려 6이 나온 횟수를 각각 확인하기",
+        "parts": [
+          {
+            "id": "a",
+            "kind": "bug",
+            "title": "Fix the Dice Game",
+            "guide": "시드 37로 성문 열기에 다시 도전해 보자. 먼저 실행해 봐. 주사위를 굴리는 함수 이름에 글자 하나가 빠졌어. 그 한 글자만 넣고 6이 몇 번 나왔는지 확인해 봐.",
+            "code": "import random\nrandom.seed(37)\nhits = 0\nfor i in range(6):\n    roll = random.randit(1, 6)\n    if roll == 6:\n        hits += 1\nprint(hits)",
+            "inputs": [],
+            "expected": "3",
+            "hints": [
+              "roll = 으로 시작하는 줄을 L9와 비교해 봐.",
+              "randit의 마지막 t 바로 앞에 n을 넣어. randint가 되면 돼."
+            ],
+            "solution": "import random\nrandom.seed(37)\nhits = 0\nfor i in range(6):\n    roll = random.randint(1, 6)\n    if roll == 6:\n        hits += 1\nprint(hits)"
+          },
+          {
+            "id": "b",
+            "kind": "blank",
+            "title": "Try Six Thousand Rolls",
+            "guide": "이번에는 6,000번 굴려서 6이 몇 번 나오는지 세어 보자. 빈칸 두 곳에 숫자만 넣어. 모두 똑같이 나왔다면 1,000번이겠지. 실제 결과도 같을까?",
+            "code": "import random\nrandom.seed(37)\nhits = 0\nfor i in range(___):\n    roll = random.randint(1, 6)\n    if roll == ___:\n        hits += 1\nprint(hits)",
+            "inputs": [],
+            "expected": "976",
+            "hints": [
+              "range에는 굴릴 횟수, == 오른쪽에는 찾을 눈을 써.",
+              "위에는 쉼표 없이 6000, 아래에는 6을 넣어 봐."
+            ],
+            "solution": "import random\nrandom.seed(37)\nhits = 0\nfor i in range(6000):\n    roll = random.randint(1, 6)\n    if roll == 6:\n        hits += 1\nprint(hits)"
+          }
+        ],
+        "celebrate": "성문이 열렸어! 6번 굴려서 6이 3번 나왔고, 6,000번 굴려서는 976번 나왔어. 똑같이 나눴을 때보다 24번 적네. 매번 기회가 같아도 결과가 꼭 똑같이 나뉘지는 않아.",
+        "coach": "시드 37로 6번 굴리면 6은 3번, 6,000번 굴리면 976번 나와요. 첫 실험에서 6번 중 절반이 6이었어도 다음 5,994번까지 절반일 필요는 없어요. 한 실험에서 1,000과 차이가 났다는 사실만으로 주사위가 불공정하다고 결론 내리지는 않아요. 더 궁금해하면 L9 선택 도전에서 시드나 횟수 중 하나만 바꿔 보세요."
+      }
+    ]
   }
 ];
