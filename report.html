@@ -206,7 +206,7 @@
     Object.keys(hintSeq).forEach(function (k) {
       var h = hintSeq[k];
       if (h.t1 && h.t3 && h.t3 - h.t1 <= 30000) {
-        items.push({ score: 9.5, html: '<div class="weak bad"><b>' + esc(lvName(h.u, h.n)) + '</b><span class="tag">힌트 1 → 정답 ' + Math.round((h.t3 - h.t1) / 1000) + '초</span><br><span class="muted">힌트를 거의 읽지 않고 정답을 봤어요. (12/26부터는 힌트마다 한 번씩 해 봐야 다음 힌트가 열려요)</span></div>' });
+        items.push({ score: 40, html: '<div class="weak bad"><b>' + esc(lvName(h.u, h.n)) + '</b><span class="tag">힌트 1 → 정답 ' + Math.round((h.t3 - h.t1) / 1000) + '초</span><br><span class="muted">힌트를 거의 읽지 않고 정답을 봤어요. (12/26부터는 힌트마다 한 번씩 해 봐야 다음 힌트가 열려요)</span></div>' });
       }
     });
     // 조합 레벨을 예측 없이 끝낸 곳
@@ -218,7 +218,7 @@
         var answered = Object.keys(lp.comboVarPreds || {}).filter(function (k) { return String(lp.comboVarPreds[k] || '').trim(); }).length;
         var asks = (lv.trace || []).filter(function (t) { return t.ask !== false; }).length;
         if (asks > 0 && answered === 0) {
-          items.push({ score: 9, html: '<div class="weak bad"><b>' + esc(lvName(u.id, lv.n)) + '</b><span class="tag">변수 예측 0개</span><br><span class="muted">변수 상자 예측을 하나도 쓰지 않고 [끝까지 보기]로 넘어갔어요. 이 레벨을 다시 열어 한 번 같이 따라가 보면 좋아요.</span>' + coach(u.id, lv.n) + '</div>' });
+          items.push({ score: 39, html: '<div class="weak bad"><b>' + esc(lvName(u.id, lv.n)) + '</b><span class="tag">변수 예측 0개</span><br><span class="muted">변수 상자 예측을 하나도 쓰지 않고 [끝까지 보기]로 넘어갔어요. 이 레벨을 다시 열어 한 번 같이 따라가 보면 좋아요.</span>' + coach(u.id, lv.n) + '</div>' });
         }
       });
     });
