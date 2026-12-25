@@ -2938,5 +2938,1334 @@ window.PL_UNITS_MORE = [
         "coach": "시드 37로 6번 굴리면 6은 3번, 6,000번 굴리면 976번 나와요. 첫 실험에서 6번 중 절반이 6이었어도 다음 5,994번까지 절반일 필요는 없어요. 한 실험에서 1,000과 차이가 났다는 사실만으로 주사위가 불공정하다고 결론 내리지는 않아요. 더 궁금해하면 L9 선택 도전에서 시드나 횟수 중 하나만 바꿔 보세요."
       }
     ]
+  },
+  {
+    "id": "unit9",
+    "number": 9,
+    "title": "Insect Survey",
+    "titleKo": "곤충 조사단",
+    "subject": "Nature & Data",
+    "concepts": [
+      "[]",
+      "append()",
+      "in",
+      "counting matches",
+      "smallest value"
+    ],
+    "theme": {
+      "main": "#27381b",
+      "accent": "#e2ee73",
+      "soft": "#43562d"
+    },
+    "words": {
+      "apart": [
+        "tell apart means to see how things are different",
+        "tell apart로 쓰여 구별하다"
+      ],
+      "append": [
+        "add one new item at the end of a list",
+        "리스트 맨 뒤에 항목 하나를 붙이다"
+      ],
+      "beetle": [
+        "an insect with hard covers over its wings",
+        "딱정벌레"
+      ],
+      "clear": [
+        "easy to see without guessing",
+        "선명한"
+      ],
+      "closely": [
+        "with care so you see small details",
+        "자세히"
+      ],
+      "dark": [
+        "with very little light",
+        "어두운"
+      ],
+      "draw": [
+        "to make a picture with a pen or pencil",
+        "그리다"
+      ],
+      "eight": [
+        "the number after seven",
+        "여덟"
+      ],
+      "fit": [
+        "to be small enough for a space",
+        "공간 안에 들어가다"
+      ],
+      "follow": [
+        "to go through something in order",
+        "차례로 따라가다"
+      ],
+      "help": [
+        "to make a job easier",
+        "돕다"
+      ],
+      "home": [
+        "the place where an animal lives",
+        "동물이 사는 곳"
+      ],
+      "insect": [
+        "an animal with six legs as an adult",
+        "곤충"
+      ],
+      "leaf": [
+        "a flat green part of a plant",
+        "잎"
+      ],
+      "leg": [
+        "a body part used for walking",
+        "다리"
+      ],
+      "low": [
+        "the smaller count we keep so far",
+        "지금까지의 가장 작은 기록"
+      ],
+      "map": [
+        "a picture that shows where things are",
+        "지도"
+      ],
+      "match": [
+        "a record that fits the rule you chose",
+        "조건에 맞는 기록"
+      ],
+      "notebook": [
+        "a small book for writing notes",
+        "공책"
+      ],
+      "park": [
+        "a place outside with trees and paths",
+        "공원"
+      ],
+      "photo": [
+        "a picture made with a camera",
+        "사진"
+      ],
+      "share": [
+        "to divide something among people or groups",
+        "나누어 갖다"
+      ],
+      "spider": [
+        "a small animal with eight legs",
+        "거미"
+      ],
+      "stay": [
+        "to keep the same place or order",
+        "그대로 있다"
+      ],
+      "survey": [
+        "a way to collect facts by looking and counting",
+        "조사"
+      ],
+      "tiny": [
+        "very small",
+        "아주 작은"
+      ],
+      "want": [
+        "to wish to have or find something",
+        "원하다"
+      ],
+      "zone": [
+        "one part of a larger place",
+        "구역"
+      ],
+      "rule": [
+        "a condition that tells you what to include",
+        "규칙, 고르는 기준"
+      ]
+    },
+    "levels": [
+      {
+        "n": 0,
+        "type": "warmup",
+        "title": "Warm-up: Follow the Records",
+        "goal": "지난 기록을 읽고 순서대로 계산하기",
+        "items": [
+          {
+            "kind": "predict",
+            "from": "unit7",
+            "code": "legs = [6, 8, 6]\nprint(legs[1])",
+            "inputs": [],
+            "expected": "8"
+          },
+          {
+            "kind": "predict",
+            "from": "unit1",
+            "code": "print((18 + 6) / 3)",
+            "inputs": [],
+            "expected": "8.0"
+          },
+          {
+            "kind": "order",
+            "from": "unit8",
+            "prompt": "6이 나온 횟수를 세어 봐. if 줄은 → 한 번, 1을 더하는 줄은 → 두 번 눌러 줘. 출력은 반복이 끝난 뒤야.",
+            "lines": [
+              {
+                "text": "hits = 0",
+                "indent": 0
+              },
+              {
+                "text": "for roll in [5, 3, 6]:",
+                "indent": 0
+              },
+              {
+                "text": "if roll == 6:",
+                "indent": 1
+              },
+              {
+                "text": "hits += 1",
+                "indent": 2
+              },
+              {
+                "text": "print(hits)",
+                "indent": 0
+              }
+            ],
+            "inputs": [],
+            "expected": "1"
+          }
+        ],
+        "coach": "두 번째 답은 /를 써서 8.0이에요. 마지막에는 6이 나온 횟수만 세어요. 이 방법을 다리 수 조사에 다시 써요."
+      },
+      {
+        "n": 1,
+        "type": "reading",
+        "title": "Read: The Insect Survey",
+        "goal": "공원 기록에서 다 자란 곤충과 거미를 구별할 단서 찾기",
+        "paragraphs": [
+          "A tiny animal runs across your notebook in the park. Is it an insect or a spider? It stops just long enough for a photo. A clear photo can help you count the legs. Your team has pictures of adult insects and spiders, and you can see every leg.",
+          "Look closely at a beetle and a spider. An adult insect has 6 legs. A spider has eight legs. The beetle and the spider may both fit on a leaf, but the number of legs gives you a way to tell them apart.",
+          "Your team takes 300 photos in one day. How will you find the insect photos again? Keep a list of the leg counts in photo order. Each time you check a picture, write down the number of legs. Now a computer can help you pick out the records you want."
+        ],
+        "predict": {
+          "question": "What will you learn about in this story?",
+          "choices": [
+            "How to draw a map of a park",
+            "How spiders build their homes",
+            "How to use leg counts to find insect photos"
+          ],
+          "answer": 2
+        },
+        "keySentences": [
+          "A clear photo can help you count the legs.",
+          "An adult insect has 6 legs.",
+          "Keep a list of the leg counts in photo order."
+        ],
+        "numberNotes": [
+          null,
+          {
+            "number": "6",
+            "note": "다 자란 곤충 한 마리의 다리 수"
+          },
+          {
+            "number": "300",
+            "note": "조사팀이 하루 동안 찍은 사진 수"
+          }
+        ],
+        "keyReasons": [
+          "작은 동물이 멈춘 순간 사진을 찍은 이유가 나와. 사진을 보면 다리를 하나씩 셀 수 있어.",
+          "딱정벌레가 곤충인 걸 확인할 기준이야. 다음 문장에서는 거미의 다리 수와 비교할 수 있어.",
+          "사진 순서대로 다리 수를 적으면 나중에 컴퓨터로 원하는 기록을 고를 수 있어."
+        ],
+        "coach": "미국 코넬대 협동지도사업단의 Basic Entomology for Identification, Legs 항목에서 성충의 다리 6개와 거미의 다리 8개를 확인했어요. https://dlc.cce.cornell.edu/pluginfile.php/376914/mod_resource/content/1/Basic%20Entomology%20for%20Identification.pdf\n조사 대상은 다리가 온전하고 모두 보이는 성충과 거미로 한정했어요. 다리 수만으로 모든 동물을 분류하는 활동은 아니에요. 공원과 사진 수, 수학 자료는 가상이에요."
+      },
+      {
+        "n": 2,
+        "type": "math",
+        "title": "Think: Check the Photos",
+        "goal": "조사 기록에서 읽을 수 없는 사진을 빼고 팀별로 나누기 · 숫자만 입력해 봐",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Each of 12 people takes 25 photos. How many photos do they take in all?",
+            "answers": [
+              "300"
+            ],
+            "hint": "4명이 찍으면 100장이야. 12명은 네 명씩 몇 묶음일까?"
+          },
+          {
+            "id": "q2",
+            "prompt": "The team takes 300 photos a day for 6 days. How many photos does it take in all?",
+            "answers": [
+              "1800"
+            ],
+            "hint": "하루치 300장을 여섯 묶음 모아 봐."
+          },
+          {
+            "id": "q3",
+            "prompt": "Of the 1,800 photos, 275 are too dark to use. How many can the team use?",
+            "answers": [
+              "1525"
+            ],
+            "hint": "300장을 먼저 빼면 25장을 너무 많이 뺀 거야."
+          },
+          {
+            "id": "q4",
+            "prompt": "Five teams share 1,525 clear photos equally. How many photos does each team get?",
+            "answers": [
+              "305"
+            ],
+            "hint": "1,500장과 25장을 따로 다섯 팀에 나눠 봐."
+          },
+          {
+            "id": "q5",
+            "prompt": "One team has 305 photos. Of these, 238 show insects. All the other photos show spiders. How many show spiders?",
+            "answers": [
+              "67"
+            ],
+            "hint": "238에서 300까지 몇 장이지? 거기에 5장을 더해 봐."
+          }
+        ],
+        "coach": "앞 문제를 틀려도 필요한 수를 다시 줬어요. 5번의 238장은 다섯 팀 중 한 팀이 확인한 수예요."
+      },
+      {
+        "n": 3,
+        "type": "concept",
+        "title": "An Empty List",
+        "goal": "기록을 담기 전 빈 리스트 만들기",
+        "explain": "An empty list has nothing inside its brackets. How many items can you count?",
+        "example": "legs = []\nprint(legs)",
+        "predicts": [
+          {
+            "code": "legs = []\nprint(len(legs))",
+            "inputs": [],
+            "expected": "0"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "0 하나를 기록했어. 기록은 몇 개야?",
+          "code": "legs = [0]\nprint(len(legs))",
+          "inputs": [],
+          "expected": "1",
+          "hints": [
+            "대괄호 안에 숫자가 보이니?",
+            "0도 값 한 개야."
+          ],
+          "solution": "1"
+        },
+        "coach": "빈칸과 숫자 0의 차이를 느끼면 충분해요. [0]은 개수 비교용이에요."
+      },
+      {
+        "n": 4,
+        "type": "concept",
+        "title": "Add One Record",
+        "goal": "append로 맨 뒤에 기록 하나 붙이기",
+        "explain": "Use append to add one item to the end of a list. The other items stay in order.",
+        "example": "legs = [6]\nlegs.append(8)\nprint(legs)",
+        "block": "(8) 항목을 [legs] 에 추가하기",
+        "predicts": [
+          {
+            "code": "counts = []\ncounts.append(4)\ncounts.append(7)\nprint(counts[1])",
+            "inputs": [],
+            "expected": "7"
+          }
+        ],
+        "challenge": {
+          "kind": "write",
+          "prompt": "거미 사진도 한 장 있어. 마지막에 다리 수 8을 넣어 봐.",
+          "code": "legs = [6]\nlegs.append(___)\nprint(legs)",
+          "inputs": [],
+          "expected": "[6, 8]",
+          "hints": [
+            "마지막에 붙일 숫자를 괄호 안에 써.",
+            "밑줄 자리에 8을 넣어."
+          ],
+          "solution": "legs = [6]\nlegs.append(8)\nprint(legs)"
+        },
+        "coach": "예측의 4와 7은 두 구역에서 찍은 사진 수예요. 처음 넣은 수는 0번 자리에 있어요."
+      },
+      {
+        "n": 5,
+        "type": "concept",
+        "title": "Is It in the List?",
+        "goal": "in으로 기록에 원하는 값이 있는지 확인하기",
+        "explain": "Use in to check if a value is in a list. One match is enough for True.",
+        "example": "print(8 in [6, 6])",
+        "block": "[legs] 에 (6) 이 포함되어 있는가?",
+        "predicts": [
+          {
+            "code": "print(6 in [8, 6])",
+            "inputs": [],
+            "expected": "True"
+          },
+          {
+            "code": "print(8 in [6, 6, 6])",
+            "inputs": [],
+            "expected": "False"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "6이 두 번 들어 있어. 답은 True일까, False일까?",
+          "code": "print(6 in [6, 8, 6])",
+          "inputs": [],
+          "expected": "True",
+          "hints": [
+            "하나라도 있는지 묻고 있어.",
+            "한 번 이상 나오면 True야."
+          ],
+          "solution": "True"
+        },
+        "coach": "for 안의 in은 차례로 꺼낼 때 썼어요. 여기서는 포함 여부만 확인해요."
+      },
+      {
+        "n": 6,
+        "type": "concept",
+        "title": "Count the Matches",
+        "goal": "조건에 맞을 때만 1 더하기 · 예측의 hits는 지금까지 센 사진 묶음 수야",
+        "explain": "Add one for each photo that matches your rule. Count the photos, not the legs.",
+        "example": "hits = 0\nfor legs in [6, 8, 6]:\n    if legs == 6:\n        hits += 1",
+        "predicts": [
+          {
+            "code": "hits = 1\nif 6 in [6, 8]:\n    hits += 1\nprint(hits)",
+            "inputs": [],
+            "expected": "2"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "이번에는 거미 사진이 든 묶음을 세어. 이미 두 묶음이고 새 묶음에 8이 있을까?",
+          "code": "hits = 2\nif 8 in [6, 6]:\n    hits += 1\nprint(hits)",
+          "inputs": [],
+          "expected": "2",
+          "hints": [
+            "조건이 맞아야 1을 더해.",
+            "거미 사진이 없으니까 2 그대로야."
+          ],
+          "solution": "2"
+        },
+        "coach": "예제는 Unit 8의 세기예요. 예측에서는 이미 한 묶음을 센 상태에서 새 묶음에 6이 있는지 확인해요."
+      },
+      {
+        "n": 7,
+        "type": "concept",
+        "title": "Find the Smallest Count",
+        "goal": "두 구역의 사진 수 중 작은 값 남기기",
+        "explain": "Keep the smaller count in low. Change it only when the new count is smaller.",
+        "example": "low = 7\nif 5 < low:\n    low = 5\nprint(low)",
+        "block": "만일 <(5) < (low)> 이라면",
+        "predicts": [
+          {
+            "code": "low = 7\nif 4 < low:\n    low = 4\nprint(low)",
+            "inputs": [],
+            "expected": "4"
+          },
+          {
+            "code": "low = 7\nif 9 < low:\n    low = 9\nprint(low)",
+            "inputs": [],
+            "expected": "7"
+          }
+        ],
+        "challenge": null,
+        "coach": "Unit 7 최고 기록의 부등호 방향을 뒤집었어요. 작은 값을 찾을 때도 첫 기록부터 시작해요."
+      },
+      {
+        "n": 8,
+        "type": "combo",
+        "title": "Keep the Insect Records",
+        "goal": "다리 수가 6인 기록만 새 리스트에 넣기",
+        "intro": "세 사진의 다리 수는 6, 8, 6이야. 조건 상자에 True나 False를 써 봐. 마지막에 남는 기록 수는 몇 개일까?",
+        "code": "kept = []\nfor legs in [6, 8, 6]:\n    if legs == 6:\n        kept.append(legs)\nprint(len(kept))",
+        "inputs": [],
+        "expected": "2",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "kept": "[]"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "kept": "[]",
+              "legs": "6"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "kept": "[]",
+              "legs": "6"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "kept": "[6]",
+              "legs": "6"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "kept": "[6]",
+              "legs": "8"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "kept": "[6]",
+              "legs": "8",
+              "8 == 6": "False"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 2,
+            "vars": {
+              "kept": "[6]",
+              "legs": "6"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "kept": "[6]",
+              "legs": "6"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "kept": "[6, 6]",
+              "legs": "6"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 5,
+            "vars": {
+              "kept": "[6, 6]",
+              "legs": "6"
+            },
+            "output": "2",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "사진을 한 장 더 넣으면 몇 장이 될까?",
+          "code": "kept = [6, 6]\nkept.append(6)\nprint(len(kept))",
+          "inputs": [],
+          "expected": "3",
+          "hints": [
+            "새 기록도 한 장이야.",
+            "두 장에 한 장을 더해."
+          ],
+          "solution": "3"
+        },
+        "coach": "리스트 순회, 조건 확인, append를 연결해요. 같은 값도 사진이 다르면 다시 넣어요."
+      },
+      {
+        "n": 9,
+        "type": "combo",
+        "title": "Check the Survey Zones",
+        "goal": "조사 구역 2번과 5번에서 찍은 사진만 세기",
+        "intro": "사진마다 찍은 구역 번호가 적혀 있어. 2번이나 5번 구역이면 hits를 올려. 3번 구역은 어떻게 될까?",
+        "code": "hits = 0\nfor zone in [2, 3, 5]:\n    if zone in [2, 5]:\n        hits += 1\nprint(hits)",
+        "inputs": [],
+        "expected": "2",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "hits": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "hits": "0",
+              "zone": "2"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "hits": "0",
+              "zone": "2"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "hits": "1",
+              "zone": "2"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 2,
+            "vars": {
+              "hits": "1",
+              "zone": "3"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "hits": "1",
+              "zone": "3"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "hits": "1",
+              "zone": "5"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "hits": "1",
+              "zone": "5"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "hits": "2",
+              "zone": "5"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 5,
+            "vars": {
+              "hits": "2",
+              "zone": "5"
+            },
+            "output": "2",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "3번 구역도 조사 대상에 넣었어. 이제 몇 장일까?",
+          "code": "hits = 0\nfor zone in [2, 3, 5]:\n    if zone in [2, 3, 5]:\n        hits += 1\nprint(hits)",
+          "inputs": [],
+          "expected": "3",
+          "hints": [
+            "세 구역 모두 대상이야.",
+            "세 번 모두 1을 더해."
+          ],
+          "solution": "3"
+        },
+        "coach": "리스트 순회, in, 조건에 맞는 횟수 세기를 연결해요. 구역 번호와 다리 수를 구분해 주세요."
+      },
+      {
+        "n": 10,
+        "type": "mission",
+        "title": "Mission: Save the Survey",
+        "goal": "세 장 모두 기록하고 거미 사진이 있는지 확인하기",
+        "parts": [
+          {
+            "id": "a",
+            "kind": "bug",
+            "title": "Save Every Photo",
+            "guide": "사진은 세 장인데 한 장만 남았어. 에러는 안 나. 먼저 실행해 보고, 반복할 때마다 실행돼야 하는데 밖에 나와 있는 줄을 찾아봐.",
+            "code": "legs = [6, 8, 6]\nphotos = []\nfor i in range(3):\n    count = legs[i]\nphotos.append(count)\nprint(len(photos))",
+            "inputs": [],
+            "expected": "3",
+            "hints": [
+              "photos.append 앞에 공백 네 칸을 넣어 봐.",
+              "다섯 번째 줄을 count 줄과 나란히 맞춰."
+            ],
+            "solution": "legs = [6, 8, 6]\nphotos = []\nfor i in range(3):\n    count = legs[i]\n    photos.append(count)\nprint(len(photos))"
+          },
+          {
+            "id": "b",
+            "kind": "blank",
+            "title": "Find the Spider",
+            "guide": "거미의 다리 수와 포함 여부를 묻는 단어를 넣어 봐.",
+            "code": "photos = [6, 8, 6]\nprint(___ ___ photos)",
+            "inputs": [],
+            "expected": "True",
+            "hints": [
+              "거미의 다리는 8개야.",
+              "첫 칸은 8, 다음은 in이야."
+            ],
+            "solution": "photos = [6, 8, 6]\nprint(8 in photos)"
+          }
+        ],
+        "celebrate": "사진 세 장을 모두 되찾았어! 가운데 기록 8 덕분에 거미 사진도 찾았네.",
+        "coach": "반복이 끝난 뒤에도 count에는 마지막 값이 남아서 오류 없이 1이 나와요."
+      }
+    ]
+  },
+  {
+    "id": "unit10",
+    "number": 10,
+    "title": "Stair Climb Log",
+    "titleKo": "계단 오르기 기록",
+    "subject": "Sports & Math",
+    "concepts": [
+      "sum()",
+      "max() and min()",
+      "round()",
+      "average",
+      "highest minus lowest"
+    ],
+    "theme": {
+      "main": "#492032",
+      "accent": "#ffc695",
+      "soft": "#703049"
+    },
+    "words": {
+      "between": [
+        "in the space that separates two things",
+        "둘 사이에"
+      ],
+      "camp": [
+        "a place to stay and do activities together",
+        "캠프"
+      ],
+      "camper": [
+        "a person staying at camp",
+        "캠프 참가자"
+      ],
+      "climb": [
+        "to go up something like stairs",
+        "오르다"
+      ],
+      "close": [
+        "only a small distance away",
+        "가까운"
+      ],
+      "daily": [
+        "done or written each day",
+        "매일의"
+      ],
+      "entry": [
+        "a single record in a notebook",
+        "기록 한 건"
+      ],
+      "friday": [
+        "the day of the week after Thursday",
+        "금요일"
+      ],
+      "gap": [
+        "how far apart two numbers are",
+        "두 수의 차이"
+      ],
+      "log": [
+        "a list of things recorded over time",
+        "기록장"
+      ],
+      "matter": [
+        "to make a difference",
+        "중요하다"
+      ],
+      "max": [
+        "a tool that finds the largest value",
+        "최댓값을 찾는 함수"
+      ],
+      "min": [
+        "a tool that finds the smallest value",
+        "최솟값을 찾는 함수"
+      ],
+      "morning": [
+        "the early part of the day",
+        "아침"
+      ],
+      "near": [
+        "a short distance away",
+        "가까운"
+      ],
+      "path": [
+        "a way you can walk from place to place",
+        "길, 경로"
+      ],
+      "pencil": [
+        "a tool for writing that you can erase",
+        "연필"
+      ],
+      "stair": [
+        "one step in a staircase",
+        "계단 한 칸"
+      ],
+      "subtract": [
+        "to take one number away from another",
+        "빼다"
+      ],
+      "sum": [
+        "the total you get by adding numbers",
+        "합계, 합을 구하는 함수"
+      ],
+      "flight": [
+        "a group of stairs between two flat areas",
+        "계단 한 구간"
+      ]
+    },
+    "levels": [
+      {
+        "n": 0,
+        "type": "warmup",
+        "title": "Warm-up: Follow the Records",
+        "goal": "지난 기록을 읽고 순서대로 계산하기",
+        "items": [
+          {
+            "kind": "predict",
+            "from": "unit9",
+            "code": "steps = [120]\nsteps.append(150)\nprint(steps[1])",
+            "inputs": [],
+            "expected": "150"
+          },
+          {
+            "kind": "predict",
+            "from": "unit1",
+            "code": "print(315 // 3)",
+            "inputs": [],
+            "expected": "105"
+          },
+          {
+            "kind": "order",
+            "from": "unit5",
+            "prompt": "세 구간의 계단 수를 더해 봐. 더하는 줄만 → 한 번 눌러. 합계는 맨 마지막에 한 번만 출력해.",
+            "lines": [
+              {
+                "text": "total = 0",
+                "indent": 0
+              },
+              {
+                "text": "for n in [20, 30, 40]:",
+                "indent": 0
+              },
+              {
+                "text": "total += n",
+                "indent": 1
+              },
+              {
+                "text": "print(total)",
+                "indent": 0
+              }
+            ],
+            "inputs": [],
+            "expected": "90"
+          }
+        ],
+        "coach": "합계가 0에서 시작해 20, 50, 90으로 바뀌어요. 잠시 뒤 sum이 같은 일을 해요."
+      },
+      {
+        "n": 1,
+        "type": "reading",
+        "title": "Read: The Stair Climb Log",
+        "goal": "계단을 가장 많이 오른 날과 매일 오른 계단 수의 합 구별하기",
+        "paragraphs": [
+          "At camp, you climb the stairs each morning. On the first day you climb 120 stairs. The next morning you take a longer path. By Friday, can you remember every climb? A daily log helps you remember how many stairs you climb. A notebook and a pencil are all you need.",
+          "You look at your first three entries. You climbed 120 steps, then 150, then 180. A friend sees the last number. Is that your total? The biggest number tells you about just one day. To find the total, you need every entry in the log.",
+          "Your log says the total is 450 stairs. Can you check your work without adding the same numbers on paper again? Python can add every number in your list for you. You can also use the total to find the average number of stairs you climbed each morning."
+        ],
+        "predict": {
+          "question": "What will you learn about in this story?",
+          "choices": [
+            "How to check a stair log with Python",
+            "How to build stairs",
+            "How to find the shortest path to camp"
+          ],
+          "answer": 0
+        },
+        "keySentences": [
+          "A daily log helps you remember how many stairs you climb.",
+          "The biggest number tells you about just one day.",
+          "Python can add every number in your list for you."
+        ],
+        "numberNotes": [
+          {
+            "number": "120",
+            "note": "첫날 올라간 계단 수"
+          },
+          {
+            "number": "180",
+            "note": "첫 사흘 중 하루에 가장 많이 오른 계단 수"
+          },
+          {
+            "number": "450",
+            "note": "첫 사흘 동안 올라간 계단 수의 합"
+          }
+        ],
+        "keyReasons": [
+          "금요일이 되면 날마다 몇 계단을 올랐는지 헷갈릴 수 있어. 매일 기록하는 이유를 알려 주는 문장이야.",
+          "180은 하루 최고 기록이야. 친구가 왜 세 날의 합을 따로 구해야 하는지 설명해 줘.",
+          "손으로 더한 결과를 어떻게 확인할지 알려 줘. 그 합으로 평균도 구할 수 있어."
+        ],
+        "coach": "캠프에서 영감을 얻은 가상 기록이에요. 실제 시설의 계단 수나 예훈이의 기록이 아니에요. 첫날 120, 둘째 날 150, 셋째 날 180의 합은 450이고 평균은 150이에요. 내장 함수는 파이썬 3.12 문서 https://docs.python.org/ko/3.12/library/functions.html 에서 확인할 수 있어요."
+      },
+      {
+        "n": 2,
+        "type": "math",
+        "title": "Think: A Week at Camp",
+        "goal": "계단 기록을 하루, 사흘, 한 주 단위로 비교하기 · 숫자만 입력해 봐",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "The first path has 5 flights of stairs. Each flight has 24 stairs. How many stairs are on the path?",
+            "answers": [
+              "120"
+            ],
+            "hint": "24의 10배를 구한 뒤 절반으로 나눠 봐."
+          },
+          {
+            "id": "q2",
+            "prompt": "You climb 120, 150 and 180 stairs on three mornings. How many stairs do you climb in all?",
+            "answers": [
+              "450"
+            ],
+            "hint": "120과 180을 먼저 더하면 계산이 편해."
+          },
+          {
+            "id": "q3",
+            "prompt": "Your total for 3 mornings is 450 stairs. What is your average number of stairs per morning?",
+            "answers": [
+              "150"
+            ],
+            "hint": "합계 450을 기록한 날의 수로 나눠."
+          },
+          {
+            "id": "q4",
+            "prompt": "You climb 450 stairs in the first 3 days and 175 stairs on each of the next 4 days. What is your total for the week?",
+            "answers": [
+              "1150"
+            ],
+            "hint": "175를 두 배, 다시 두 배 해 봐. 그다음 첫 사흘의 합을 더해."
+          },
+          {
+            "id": "q5",
+            "prompt": "Each of 12 campers climbs 1,150 stairs in a week. How many stairs do they climb together?",
+            "answers": [
+              "13800"
+            ],
+            "hint": "10명이 오른 수와 2명이 오른 수를 따로 구해서 더해 봐."
+          }
+        ],
+        "coach": "가상의 계단 코스예요. 4번에서는 한 사람의 기록 일곱 개, 5번에서는 열두 사람의 일주일 기록을 모아요. 모두 같은 코스를 완주했다고 가정했어요."
+      },
+      {
+        "n": 3,
+        "type": "concept",
+        "title": "Add the Stair Counts",
+        "goal": "sum으로 여러 날의 계단 수 한 번에 더하기",
+        "explain": "Use sum to add all the numbers in a list. It does the work of our adding loop.",
+        "example": "steps = [120, 150, 180]\nprint(sum(steps))",
+        "predicts": [
+          {
+            "code": "print(sum([20, 30, 40]))",
+            "inputs": [],
+            "expected": "90"
+          }
+        ],
+        "challenge": {
+          "kind": "write",
+          "prompt": "합계를 구하려는데 기록 개수가 나왔어. 함수 이름만 바꿔 줘.",
+          "code": "steps = [120, 150, 180]\nprint(len(steps))",
+          "inputs": [],
+          "expected": "450",
+          "hints": [
+            "len은 기록이 몇 개인지 세어.",
+            "len 대신 sum을 써."
+          ],
+          "solution": "steps = [120, 150, 180]\nprint(sum(steps))"
+        },
+        "coach": "워밍업의 반복문과 같은 값 90이 나오는지 확인해요."
+      },
+      {
+        "n": 4,
+        "type": "concept",
+        "title": "Find the Two Ends",
+        "goal": "max와 min으로 가장 큰 기록과 가장 작은 기록 구별하기",
+        "explain": "Use max for the largest value and min for the smallest. The order of the list does not matter.",
+        "example": "steps = [150, 180, 120]\nprint(max(steps))",
+        "predicts": [
+          {
+            "code": "print(max([120, 180, 150]))",
+            "inputs": [],
+            "expected": "180"
+          },
+          {
+            "code": "print(min([150, 120, 180]))",
+            "inputs": [],
+            "expected": "120"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "최고 기록이 두 번 나오면 max는 어떤 숫자를 보여 줄까?",
+          "code": "print(max([90, 90, 60]))",
+          "inputs": [],
+          "expected": "90",
+          "hints": [
+            "가장 큰 값 하나를 찾아.",
+            "90이 두 번 나와도 값은 90이야."
+          ],
+          "solution": "90"
+        },
+        "coach": "Unit 7과 9에서 각각 찾은 양 끝값을 한 쌍으로 비교해요."
+      },
+      {
+        "n": 5,
+        "type": "concept",
+        "title": "The Nearest Whole Number",
+        "goal": "round로 가장 가까운 정수 찾기",
+        "explain": "Use round to find the nearest whole number. For example, 12.8 is closer to 13 than to 12.",
+        "example": "print(round(12.8))",
+        "block": "(12.8) 의 반올림",
+        "predicts": [
+          {
+            "code": "print(round(24.2))",
+            "inputs": [],
+            "expected": "24"
+          },
+          {
+            "code": "print(round(24.8))",
+            "inputs": [],
+            "expected": "25"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "평균이 149.7계단이면 가장 가까운 정수는 얼마일까?",
+          "code": "print(round(149.7))",
+          "inputs": [],
+          "expected": "150",
+          "hints": [
+            "149와 150까지 거리를 비교해.",
+            "150까지는 0.3만 남아."
+          ],
+          "solution": "150"
+        },
+        "coach": "정확히 가운데인 수는 피했어요. 파이썬 round는 거리가 같으면 짝수 쪽을 택해요. https://docs.python.org/3.12/library/functions.html#round"
+      },
+      {
+        "n": 6,
+        "type": "concept",
+        "title": "Average Stair Count",
+        "goal": "합계를 기록 수로 나누기 · / 결과의 소수점도 써 줘",
+        "explain": "The sum tells you how many stairs you climbed in all. Divide by the number of days to find the average.",
+        "example": "steps = [120, 150, 180]\nprint(sum(steps) / len(steps))",
+        "block": "[steps] 항목 수",
+        "predicts": [
+          {
+            "code": "steps = [80, 120]\nprint(sum(steps) / len(steps))",
+            "inputs": [],
+            "expected": "100.0"
+          }
+        ],
+        "challenge": {
+          "kind": "write",
+          "prompt": "사흘을 기록했어. 2 대신 기록 개수를 세는 식을 넣어 봐.",
+          "code": "steps = [120, 150, 180]\nprint(sum(steps) / 2)",
+          "inputs": [],
+          "expected": "150.0",
+          "hints": [
+            "steps에 몇 개가 있는지 세는 함수야.",
+            "2를 len(steps)로 바꿔."
+          ],
+          "solution": "steps = [120, 150, 180]\nprint(sum(steps) / len(steps))"
+        },
+        "coach": "Unit 7처럼 100도 /로 구하면 100.0이에요."
+      },
+      {
+        "n": 7,
+        "type": "concept",
+        "title": "The Gap Between Days",
+        "goal": "최고 기록과 최저 기록의 차이 구하기",
+        "explain": "The gap is the difference between the largest and smallest records. Subtract the smaller number from the larger one.",
+        "example": "steps = [120, 150, 180]\nprint(max(steps) - min(steps))",
+        "block": "(180) - (120)",
+        "predicts": [
+          {
+            "code": "steps = [90, 130, 110]\nprint(max(steps) - min(steps))",
+            "inputs": [],
+            "expected": "40"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "매일 같은 수만큼 올랐어. 기록의 차이는 얼마일까?",
+          "code": "steps = [80, 80, 80]\nprint(max(steps) - min(steps))",
+          "inputs": [],
+          "expected": "0",
+          "hints": [
+            "최고도 최저도 80이야.",
+            "80에서 80을 빼 봐."
+          ],
+          "solution": "0"
+        },
+        "coach": "첫날과 마지막 날을 빼면 20이지만 양 끝값의 차이는 40이에요."
+      },
+      {
+        "n": 8,
+        "type": "combo",
+        "title": "Two Ways to Add",
+        "goal": "반복문과 sum으로 구한 합이 같은지 확인하기",
+        "intro": "먼저 total에 하나씩 더해. 다음에는 같은 리스트를 sum에 넣어. 두 방법이 같은 답을 낼까?",
+        "code": "steps = [120, 150, 180]\ntotal = 0\nfor n in steps:\n    total += n\nquick = sum(steps)\nprint(total == quick)",
+        "inputs": [],
+        "expected": "True",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "steps": "[120, 150, 180]"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "steps": "[120, 150, 180]",
+              "total": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "steps": "[120, 150, 180]",
+              "total": "0",
+              "n": "120"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "steps": "[120, 150, 180]",
+              "total": "120",
+              "n": "120"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "steps": "[120, 150, 180]",
+              "total": "120",
+              "n": "150"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "steps": "[120, 150, 180]",
+              "total": "270",
+              "n": "150"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "steps": "[120, 150, 180]",
+              "total": "270",
+              "n": "180"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "steps": "[120, 150, 180]",
+              "total": "450",
+              "n": "180"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 5,
+            "vars": {
+              "steps": "[120, 150, 180]",
+              "total": "450",
+              "n": "180",
+              "quick": "450"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 6,
+            "vars": {
+              "steps": "[120, 150, 180]",
+              "total": "450",
+              "n": "180",
+              "quick": "450"
+            },
+            "output": "True",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "마지막 날을 빠뜨리고 구한 합도 같을까?",
+          "code": "steps = [120, 150, 180]\ntotal = 120 + 150\nprint(total == sum(steps))",
+          "inputs": [],
+          "expected": "False",
+          "hints": [
+            "total에는 이틀만 들어 있어.",
+            "270과 450은 달라."
+          ],
+          "solution": "False"
+        },
+        "coach": "Unit 5의 누적, L3의 sum, Unit 3의 비교를 연결해요. 마지막에는 숫자 대신 비교 결과를 출력해요."
+      },
+      {
+        "n": 9,
+        "type": "combo",
+        "title": "A Short Report",
+        "goal": "평균을 구한 뒤 가장 가까운 정수로 나타내기",
+        "intro": "네 번의 기록이야. 평균이 소수여도 괜찮아. 마지막 보고서에 적을 때만 정수로 바꿔 봐.",
+        "code": "steps = [100, 100, 100, 103]\ntotal = sum(steps)\nmean = total / len(steps)\nreport = round(mean)\nprint(report)",
+        "inputs": [],
+        "expected": "101",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "steps": "[100, 100, 100, 103]"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "steps": "[100, 100, 100, 103]",
+              "total": "403"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "steps": "[100, 100, 100, 103]",
+              "total": "403",
+              "mean": "100.75"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "steps": "[100, 100, 100, 103]",
+              "total": "403",
+              "mean": "100.75",
+              "report": "101"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 5,
+            "vars": {
+              "steps": "[100, 100, 100, 103]",
+              "total": "403",
+              "mean": "100.75",
+              "report": "101"
+            },
+            "output": "101",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "이번에는 마지막 날에 101계단을 올랐어. 정수로 나타낸 평균은?",
+          "code": "steps = [100, 100, 100, 101]\nprint(round(sum(steps) / len(steps)))",
+          "inputs": [],
+          "expected": "100",
+          "hints": [
+            "합은 401이야.",
+            "평균은 100.25니까 100에 가까워."
+          ],
+          "solution": "100"
+        },
+        "coach": "합계 구하기, 개수로 나누기, 정수로 반올림하기를 연결해요. 실제 합계는 바꾸지 않아요."
+      },
+      {
+        "n": 10,
+        "type": "mission",
+        "title": "Mission: Fix the Camp Report",
+        "goal": "글자로 적힌 기록을 숫자로 고치고 새 팀의 평균 보고하기",
+        "parts": [
+          {
+            "id": "a",
+            "kind": "bug",
+            "title": "Fix the Total",
+            "guide": "실행하면 TypeError가 나. 리스트에서 혼자 다르게 적힌 값을 찾아 고쳐 봐. 합계는 몇 계단일까?",
+            "code": "steps = [120, \"150\", 180]\nprint(sum(steps))",
+            "inputs": [],
+            "expected": "450",
+            "hints": [
+              "리스트에서 혼자 글자로 적힌 값은 뭘까?",
+              "\"150\"을 150으로 고쳐."
+            ],
+            "solution": "steps = [120, 150, 180]\nprint(sum(steps))"
+          },
+          {
+            "id": "b",
+            "kind": "blank",
+            "title": "Report the Average",
+            "guide": "새 팀의 평균을 가장 가까운 정수로 보고해 줘. 위에는 합계를 구하는 함수, 아래에는 반올림하는 함수 이름만 써.",
+            "code": "steps = [100, 100, 100, 103]\nmean = ___(steps) / len(steps)\nprint(___(mean))",
+            "inputs": [],
+            "expected": "101",
+            "hints": [
+              "합을 기록 수로 나눈 다음에 반올림해.",
+              "위에는 sum, 아래에는 round를 써."
+            ],
+            "solution": "steps = [100, 100, 100, 103]\nmean = sum(steps) / len(steps)\nprint(round(mean))"
+          }
+        ],
+        "celebrate": "첫 팀은 사흘 동안 모두 450계단! 새 팀은 하루 평균 100.75계단이라 보고서에 약 101계단이라고 쓸 수 있어.",
+        "coach": "a에서는 따옴표 두 개만 없애요. b의 실제 평균은 100.75이고 보고용 숫자는 101이에요."
+      }
+    ]
   }
 ];
