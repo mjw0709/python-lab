@@ -1613,6 +1613,7 @@
       let plKnownDone = null;
       let plTimer = null;
       let plSending = false;
+      let plSendingSince = 0;
 
       function plWhere() {
         const m = String(window.location.hash || '').match(/^#([A-Za-z0-9_]+)-(\d+)$/);
@@ -1683,14 +1684,24 @@
           try { if (navigator.sendBeacon(PL_SYNC_URL, new Blob([body], { type: 'application/json' }))) plWrite(PL_DIRTY_KEY, false); } catch (e) { /* ignore */ }
           return;
         }
-        if (plSending) { plSchedule(3000); return; }
+        // 전송이 응답 없이 멈춰 있으면(20초 넘게) 멈춘 것으로 보고 새로 보냄
+        if (plSending && Date.now() - plSendingSince < 20000) { plSchedule(3000); return; }
         plSending = true;
-        fetch(PL_SYNC_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: body, keepalive: body.length < 60000 })
-          .then(function (res) { if (res.ok) plWrite(PL_DIRTY_KEY, false); else plSchedule(60000); })
-          .catch(function () { plSchedule(60000); })
-          .then(function () { plSending = false; });
+        plSendingSince = Date.now();
+        const myTurn = plSendingSince;
+        let ctrl = null;
+        try { ctrl = new AbortController(); } catch (e) { ctrl = null; }
+        const killer = setTimeout(function () { try { if (ctrl) ctrl.abort(); } catch (e) {} }, 15000);
+        const opts = { method: 'POST', headers: { 'content-type': 'application/json' }, body: body, keepalive: body.length < 60000 };
+        if (ctrl) opts.signal = ctrl.signal;
+        fetch(PL_SYNC_URL, opts)
+          .then(function (res) { if (res.ok) plWrite(PL_DIRTY_KEY, false); else plSchedule(30000); })
+          .catch(function () { plSchedule(30000); })
+          .then(function () { clearTimeout(killer); if (plSendingSince === myTurn) plSending = false; });
       }
       window.addEventListener('online', function () { plSchedule(1500); });
+      window.addEventListener('pagehide', function () { if (plRead(PL_DIRTY_KEY, false)) plSend(true); });
+      setInterval(function () { if (plRead(PL_DIRTY_KEY, false) && !plTimer) plSend(); }, 120000);
       document.addEventListener('visibilitychange', function () {
         if (document.visibilityState === 'hidden' && plRead(PL_DIRTY_KEY, false)) plSend(true);
       });
@@ -2543,9 +2554,17 @@
       }
 
       /* 3-Stage Progressive Hints: [힌트 1] -> [힌트 2] -> [정답 보기] */
+      // 힌트 잠금: 힌트를 본 뒤 한 번은 직접 실행해 봐야 다음 힌트(정답)가 열림
+      function plBumpTry(lp, hintKey) {
+        if (!lp.hintTries || typeof lp.hintTries !== 'object') lp.hintTries = {};
+        lp.hintTries[hintKey] = (lp.hintTries[hintKey] || 0) + 1;
+      }
       function renderHints(containerId, lp, hintKey, hintsArr, solution) {
         const el = document.getElementById(containerId);
         if (!el) return;
+        if (!lp.hintTries || typeof lp.hintTries !== 'object') lp.hintTries = {};
+        if (!lp.hintAt || typeof lp.hintAt !== 'object') lp.hintAt = {};
+        const triedSince = lp.hintAt[hintKey] === undefined || (lp.hintTries[hintKey] || 0) > lp.hintAt[hintKey];
         const h1 = (Array.isArray(hintsArr) && hintsArr[0]) ? hintsArr[0] : '';
         const h2 = (Array.isArray(hintsArr) && hintsArr[1]) ? hintsArr[1] : '';
         const stage = lp.hints[hintKey] || 0; // 0, 1, 2, 3
@@ -2554,10 +2573,14 @@
         if (stage === 0) {
           html += '<button type="button" class="btn btn-secondary" id="hb_' + hintKey + '">💡 힌트 1</button>';
         } else if (stage === 1) {
-          html += '<button type="button" class="btn btn-secondary" id="hb_' + hintKey + '">💡 힌트 2</button>';
+          html += triedSince
+            ? '<button type="button" class="btn btn-secondary" id="hb_' + hintKey + '">💡 힌트 2</button>'
+            : '<button type="button" class="btn btn-secondary" disabled>💡 힌트 2 · 힌트 1대로 한 번 실행해 보면 열려</button>';
           if (h1) html += '<div class="hint-item">힌트 1: ' + esc(h1) + '</div>';
         } else if (stage === 2) {
-          html += '<button type="button" class="btn btn-primary" id="hb_' + hintKey + '">🔑 정답 보기</button>';
+          html += triedSince
+            ? '<button type="button" class="btn btn-primary" id="hb_' + hintKey + '">🔑 정답 보기</button>'
+            : '<button type="button" class="btn btn-secondary" disabled>🔑 정답 보기 · 힌트 2대로 한 번 더 해 보면 열려</button>';
           if (h1) html += '<div class="hint-item">힌트 1: ' + esc(h1) + '</div>';
           if (h2) html += '<div class="hint-item">힌트 2: ' + esc(h2) + '</div>';
         } else {
@@ -2572,6 +2595,7 @@
         if (btn) {
           btn.addEventListener('click', function () {
             lp.hints[hintKey] = stage + 1;
+            lp.hintAt[hintKey] = lp.hintTries[hintKey] || 0;
             plLog('hint', { k: hintKey, stage: stage + 1 });
             saveStore();
             renderHints(containerId, lp, hintKey, hintsArr, solution);
@@ -2643,8 +2667,11 @@
               const res = await executePython(challenge.code || '', curVals);
               runBtn.disabled = false;
               runBtn.textContent = '▶ 실행';
+              plBumpTry(lp, 'chal');
+              renderHints('hints_chal', lp, 'chal', challenge.hints, challenge.solution);
               if (!res.ok) {
                 document.getElementById('pout_' + key).innerHTML = renderErrorHtml(res);
+                saveStore();
                 return;
               }
               lp.ran[key] = res;
@@ -2671,6 +2698,9 @@
             '</div>';
 
           attachEditableCode(lp, key, challenge.code || '', challenge.inputs, function (res) {
+            plBumpTry(lp, 'chal');
+            renderHints('hints_chal', lp, 'chal', challenge.hints, challenge.solution);
+            saveStore();
             const outEl = document.getElementById('out_' + key);
             if (!res.ok) {
               outEl.innerHTML = renderErrorHtml(res);
@@ -4097,6 +4127,18 @@
             if (trace[i] && trace[i].output) outs.push(trace[i].output);
           }
 
+          // 예측 질문이 있는 마지막 단계 (그 단계를 지나야 [끝까지 보기]가 열림)
+          let lastAskIdx = -1;
+          trace.forEach(function (t, i) {
+            if (!t || t.ask === false) return;
+            const pv = i > 0 && trace[i - 1] && trace[i - 1].vars ? trace[i - 1].vars : {};
+            const cv = t.vars || {};
+            if (Object.keys(cv).some(function (k) { return pv[k] !== cv[k]; })) lastAskIdx = i;
+          });
+          const autoLocked = !finished && stepIdx <= lastAskIdx;
+          const autoBtnHtml = autoLocked
+            ? '<button type="button" class="btn btn-secondary" disabled>⏩ 끝까지 보기 · 질문에 먼저 답해 봐</button>'
+            : null;
           // Determine if current step asks for variable prediction
           let stepActionHtml = '';
           let shouldAsk = false;
@@ -4126,7 +4168,7 @@
                   inputsHtml +
                   '<div class="btn-row">' +
                     '<button type="button" class="btn btn-primary" id="comboNextBtn">▶ 상자에 넣어 보기</button>' +
-                    '<button type="button" class="btn btn-secondary" id="comboAutoBtn">⏩ 끝까지 보기</button>' +
+                    (autoBtnHtml || '<button type="button" class="btn btn-secondary" id="comboAutoBtn">⏩ 끝까지 보기</button>') +
                     '<button type="button" class="btn btn-secondary" id="comboResetBtn">처음부터 다시</button>' +
                   '</div>' +
                 '</div>';
@@ -4134,7 +4176,7 @@
               stepActionHtml =
                 '<div class="btn-row">' +
                   '<button type="button" class="btn btn-primary" id="comboNextBtn"' + (activeComboTimer ? ' disabled' : '') + '>▶ 다음 줄 (' + esc(trace[stepIdx].line) + '번째 줄)</button>' +
-                  '<button type="button" class="btn btn-secondary" id="comboAutoBtn"' + (activeComboTimer ? ' disabled' : '') + '>' + (activeComboTimer ? '재생 중...' : '⏩ 끝까지 보기') + '</button>' +
+                  (autoBtnHtml || ('<button type="button" class="btn btn-secondary" id="comboAutoBtn"' + (activeComboTimer ? ' disabled' : '') + '>' + (activeComboTimer ? '재생 중...' : '⏩ 끝까지 보기') + '</button>')) +
                   '<button type="button" class="btn btn-secondary" id="comboResetBtn">처음부터 다시</button>' +
                 '</div>';
             }
@@ -4185,6 +4227,15 @@
             const curVars = trace[stepIdx].vars || {};
             nextBtn.addEventListener('click', function () {
               if (shouldAsk) {
+                const empty = changedKeys.some(function (k) {
+                  const inp = document.getElementById('cvar_' + stepIdx + '_' + k);
+                  return !(inp && inp.value.trim());
+                });
+                if (empty) {
+                  const first = changedKeys.map(function (k) { return document.getElementById('cvar_' + stepIdx + '_' + k); }).find(function (inp) { return inp && !inp.value.trim(); });
+                  if (first) { first.focus(); first.placeholder = '먼저 예측을 써 봐!'; first.style.outline = '2px solid #ffb020'; }
+                  return;
+                }
                 let allMatch = true;
                 changedKeys.forEach(function (k) {
                   const pKey = stepIdx + '_' + k;
@@ -4217,6 +4268,7 @@
           const autoBtn = document.getElementById('comboAutoBtn');
           if (autoBtn && !finished) {
             autoBtn.addEventListener('click', function () {
+              plLog('comboAuto', { at: stepIdx, of: trace.length });
               clearComboTimer();
               lp._lastComboFb = null;
               const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -4311,6 +4363,9 @@
         parts.forEach(function (part) {
           const pKey = 'm_' + part.id;
           attachEditableCode(lp, pKey, part.code || '', part.inputs, function (res) {
+            plBumpTry(lp, 'mh_' + part.id);
+            renderHints('mhints_' + part.id, lp, 'mh_' + part.id, part.hints, part.solution);
+            saveStore();
             const outEl = document.getElementById('out_' + pKey);
             if (!res.ok) {
               outEl.innerHTML = renderErrorHtml(res);

@@ -194,6 +194,34 @@
         }
       });
     });
+    // 힌트를 읽지 않고 정답까지 간 곳 (힌트 1 → 정답 보기 30초 이내)
+    var hintSeq = {};
+    A.log.forEach(function (e) {
+      if (e.type !== 'hint') return;
+      var k = e.u + '-' + e.n + '-' + e.k;
+      var h = hintSeq[k] || (hintSeq[k] = { u: e.u, n: e.n });
+      if (e.stage === 1 && !h.t1) h.t1 = e.t;
+      if (e.stage >= 3 && !h.t3) h.t3 = e.t;
+    });
+    Object.keys(hintSeq).forEach(function (k) {
+      var h = hintSeq[k];
+      if (h.t1 && h.t3 && h.t3 - h.t1 <= 30000) {
+        items.push({ score: 9.5, html: '<div class="weak bad"><b>' + esc(lvName(h.u, h.n)) + '</b><span class="tag">힌트 1 → 정답 ' + Math.round((h.t3 - h.t1) / 1000) + '초</span><br><span class="muted">힌트를 거의 읽지 않고 정답을 봤어요. (12/26부터는 힌트마다 한 번씩 해 봐야 다음 힌트가 열려요)</span></div>' });
+      }
+    });
+    // 조합 레벨을 예측 없이 끝낸 곳
+    UNITS.forEach(function (u) {
+      (u.levels || []).forEach(function (lv) {
+        if (lv.type !== 'combo') return;
+        var lp = (A.st[u.id] || {})[String(lv.n)];
+        if (!lp || !lp.completed) return;
+        var answered = Object.keys(lp.comboVarPreds || {}).filter(function (k) { return String(lp.comboVarPreds[k] || '').trim(); }).length;
+        var asks = (lv.trace || []).filter(function (t) { return t.ask !== false; }).length;
+        if (asks > 0 && answered === 0) {
+          items.push({ score: 9, html: '<div class="weak bad"><b>' + esc(lvName(u.id, lv.n)) + '</b><span class="tag">변수 예측 0개</span><br><span class="muted">변수 상자 예측을 하나도 쓰지 않고 [끝까지 보기]로 넘어갔어요. 이 레벨을 다시 열어 한 번 같이 따라가 보면 좋아요.</span>' + coach(u.id, lv.n) + '</div>' });
+        }
+      });
+    });
     items.sort(function (a, b) { return b.score - a.score; });
     var wc = {}, ko = {}, missing = {};
     A.log.forEach(function (e) {
