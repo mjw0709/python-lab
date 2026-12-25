@@ -27,8 +27,14 @@ def run(code, inputs=()):
 def lines_of(code, inputs):
     seen = []
     def tr(f, e, a):
-        if f.f_code.co_filename == "<c>" and e == "line":
+        if f.f_code.co_filename != "<c>":
+            return tr
+        if e == "line":
             seen.append(f.f_lineno)
+        elif (e == "return" and f.f_back is not None and f.f_back.f_code.co_filename == "<c>"
+              and f.f_code.co_name != "<module>" and not (f.f_code.co_flags & 0x20)):
+            # 함수가 끝나면 부른 줄로 돌아와 결과를 받는 단계를 한 번 더 센다
+            seen.append(f.f_back.f_lineno)
         return tr
     it = iter(inputs); old = sys.stdout; sys.stdout = io.StringIO()
     sys.settrace(tr)
@@ -51,12 +57,12 @@ def chk(tag, code, inputs, expected):
     else:
         print("OK  ", tag)
 
-def same_trace(py, tr):
-    # 파이썬은 반복문이 끝날 때 for 줄을 한 번 더 확인함: trace에서 그 마지막 확인은 빼도 됨
+def same_trace(py, tr, for_lines=()):
+    # 파이썬은 반복문이 끝날 때 for 줄을 한 번 더 확인함: trace에서 그 마지막 확인(for 줄)은 빼도 됨
     if py == tr:
         return True
     for i in range(len(py)):
-        if py[:i] + py[i + 1:] == tr:
+        if py[i] in for_lines and py[:i] + py[i + 1:] == tr:
             return True
     return False
 
@@ -108,7 +114,9 @@ for U in units:
             chk(f"{t} combo", L["code"], L.get("inputs", []), L["expected"])
             tr = [s["line"] for s in L["trace"]]
             py = lines_of(L["code"], L.get("inputs", []))
-            if not same_trace(py, tr):
+            import ast as _ast
+            fl = {n.lineno for n in _ast.walk(_ast.parse(L["code"])) if isinstance(n, _ast.For)}
+            if not same_trace(py, tr, fl):
                 fail(f"{t}: trace 줄 순서 {tr} 가 실제 실행 순서 {py} 와 달라요")
             if len(tr) > 12:
                 fail(f"{t}: trace는 12단계 이하여야 해요 ({len(tr)}단계)")

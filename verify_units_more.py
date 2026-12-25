@@ -43,7 +43,8 @@ def chk(tag, code, inputs, expected):
         print("OK  ", tag)
 
 def observed_steps(code, inputs):
-    """모듈 및 함수에서 다음 줄 진입 직전의 상태를 앞줄의 결과로 저장한다."""
+    """모듈 및 함수에서 다음 줄 진입 직전의 상태를 앞줄의 결과로 저장한다.
+    함수를 부르는 줄은 부르는 순간과 돌아온 뒤, 두 번 기록한다."""
     import ast, contextlib, types
     tree = ast.parse(code, filename="<trace>")
     loops = {n.lineno: n for n in ast.walk(tree) if isinstance(n, ast.For)}
@@ -63,7 +64,19 @@ def observed_steps(code, inputs):
     def record(frame, event, arg):
         if frame.f_code.co_filename != "<trace>":
             return None
-        if event not in ("line", "return"):
+        if event == "call":
+            # 함수를 부르는 줄은 두 번 나온다: 부르는 순간(결과 전) -> 함수 안 -> 돌아와서(결과 후)
+            caller = frame.f_back
+            if caller in active and not (frame.f_code.co_flags & 0x20):
+                step = active[caller]
+                events.append({"line": step["line"], "pos": step["pos"], "optional": False,
+                    "before": step["before"], "literals": step["literals"],
+                    "vars": {k: str(v) for k,v in visible(caller).items()},
+                    "output": "\n".join(x.rstrip() for x in
+                        out.getvalue()[step["pos"]:].rstrip("\n").split("\n"))})
+                step["pos"] = out.tell()
+            return record
+        if event != "line" and event != "return":
             return record
         if frame in active:
             step = active.pop(frame)
@@ -78,6 +91,8 @@ def observed_steps(code, inputs):
                 step["optional"] = (not enters and not step["output"] and
                                     node.body[0].lineno != node.lineno)
             events.append(step)
+            if event == "return" and frame.f_back in active:
+                active[frame.f_back]["pos"] = out.tell()
         if event == "line":
             env = visible(frame)
             step = {"line":frame.f_lineno, "pos":out.tell(), "optional":False,
