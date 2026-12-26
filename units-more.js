@@ -4875,5 +4875,2348 @@ window.PL_UNITS_MORE = [
         "coach": "함수 안의 print만 return으로 바꾸면 괄호를 남겨도 돼요. print를 남기고 return을 새로 쓰면 같은 숫자가 두 번 보여요. 계산 결과가 x로 돌아왔는지 확인해 주세요."
       }
     ]
+  },
+  {
+    "id": "unit12",
+    "number": 12,
+    "title": "Planet Weigh-In",
+    "titleKo": "행성에서 내 몸무게",
+    "subject": "Space & Math",
+    "concepts": [
+      "two parameters",
+      "rounding",
+      "calls in a loop",
+      "if in a function",
+      "max of two results"
+    ],
+    "theme": {
+      "main": "#142554",
+      "accent": "#93ecff",
+      "soft": "#2b467a"
+    },
+    "words": {
+      "book": [
+        "a set of pages you can read",
+        "책"
+      ],
+      "button": [
+        "a small part you push to make something happen",
+        "버튼"
+      ],
+      "cargo": [
+        "things carried on a trip",
+        "운반하는 짐"
+      ],
+      "gravity": [
+        "a pull that brings things toward a planet",
+        "중력"
+      ],
+      "harder": [
+        "with more force",
+        "더 세게"
+      ],
+      "jupiter": [
+        "the largest planet in our solar system",
+        "목성"
+      ],
+      "mars": [
+        "the red planet near Earth",
+        "화성"
+      ],
+      "mass": [
+        "how much matter is in something",
+        "질량"
+      ],
+      "museum": [
+        "a place to see and learn about interesting things",
+        "박물관"
+      ],
+      "pack": [
+        "a bag for carrying things",
+        "가방, 짐"
+      ],
+      "planet": [
+        "a world that goes around a star",
+        "행성"
+      ],
+      "press": [
+        "to push down",
+        "누르다"
+      ],
+      "pull": [
+        "to draw something closer",
+        "당기다, 당기는 힘"
+      ],
+      "repair": [
+        "to fix something broken",
+        "수리하다"
+      ],
+      "room": [
+        "a space inside a building",
+        "방, 전시실"
+      ],
+      "solid": [
+        "firm like rock",
+        "단단한"
+      ],
+      "some": [
+        "a few or a part of a group",
+        "몇몇의, 일부"
+      ],
+      "special": [
+        "different from the usual kind",
+        "특별한"
+      ],
+      "trip": [
+        "a journey to a place",
+        "여행"
+      ],
+      "weight": [
+        "how strongly gravity pulls on something",
+        "무게"
+      ]
+    },
+    "levels": [
+      {
+        "n": 0,
+        "type": "warmup",
+        "title": "Warm-up: Planet Weigh-In",
+        "goal": "반올림과 최댓값을 떠올리고 함수를 다시 불러 보기",
+        "items": [
+          {
+            "kind": "predict",
+            "from": "unit10",
+            "code": "print(round(15.2))",
+            "inputs": [],
+            "expected": "15"
+          },
+          {
+            "kind": "predict",
+            "from": "unit7",
+            "code": "print(max([38, 100, 253]))",
+            "inputs": [],
+            "expected": "253"
+          },
+          {
+            "kind": "order",
+            "from": "unit11",
+            "prompt": "수를 두 배로 만드는 함수를 정의하고 20을 넣어 봐. return만 한 번 들여써.",
+            "lines": [
+              {
+                "text": "def twice(x):",
+                "indent": 0
+              },
+              {
+                "text": "return x * 2",
+                "indent": 1
+              },
+              {
+                "text": "print(twice(20))",
+                "indent": 0
+              }
+            ],
+            "inputs": [],
+            "expected": "40"
+          }
+        ],
+        "coach": "round에 자릿수를 따로 주지 않으면 정수가 나와요. 마지막 문제에서는 함수 안으로 들어가는 한 줄을 찾아보세요."
+      },
+      {
+        "n": 1,
+        "type": "reading",
+        "title": "Read: A Scale in Space",
+        "goal": "같은 사람인데 행성마다 가상 저울의 눈금이 달라지는 이유 찾기",
+        "paragraphs": [
+          "At a space museum, you step on a special scale. The screen shows 100 for Earth. You press a button marked Mars. The number drops, but you are still in the same room. The scale shows how much you would weigh on another planet. What is the scale trying to show you?",
+          "Your mass stays the same when you travel. Your weight changes because gravity pulls harder on some planets than on others. On Mars, the pull of gravity is about 0.38 times as strong as on Earth. Think of a bag of books. Would it feel easier to lift on Mars?",
+          "Now try Jupiter. The museum uses a multiplier of 2.53 for this giant planet. There is no solid ground to stand on there. A computer can work out the reading without a trip to Jupiter. Give the computer your Earth reading and the multiplier for a planet. What number will it show?"
+        ],
+        "predict": {
+          "question": "What will you learn about in this story?",
+          "choices": [
+            "How to pack a bag for school",
+            "How to build a rocket",
+            "How gravity changes a scale reading"
+          ],
+          "answer": 2
+        },
+        "keySentences": [
+          "The scale shows how much you would weigh on another planet.",
+          "Your weight changes because gravity pulls harder on some planets than on others.",
+          "A computer can work out the reading without a trip to Jupiter."
+        ],
+        "numberNotes": [
+          {
+            "number": "100",
+            "note": "박물관의 가상 저울에서 정한 지구 눈금"
+          },
+          {
+            "number": "0.38",
+            "note": "지구의 중력을 1로 놓았을 때 화성의 중력 근삿값"
+          },
+          {
+            "number": "2.53",
+            "note": "가상 저울에서 쓰는 목성의 중력 배수"
+          }
+        ],
+        "keyReasons": [
+          "버튼을 누르자 숫자가 변한 까닭이야. 다른 행성에서의 무게를 보여 주는 장치거든.",
+          "책은 그대로인데 들기 쉬워지는 이유를 설명해. 잡아당기는 힘이 달라져.",
+          "직접 갈 수 없어도 지구 눈금과 배수를 넣으면 계산할 수 있어. 이 두 수가 함수에 들어갈 거야."
+        ],
+        "coach": "NASA 기술자료 Appendix E의 지구 대비 중력 근삿값으로 화성 0.38, 목성 2.53을 썼어요. https://ntrs.nasa.gov/api/citations/19890008233/downloads/19890008233.pdf#page=67 목성에는 착륙할 단단한 표면이 없어요. https://science.nasa.gov/jupiter/jupiter-facts/ 박물관과 지구 눈금 100은 가상 설정이고 kg 단위의 질량을 뜻하지 않아요. 같은 사람의 질량은 그대로이고 중력에 따른 무게가 달라져요."
+      },
+      {
+        "n": 2,
+        "type": "math",
+        "title": "Think: Cargo in Space",
+        "goal": "가상 저울로 상자 한 개와 여러 개의 무게 비교하기 · 숫자만 입력해 봐",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "A box reads 100 on Earth. Multiply by 0.38 for Mars. What is the new reading?",
+            "answers": [
+              "38"
+            ],
+            "hint": "100을 곱하면 소수점을 오른쪽으로 두 칸 옮겨."
+          },
+          {
+            "id": "q2",
+            "prompt": "A box reads 100 on Earth. Multiply by 2.53 for Jupiter. What is the new reading?",
+            "answers": [
+              "253"
+            ],
+            "hint": "2.53을 100배 해 봐."
+          },
+          {
+            "id": "q3",
+            "prompt": "The same box reads 253 for Jupiter and 38 for Mars. What is the difference?",
+            "answers": [
+              "215"
+            ],
+            "hint": "253에서 40을 뺀 뒤 2를 더해."
+          },
+          {
+            "id": "q4",
+            "prompt": "Each box reads 38 on Mars. What is the total for 24 boxes?",
+            "answers": [
+              "912"
+            ],
+            "hint": "20개와 4개를 따로 구해서 더해."
+          },
+          {
+            "id": "q5",
+            "prompt": "On Jupiter the scale would read 253 per box. On Mars the total for 24 boxes is 912. How much greater is the total for 24 boxes on Jupiter?",
+            "answers": [
+              "5160"
+            ],
+            "hint": "253 × 24에서 912를 빼. 253을 250과 3으로 나눠도 좋아."
+          }
+        ],
+        "coach": "소수점 이동을 먼저 설명하기보다 0.38이 100개라면 몇이 되는지 생각하게 해 보세요. 마지막 답은 24개씩 두 곳의 차이예요."
+      },
+      {
+        "n": 3,
+        "type": "concept",
+        "title": "Two Numbers In",
+        "goal": "지구 눈금 w와 배수 factor를 순서대로 넣기 · 50 * 0.38은 19.0처럼 .0도 써 줘",
+        "explain": "A function can take two numbers. Put the Earth reading first and the multiplier second.",
+        "example": "def pull(w, factor):\n    return w * factor\nprint(pull(50, 0.38))",
+        "block": "pull (문자/숫자값 1) (문자/숫자값 2)",
+        "predicts": [
+          {
+            "code": "def pull(w, factor):\n    return w * factor\nprint(pull(100, 0.38))",
+            "inputs": [],
+            "expected": "38.0"
+          }
+        ],
+        "challenge": null,
+        "coach": "쉼표 양쪽 숫자를 차례로 두 상자에 연결해 보세요."
+      },
+      {
+        "n": 4,
+        "type": "concept",
+        "title": "A Whole Number",
+        "goal": "소수 곱셈 뒤에 round로 가까운 정수 구하기",
+        "explain": "Multiply first. Then use round to find the nearest whole number.",
+        "example": "print(round(15.2))",
+        "block": "(15.2) 의 반올림",
+        "predicts": [
+          {
+            "code": "print(round(40 * 0.38))",
+            "inputs": [],
+            "expected": "15"
+          }
+        ],
+        "challenge": null,
+        "coach": "15.2는 15에 더 가까워요. 답에는 .0이 없어요."
+      },
+      {
+        "n": 5,
+        "type": "concept",
+        "title": "One Box at a Time",
+        "goal": "리스트에서 꺼낸 값을 하나씩 함수에 전달하기 · 예측은 .0까지",
+        "explain": "The loop gives the function one reading at a time. Each call uses the same multiplier.",
+        "example": "def pull(w, factor):\n    return w * factor\nfor w in [50, 100]:\n    print(pull(w, 0.38))",
+        "predicts": [
+          {
+            "code": "def pull(w, factor):\n    return w * factor\nfor w in [50]:\n    print(pull(w, 0.38))",
+            "inputs": [],
+            "expected": "19.0"
+          }
+        ],
+        "challenge": {
+          "kind": "free",
+          "prompt": "지구 눈금 50과 100을 차례로 넣어 봐. 다음에는 50을 150으로 바꾸면 어느 줄이 달라질까?",
+          "code": "def pull(w, factor):\n    return w * factor\nfor w in [50, 100]:\n    print(pull(w, 0.38))",
+          "inputs": [],
+          "expected": "",
+          "hints": [
+            "for 다음 리스트에서 첫 수만 바꿔.",
+            "두 번째 수는 그대로라 둘째 줄도 같아."
+          ],
+          "solution": "첫 줄만 19.0에서 57.0으로 바뀌어."
+        },
+        "coach": "예제는 두 줄이 출력돼요. 예측에서는 한 상자만 골라 함수에 넣어요."
+      },
+      {
+        "n": 6,
+        "type": "concept",
+        "title": "A Test Inside",
+        "goal": "함수 안의 조건이 맞으면 어떤 말이 나올지 확인하기",
+        "explain": "An if inside a function checks the number you send in. Here it prints High for a number above 100.",
+        "example": "def label(w):\n    if w > 100:\n        print(\"High\")\nlabel(120)",
+        "block": "만일 <(w) > (100)> 이라면",
+        "predicts": [
+          {
+            "code": "def label(w):\n    if w > 100:\n        print(\"High\")\nlabel(253)",
+            "inputs": [],
+            "expected": "High"
+          }
+        ],
+        "challenge": null,
+        "coach": "print가 두 단계 들어간 이유를 확인해요."
+      },
+      {
+        "n": 7,
+        "type": "concept",
+        "title": "Which Pull Is Stronger?",
+        "goal": "두 함수 결과 중 큰 값 고르기 · 지구 배수 1.0도 소수야. .0까지 써 줘",
+        "explain": "The function gives you a reading for each planet. Use max to keep the larger reading.",
+        "example": "print(max(19.0, 50.0))",
+        "predicts": [
+          {
+            "code": "def pull(w, factor):\n    return w * factor\nprint(max(pull(100, 0.38), pull(100, 1.0)))",
+            "inputs": [],
+            "expected": "100.0"
+          }
+        ],
+        "challenge": null,
+        "coach": "곱셈 결과 두 개를 먼저 구한 뒤 비교해요."
+      },
+      {
+        "n": 8,
+        "type": "combo",
+        "title": "Keep the Highest Reading",
+        "goal": "화성과 지구의 눈금 중 큰 값 남기기",
+        "intro": "rate는 화성 0.38, 지구 1.0 순서야. high에는 더 큰 눈금이 남아. 두 곱셈 결과 모두 상자에 .0까지 써 줘.",
+        "code": "def pull(w, factor):\n    return w * factor\nhigh = 0\nfor rate in [0.38, 1.0]:\n    high = max(high, pull(100, rate))\nprint(high)",
+        "inputs": [],
+        "expected": "100.0",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {},
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "high": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "high": "0",
+              "rate": "0.38"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 5,
+            "vars": {
+              "high": "0",
+              "rate": "0.38"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "high": "0",
+              "rate": "0.38",
+              "w": "100",
+              "factor": "0.38"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 5,
+            "vars": {
+              "high": "38.0",
+              "rate": "0.38"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 4,
+            "vars": {
+              "high": "38.0",
+              "rate": "1.0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 5,
+            "vars": {
+              "high": "38.0",
+              "rate": "1.0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "high": "38.0",
+              "rate": "1.0",
+              "w": "100",
+              "factor": "1.0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 5,
+            "vars": {
+              "high": "100.0",
+              "rate": "1.0"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 4,
+            "vars": {
+              "high": "100.0",
+              "rate": "1.0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 6,
+            "vars": {
+              "high": "100.0",
+              "rate": "1.0"
+            },
+            "output": "100.0",
+            "ask": false
+          }
+        ],
+        "challenge": null,
+        "coach": "함수 안의 w와 factor는 돌아오면 비지만 high는 남아요. 첫 결과 38.0과 다음 결과 100.0을 비교해요."
+      },
+      {
+        "n": 9,
+        "type": "combo",
+        "title": "Check Jupiter",
+        "goal": "목성 눈금을 반올림한 뒤 지구 눈금과 비교하기",
+        "intro": "먼저 pull이 계산하고 round가 정수로 바꿔. 40 × 2.53은 101.2에 아주 가까워. value에는 반올림한 정수만 써 줘.",
+        "code": "def pull(w, factor):\n    return w * factor\nvalue = round(pull(40, 2.53))\nprint(value > 40)",
+        "inputs": [],
+        "expected": "True",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {},
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {},
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "w": "40",
+              "factor": "2.53"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "value": "101"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 4,
+            "vars": {
+              "value": "101"
+            },
+            "output": "True",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "지구에서 100인 상자를 목성으로 바꿔서 정수로 표시하면?",
+          "code": "def pull(w, factor):\n    return w * factor\nprint(round(pull(100, 2.53)))",
+          "inputs": [],
+          "expected": "253",
+          "hints": [
+            "지구 눈금을 2.53배 해.",
+            "100배 한 2.53은 253이야."
+          ],
+          "solution": "253"
+        },
+        "coach": "곱셈을 바로 round로 감싸 긴 소수 표기가 나오지 않아요. 출력 True는 지구보다 눈금이 크다는 뜻이에요."
+      },
+      {
+        "n": 10,
+        "type": "mission",
+        "title": "Mission: Repair the Scale",
+        "goal": "빠진 배수를 찾고 목성 눈금을 정수로 표시하기",
+        "parts": [
+          {
+            "id": "a",
+            "kind": "bug",
+            "title": "Fix the Mars Reading",
+            "guide": "화성 버튼이 멈췄어. 실행한 뒤 마지막 줄에서 빠진 값을 채워 봐. 화성 배수는 0.38이야.",
+            "code": "def pull(w, factor):\n    return w * factor\nprint(pull(100))",
+            "inputs": [],
+            "expected": "38.0",
+            "hints": [
+              "함수는 두 값을 기다려.",
+              "pull(100)을 pull(100, 0.38)로 바꿔."
+            ],
+            "solution": "def pull(w, factor):\n    return w * factor\nprint(pull(100, 0.38))"
+          },
+          {
+            "id": "b",
+            "kind": "blank",
+            "title": "Try Jupiter",
+            "guide": "지구 눈금 40을 목성 배수 2.53으로 계산하고 정수로 나타내 봐.",
+            "code": "def pull(w, factor):\n    return w * factor\nprint(___(pull(40, ___)))",
+            "inputs": [],
+            "expected": "101",
+            "hints": [
+              "바깥 함수는 반올림을 맡아.",
+              "첫 칸은 round, 둘째는 2.53이야."
+            ],
+            "solution": "def pull(w, factor):\n    return w * factor\nprint(round(pull(40, 2.53)))"
+          }
+        ],
+        "celebrate": "저울 수리 완료! 지구에서 40인 상자의 목성 눈금은 약 101이야. 상자 속 물건은 그대로야.",
+        "coach": "함수 정의와 호출에 들어가는 값의 개수를 비교해요."
+      }
+    ]
+  },
+  {
+    "id": "unit13",
+    "number": 13,
+    "title": "Times Table Secrets",
+    "titleKo": "곱셈표의 비밀",
+    "subject": "Number Patterns",
+    "concepts": [
+      "nested loops",
+      "outer and inner loops",
+      "counting cells",
+      "diagonal cells",
+      "adding products"
+    ],
+    "theme": {
+      "main": "#352354",
+      "accent": "#f6c1ff",
+      "soft": "#573978"
+    },
+    "words": {
+      "any": [
+        "whichever one you choose",
+        "어떤 것이든"
+      ],
+      "blue": [
+        "the color of a clear sky",
+        "파란색"
+      ],
+      "cell": [
+        "one box in a table",
+        "표의 한 칸"
+      ],
+      "color": [
+        "to fill a space with a color",
+        "색칠하다"
+      ],
+      "column": [
+        "a line of boxes from top to bottom",
+        "열, 세로줄"
+      ],
+      "corner": [
+        "a place where two sides meet",
+        "모서리"
+      ],
+      "diagonal": [
+        "a line from one corner to the opposite corner",
+        "대각선"
+      ],
+      "hidden": [
+        "out of sight",
+        "숨겨진"
+      ],
+      "job": [
+        "a task to do",
+        "할 일"
+      ],
+      "lost": [
+        "missing or gone",
+        "사라진"
+      ],
+      "product": [
+        "the answer when you multiply",
+        "곱"
+      ],
+      "puzzle": [
+        "a problem that is fun to solve",
+        "수수께끼"
+      ],
+      "right": [
+        "the side opposite the left",
+        "오른쪽"
+      ],
+      "table": [
+        "numbers arranged in rows and columns",
+        "표"
+      ],
+      "wood": [
+        "hard material from a tree",
+        "나무, 목재"
+      ]
+    },
+    "levels": [
+      {
+        "n": 0,
+        "type": "warmup",
+        "title": "Warm-up: Times Table Secrets",
+        "goal": "제곱과 합계를 다시 만나고 반복문 순서 맞추기",
+        "items": [
+          {
+            "kind": "predict",
+            "from": "unit1",
+            "code": "print(4 ** 2)",
+            "inputs": [],
+            "expected": "16"
+          },
+          {
+            "kind": "predict",
+            "from": "unit10",
+            "code": "print(sum([1, 4, 9]))",
+            "inputs": [],
+            "expected": "14"
+          },
+          {
+            "kind": "order",
+            "from": "unit5",
+            "prompt": "1과 2를 차례로 더한 뒤 한 번만 출력해. 더하는 줄만 한 번 들여써.",
+            "lines": [
+              {
+                "text": "total = 0",
+                "indent": 0
+              },
+              {
+                "text": "for i in [1, 2]:",
+                "indent": 0
+              },
+              {
+                "text": "total += i",
+                "indent": 1
+              },
+              {
+                "text": "print(total)",
+                "indent": 0
+              }
+            ],
+            "inputs": [],
+            "expected": "3"
+          }
+        ],
+        "coach": "4 ** 2와 4 * 4가 같은지 연결해 보세요."
+      },
+      {
+        "n": 1,
+        "type": "reading",
+        "title": "Read: A Secret in the Table",
+        "goal": "행(row)은 가로줄, 열(column)은 세로줄이야. 두 번호가 같은 칸의 규칙을 찾아봐.",
+        "paragraphs": [
+          "Your friend has a puzzle for you. She draws a times table with 12 rows and just as many columns. Then she covers the numbers inside. You can find any hidden number by multiplying its row number by its column number. She points to a corner. Can you tell what number is hiding there?",
+          "Start at the top left and move one place down and one place to the right each time. This path is called a diagonal. On this diagonal the row and column numbers are equal. The first few numbers on your path are 1, 4, 9 and 16. What comes next?",
+          "Now your friend wants a much bigger table. Do you have to fill every cell to find the diagonal? You can find each number on the diagonal by multiplying a number by itself. A computer can use one number for both jobs. Try it on a small table first and check your answer."
+        ],
+        "predict": {
+          "question": "What will you learn about in this story?",
+          "choices": [
+            "How to find a pattern in a times table",
+            "How to build a table from wood",
+            "How to draw a map"
+          ],
+          "answer": 0
+        },
+        "keySentences": [
+          "You can find any hidden number by multiplying its row number by its column number.",
+          "On this diagonal the row and column numbers are equal.",
+          "You can find each number on the diagonal by multiplying a number by itself."
+        ],
+        "numberNotes": [
+          {
+            "number": "12",
+            "note": "곱셈표의 가로줄 수"
+          },
+          {
+            "number": "16",
+            "note": "네 번째 대각선 칸의 값"
+          },
+          null
+        ],
+        "keyReasons": [
+          "가려진 칸을 알아내는 방법이야. 행과 열의 번호만 알면 곱을 구할 수 있어.",
+          "두 번호가 같아서 4번째 칸에는 4와 4를 곱한 수가 나와.",
+          "모든 칸을 채우지 않고도 대각선만 구할 수 있는 지름길을 설명해."
+        ],
+        "coach": "표의 칸 수와 곱은 자연수 곱셈으로 만든 가상 퍼즐이에요. 번호를 적은 머리칸은 세지 않아요. 여기서 row는 가로줄인 행, column은 세로줄인 열이에요."
+      },
+      {
+        "n": 2,
+        "type": "math",
+        "title": "Think: Count the Cells",
+        "goal": "번호를 적는 머리칸은 빼고 곱셈표 안의 칸만 세기 · 숫자만 입력해 봐",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "A table has 12 rows with 12 cells in each. How many cells are in the table?",
+            "answers": [
+              "144"
+            ],
+            "hint": "한 줄에 12칸이 12줄이야."
+          },
+          {
+            "id": "q2",
+            "prompt": "There are 144 cells. You color the 12 cells on the diagonal. How many are left without color?",
+            "answers": [
+              "132"
+            ],
+            "hint": "전체에서 칠한 칸만 빼 봐."
+          },
+          {
+            "id": "q3",
+            "prompt": "In a bigger table, the diagonal cell at row 25 is in column 25. What is its value?",
+            "answers": [
+              "625"
+            ],
+            "hint": "25 × 100을 4로 나눠도 돼."
+          },
+          {
+            "id": "q4",
+            "prompt": "The last two cells on a diagonal show 24 times 24 and 25 times 25. What is the difference?",
+            "answers": [
+              "49"
+            ],
+            "hint": "24 × 24는 576, 25 × 25는 625야. 큰 수에서 작은 수를 빼."
+          },
+          {
+            "id": "q5",
+            "prompt": "Each of 30 tables has 144 cells. In each table 12 cells are blue. How many cells are not blue in all?",
+            "answers": [
+              "3960"
+            ],
+            "hint": "한 표에서 144 − 12를 먼저 구해. 그 수가 30묶음이야."
+          }
+        ],
+        "coach": "왼쪽 위에서 오른쪽 아래로 내려가는 대각선 하나만 봐요. 25번째까지 있는 큰 표도 상상해요."
+      },
+      {
+        "n": 3,
+        "type": "concept",
+        "title": "A Loop Inside a Loop",
+        "goal": "안쪽 j가 끝까지 돈 뒤 바깥 i가 바뀌는 순서 보기",
+        "explain": "A loop can have another loop inside it. The inside loop starts again each time the outside loop takes a new value.",
+        "example": "for i in [1, 2]:\n    for j in [1, 2]:\n        print(j)",
+        "block": "(2) 번 반복하기 안에 (2) 번 반복하기",
+        "predicts": [
+          {
+            "code": "for i in [1, 2]:\n    for j in [1, 2]:\n        last = j\nprint(last)",
+            "inputs": [],
+            "expected": "2"
+          }
+        ],
+        "challenge": {
+          "kind": "free",
+          "prompt": "실행해서 출력 순서를 확인해 봐. 한 줄씩 손으로 입력할 필요는 없어.",
+          "code": "for i in [1, 2]:\n    for j in [1, 2]:\n        print(j)",
+          "inputs": [],
+          "expected": "",
+          "hints": [
+            "반복문 안의 print는 여러 번 실행돼.",
+            "첫 줄부터 차례로 읽어 봐."
+          ],
+          "solution": "1\n2\n1\n2"
+        },
+        "coach": "손가락 두 개를 써서 i를 고정한 채 j만 옮겨 보세요."
+      },
+      {
+        "n": 4,
+        "type": "concept",
+        "title": "Two Different Jobs",
+        "goal": "i는 행, j는 열 · 마지막 두 번호 사이에 공백 한 칸을 넣어 줘",
+        "explain": "The outside loop picks a row. The inside loop moves across the columns.",
+        "example": "for i in [1, 2]:\n    for j in [3, 4]:\n        cell = i * j\nprint(cell)",
+        "predicts": [
+          {
+            "code": "for i in [1, 2]:\n    for j in [3, 4]:\n        cell = i * j\nprint(i, j)",
+            "inputs": [],
+            "expected": "2 4"
+          }
+        ],
+        "challenge": null,
+        "coach": "행은 1과 2, 열은 3과 4예요. cell이 아니라 i와 j를 출력하는 줄에 주목해요."
+      },
+      {
+        "n": 5,
+        "type": "concept",
+        "title": "Count Every Cell",
+        "goal": "한 칸에 1씩 세기 · 예측에서는 첫 행 두 칸을 이미 셌어",
+        "explain": "Add one each time you visit a cell. The number in the cell does not change how you count it.",
+        "example": "count = 0\nfor i in [1, 2]:\n    for j in [1, 2]:\n        count += 1",
+        "block": "[count] 에 (1) 만큼 더하기",
+        "predicts": [
+          {
+            "code": "count = 2\nfor j in [1, 2]:\n    count += 1\nprint(count)",
+            "inputs": [],
+            "expected": "4"
+          }
+        ],
+        "challenge": null,
+        "coach": "두 번째 행에서 두 번을 더해 4예요. 예제에는 출력 줄이 없어요."
+      },
+      {
+        "n": 6,
+        "type": "concept",
+        "title": "On the Diagonal",
+        "goal": "행 번호와 열 번호가 같을 때만 곱 출력하기",
+        "explain": "Check whether the two numbers are equal. Only cells on the diagonal pass this test.",
+        "example": "for i in [1, 2]:\n    for j in [1, 2]:\n        if i == j:\n            print(i * j)",
+        "block": "(i) = (j)",
+        "predicts": [
+          {
+            "code": "i = 2\nfor j in [1, 2]:\n    if i == j:\n        print(i * j)",
+            "inputs": [],
+            "expected": "4"
+          }
+        ],
+        "challenge": {
+          "kind": "free",
+          "prompt": "실행해서 출력 순서를 확인해 봐. 한 줄씩 손으로 입력할 필요는 없어.",
+          "code": "for i in [1, 2]:\n    for j in [1, 2]:\n        if i == j:\n            print(i * j)",
+          "inputs": [],
+          "expected": "",
+          "hints": [
+            "반복문 안의 print는 여러 번 실행돼.",
+            "첫 줄부터 차례로 읽어 봐."
+          ],
+          "solution": "1\n4"
+        },
+        "coach": "예측은 2행에서 2열만 선택해요. 예제 전체는 선택 도전에서 실행해요."
+      },
+      {
+        "n": 7,
+        "type": "concept",
+        "title": "Add the Products",
+        "goal": "칸의 값을 더하기 · 첫 행의 합 3에서 시작해 둘째 행을 더해 봐",
+        "explain": "Multiply the row number by the column number. Add that product to the total.",
+        "example": "total = 0\nfor i in [1, 2]:\n    for j in [1, 2]:\n        total += i * j",
+        "block": "[total] 에 ((i) × (j)) 만큼 더하기",
+        "predicts": [
+          {
+            "code": "total = 3\nfor j in [1, 2]:\n    total += 2 * j\nprint(total)",
+            "inputs": [],
+            "expected": "9"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "첫 행에서 구한 합계만 다시 확인해 봐.",
+          "code": "total = 0\nfor j in [1, 2]:\n    total += 1 * j\nprint(total)",
+          "inputs": [],
+          "expected": "3",
+          "hints": [
+            "1 × 1과 1 × 2를 더해.",
+            "1에 2를 더하면 3이야."
+          ],
+          "solution": "3"
+        },
+        "coach": "앞에서는 칸마다 1을 더했고 지금은 2와 4를 더해요."
+      },
+      {
+        "n": 8,
+        "type": "combo",
+        "title": "Fill the Table",
+        "goal": "2행 2열의 표를 순서대로 채우기",
+        "intro": "i는 가로줄 번호, j는 세로줄 번호야. j를 다 쓰면 다음 가로줄로 내려가. 안쪽 for를 한 번 더 확인하는 순간에는 숫자가 그대로야.",
+        "code": "for i in [1, 2]:\n    for j in [1, 2]:\n        print(i * j)",
+        "inputs": [],
+        "expected": "1\n2\n2\n4",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "i": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "i": "1",
+              "j": "1"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "i": "1",
+              "j": "1"
+            },
+            "output": "1",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "i": "1",
+              "j": "2"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "i": "1",
+              "j": "2"
+            },
+            "output": "2",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "i": "1",
+              "j": "2"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 1,
+            "vars": {
+              "i": "2",
+              "j": "2"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 2,
+            "vars": {
+              "i": "2",
+              "j": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "i": "2",
+              "j": "1"
+            },
+            "output": "2",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "i": "2",
+              "j": "2"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "i": "2",
+              "j": "2"
+            },
+            "output": "4",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "i": "2",
+              "j": "2"
+            },
+            "output": "",
+            "ask": false
+          }
+        ],
+        "challenge": null,
+        "coach": "L3의 중첩 반복과 L4의 행·열, 곱셈을 연결해요. 두 번의 안쪽 종료 확인은 남기고 바깥쪽 종료 확인만 생략했어요."
+      },
+      {
+        "n": 9,
+        "type": "combo",
+        "title": "A Shortcut for Squares",
+        "goal": "같은 번호끼리 곱해서 대각선만 구하기",
+        "intro": "대각선에서는 j와 i가 같아. 그러니 i 하나로 두 자리를 채울 수 있어. 앞에서 구한 1과 4 다음에는 어떤 수가 올까?",
+        "code": "for i in [1, 2, 3]:\n    square = i * i\n    print(square)",
+        "inputs": [],
+        "expected": "1\n4\n9",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "i": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "i": "1",
+              "square": "1"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "i": "1",
+              "square": "1"
+            },
+            "output": "1",
+            "ask": false
+          },
+          {
+            "line": 1,
+            "vars": {
+              "i": "2",
+              "square": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "i": "2",
+              "square": "4"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "i": "2",
+              "square": "4"
+            },
+            "output": "4",
+            "ask": false
+          },
+          {
+            "line": 1,
+            "vars": {
+              "i": "3",
+              "square": "4"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "i": "3",
+              "square": "9"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "i": "3",
+              "square": "9"
+            },
+            "output": "9",
+            "ask": false
+          },
+          {
+            "line": 1,
+            "vars": {
+              "i": "3",
+              "square": "9"
+            },
+            "output": "",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "대각선의 5번째 칸은 얼마일까?",
+          "code": "i = 5\nprint(i * i)",
+          "inputs": [],
+          "expected": "25",
+          "hints": [
+            "두 번호가 같아.",
+            "5 × 5를 계산해."
+          ],
+          "solution": "25"
+        },
+        "coach": "두 번의 반복으로 모든 칸을 확인하는 방법과 비교해요. 대각선은 한 번의 반복으로 바로 구해요."
+      },
+      {
+        "n": 10,
+        "type": "mission",
+        "title": "Mission: The Lost Cells",
+        "goal": "빠진 두 칸을 되찾고 대각선 규칙 완성하기",
+        "parts": [
+          {
+            "id": "a",
+            "kind": "bug",
+            "title": "Show All Four Cells",
+            "guide": "표에는 네 칸이 있는데 두 줄만 나와. 실행해 보고 print 줄의 위치만 고쳐 봐.",
+            "code": "for i in [1, 2]:\n    for j in [1, 2]:\n        cell = i * j\n    print(cell)",
+            "inputs": [],
+            "expected": "1\n2\n2\n4",
+            "hints": [
+              "칸을 계산할 때마다 보여 줘야 해.",
+              "print 줄 앞에 공백 네 칸을 더 넣어서 cell 줄에 맞춰."
+            ],
+            "solution": "for i in [1, 2]:\n    for j in [1, 2]:\n        cell = i * j\n        print(cell)"
+          },
+          {
+            "id": "b",
+            "kind": "blank",
+            "title": "Print the Diagonal",
+            "guide": "밑줄에 변수 이름 하나를 넣어서 1, 4, 9가 한 줄씩 나오게 해 봐.",
+            "code": "for i in [1, 2, 3]:\n    print(i * ___)",
+            "inputs": [],
+            "expected": "1\n4\n9",
+            "hints": [
+              "가로와 세로의 번호가 같아.",
+              "빈칸에 i를 써."
+            ],
+            "solution": "for i in [1, 2, 3]:\n    print(i * i)"
+          }
+        ],
+        "celebrate": "네 칸을 모두 찾았어! 대각선만 필요할 때는 같은 번호를 두 번 곱하면 돼.",
+        "coach": "수정 전에는 각 행의 마지막 곱만 보여요. print가 실행되는 횟수의 차이를 살펴봐요."
+      }
+    ]
+  },
+  {
+    "id": "unit14",
+    "number": 14,
+    "title": "Tennis Serve Streak",
+    "titleKo": "테니스 서브 연속 성공",
+    "subject": "Sports & Data",
+    "concepts": [
+      "boolean lists",
+      "if ok",
+      "best streak",
+      "next_run()",
+      "comparing players"
+    ],
+    "theme": {
+      "main": "#123c47",
+      "accent": "#f3f37a",
+      "soft": "#225d66"
+    },
+    "words": {
+      "away": [
+        "off or at a distance",
+        "떨어져, 멀리"
+      ],
+      "ball": [
+        "a round object used in a game",
+        "공"
+      ],
+      "better": [
+        "more helpful or more successful",
+        "더 나은"
+      ],
+      "challenge": [
+        "a task that tests your skill",
+        "도전"
+      ],
+      "current": [
+        "happening right now",
+        "지금의"
+      ],
+      "finish": [
+        "to reach the end",
+        "끝내다"
+      ],
+      "had": [
+        "a past form of have",
+        "가지고 있었다"
+      ],
+      "o": [
+        "a mark for a good serve in this game",
+        "여기서는 성공 표시"
+      ],
+      "ok": [
+        "a name that tells if the serve was good",
+        "서브 성공 여부를 담는 이름"
+      ],
+      "once": [
+        "one time",
+        "한 번"
+      ],
+      "practice": [
+        "training to get better",
+        "연습"
+      ],
+      "scoreboard": [
+        "a board that shows the score",
+        "점수판"
+      ],
+      "serve": [
+        "a hit that starts a tennis point",
+        "서브"
+      ],
+      "should": [
+        "would be a good idea to",
+        "~하는 게 좋다"
+      ],
+      "since": [
+        "from that time until now",
+        "~한 뒤로"
+      ],
+      "streak": [
+        "successes in a row without a miss",
+        "연속 성공 기록"
+      ],
+      "tennis": [
+        "a game of hitting a ball over a net",
+        "테니스"
+      ],
+      "went": [
+        "a past form of go",
+        "갔다"
+      ]
+    },
+    "levels": [
+      {
+        "n": 0,
+        "type": "warmup",
+        "title": "Warm-up: Tennis Serve Streak",
+        "goal": "가장 큰 수와 참·거짓, 1씩 더하기 복습하기",
+        "items": [
+          {
+            "kind": "predict",
+            "from": "unit10",
+            "code": "print(max([2, 0, 3]))",
+            "inputs": [],
+            "expected": "3"
+          },
+          {
+            "kind": "predict",
+            "from": "unit3",
+            "code": "print(3 > 4)",
+            "inputs": [],
+            "expected": "False"
+          },
+          {
+            "kind": "order",
+            "from": "unit5",
+            "prompt": "현재 기록은 1이야. 1을 더한 뒤 보여 줘. 세 줄 다 왼쪽에 맞춰.",
+            "lines": [
+              {
+                "text": "run = 1",
+                "indent": 0
+              },
+              {
+                "text": "run += 1",
+                "indent": 0
+              },
+              {
+                "text": "print(run)",
+                "indent": 0
+              }
+            ],
+            "inputs": [],
+            "expected": "2"
+          }
+        ],
+        "coach": "True와 False는 대문자로 시작해요."
+      },
+      {
+        "n": 1,
+        "type": "reading",
+        "title": "Read: The Tennis Challenge",
+        "goal": "성공한 횟수가 같아도 연속 기록이 달라지는 이유 찾기",
+        "paragraphs": [
+          "Two tennis players take turns at practice. Each player tries 5 serves. You make a mark for each serve that goes in. When you finish, both players have four marks. Counting all the good serves does not tell you who had the longest streak. Who had the longest run of good serves without a miss?",
+          "The first player makes two good serves, misses once, and makes two more. The second player starts with 3 good serves before a miss. A miss ends the current streak. The next good serve starts a new streak, even if the last one was very long.",
+          "Imagine a scoreboard with two boxes. One shows how many good serves you have made since your last miss. The other shows your best streak so far. A miss can end your streak without taking away your best record. Which box should change when you miss your next serve?"
+        ],
+        "predict": {
+          "question": "What will you learn about in this story?",
+          "choices": [
+            "How to make a tennis ball",
+            "How to find the longest streak of good serves",
+            "How to plan a trip"
+          ],
+          "answer": 1
+        },
+        "keySentences": [
+          "Counting all the good serves does not tell you who had the longest streak.",
+          "A miss ends the current streak.",
+          "A miss can end your streak without taking away your best record."
+        ],
+        "numberNotes": [
+          {
+            "number": "5",
+            "note": "한 선수가 시도한 서브 수"
+          },
+          {
+            "number": "3",
+            "note": "두 번째 선수가 처음에 연속으로 성공한 횟수"
+          },
+          null
+        ],
+        "keyReasons": [
+          "성공 횟수는 같아도 누가 더 길게 연속 성공했는지 아직 몰라. 순서가 필요해.",
+          "실패한 지점에서 기록을 끊어야 앞뒤의 성공을 한 묶음으로 세지 않아.",
+          "지금 기록은 끊겨도 이미 세운 최고 기록은 남아. 상자가 두 개 필요한 이유야."
+        ],
+        "coach": "가상 서브 연습이에요. O는 성공, X는 실패예요. A의 기록은 OOXOO, B는 OOOXO예요. 실제 경기의 득점 규칙은 다루지 않아요."
+      },
+      {
+        "n": 2,
+        "type": "math",
+        "title": "Think: Read the Serve Log",
+        "goal": "O는 성공, X는 실패 · X에서 끊어서 가장 긴 O 묶음 찾기 · 숫자만 입력해 봐",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "At practice, 24 teams try 25 serves each. How many serves do they try in all?",
+            "answers": [
+              "600"
+            ],
+            "hint": "4팀씩 묶으면 100번이야."
+          },
+          {
+            "id": "q2",
+            "prompt": "Out of 600 serves, 145 miss. How many go in?",
+            "answers": [
+              "455"
+            ],
+            "hint": "150을 먼저 빼고 5를 더해도 돼."
+          },
+          {
+            "id": "q3",
+            "prompt": "Player A has this record. O O X O O. How many good serves are in the longest streak?",
+            "answers": [
+              "2"
+            ],
+            "hint": "X 앞과 뒤를 따로 세어 봐."
+          },
+          {
+            "id": "q4",
+            "prompt": "Player B has this record. O O O X O. How many good serves are in the longest streak?",
+            "answers": [
+              "3"
+            ],
+            "hint": "X 앞쪽과 뒤쪽 중 긴 쪽을 골라."
+          },
+          {
+            "id": "q5",
+            "prompt": "Four teams have best streaks of 12, 9, 15 and 11. What is the difference between the longest and shortest?",
+            "answers": [
+              "6"
+            ],
+            "hint": "가장 큰 15에서 가장 작은 9를 빼."
+          }
+        ],
+        "coach": "3번과 4번의 성공은 각각 네 번이지만 연속 기록은 2와 3이에요. 숫자 0이 아닌 영문 O를 사용해요."
+      },
+      {
+        "n": 3,
+        "type": "concept",
+        "title": "True or False?",
+        "goal": "성공은 True, 실패는 False · 리스트의 첫 번호는 0이야",
+        "explain": "A list can hold True and False. Each value tells you if a serve went in.",
+        "example": "serves = [True, False, True]\nprint(serves[0])",
+        "block": "[serves] 의 (2) 번째 항목",
+        "predicts": [
+          {
+            "code": "serves = [True, False, True]\nprint(serves[1])",
+            "inputs": [],
+            "expected": "False"
+          }
+        ],
+        "challenge": null,
+        "coach": "문자열과 달리 따옴표를 쓰지 않아요."
+      },
+      {
+        "n": 4,
+        "type": "concept",
+        "title": "Did It Go In?",
+        "goal": "if ok는 ok가 True일 때만 들여쓴 줄을 실행해 · 마지막 줄의 위치를 살펴봐",
+        "explain": "If ok is True, the line inside the if runs. If ok is False, Python skips that line.",
+        "example": "ok = True\nif ok:\n    print(\"Nice serve!\")",
+        "block": "만일 <ok> 이라면",
+        "predicts": [
+          {
+            "code": "ok = False\nif ok:\n    print(\"Nice serve!\")\nprint(\"Next\")",
+            "inputs": [],
+            "expected": "Next"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "다음 서브는 성공했어. 화면에 어떤 말이 나올까?",
+          "code": "ok = True\nif ok:\n    print(\"Point!\")",
+          "inputs": [],
+          "expected": "Point!",
+          "hints": [
+            "True일 때만 안쪽을 실행해.",
+            "Point!에서 느낌표를 잊지 마."
+          ],
+          "solution": "Point!"
+        },
+        "coach": "실패하면 Nice serve!를 건너뛰고 맨 왼쪽의 print만 실행해요."
+      },
+      {
+        "n": 5,
+        "type": "concept",
+        "title": "Keep Your Best",
+        "goal": "현재 기록이 끊겨도 최고 기록 지키기",
+        "explain": "A miss sends the current count back to zero. Use max to keep the better of the two counts.",
+        "example": "best = 2\nrun = 3\nprint(max(best, run))",
+        "predicts": [
+          {
+            "code": "best = 2\nrun = 0\nprint(max(best, run))",
+            "inputs": [],
+            "expected": "2"
+          }
+        ],
+        "challenge": null,
+        "coach": "run은 지금 연속 기록, best는 지금까지 최고예요."
+      },
+      {
+        "n": 6,
+        "type": "concept",
+        "title": "One More Good Serve",
+        "goal": "성공했을 때 하는 계산을 next_run 함수에 담기",
+        "explain": "Call this function after a good serve. It gives back the current count plus one.",
+        "example": "def next_run(run):\n    return run + 1\nprint(next_run(0))",
+        "block": "결괏값 형태 (값 블록)",
+        "predicts": [
+          {
+            "code": "def next_run(run):\n    return run + 1\nprint(next_run(2))",
+            "inputs": [],
+            "expected": "3"
+          }
+        ],
+        "challenge": null,
+        "coach": "성공했을 때만 부르는 함수예요. 실패했을 때는 기록을 0으로 정해요."
+      },
+      {
+        "n": 7,
+        "type": "concept",
+        "title": "Two Players",
+        "goal": "두 선수의 연속 성공 횟수를 한 번씩 늘리고 더 긴 기록 고르기",
+        "explain": "Both players make a good serve. Use the same function for each player and compare the results.",
+        "example": "def next_run(run):\n    return run + 1\nprint(max(next_run(1), next_run(2)))",
+        "predicts": [
+          {
+            "code": "def next_run(run):\n    return run + 1\nprint(max(next_run(1), next_run(3)))",
+            "inputs": [],
+            "expected": "4"
+          }
+        ],
+        "challenge": null,
+        "coach": "1에서 2가 되고 3에서 4가 돼요. 큰 값 하나를 골라요."
+      },
+      {
+        "n": 8,
+        "type": "combo",
+        "title": "Start Again",
+        "goal": "성공하면 1을 더하고 실패하면 0으로 되돌리기",
+        "intro": "if ok가 참이면 next_run에서 했던 것처럼 1을 더해. 거짓이면 화면은 else 줄을 건너뛰고 그 아래 run = 0으로 가. 마지막에는 현재 기록만 보여 줘.",
+        "code": "run = 0\nfor ok in [True, True, False]:\n    if ok:\n        run += 1\n    else:\n        run = 0\nprint(run)",
+        "inputs": [],
+        "expected": "0",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "run": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "run": "0",
+              "ok": "True"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "run": "0",
+              "ok": "True"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "run": "1",
+              "ok": "True"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "run": "1",
+              "ok": "True"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "run": "1",
+              "ok": "True"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "run": "2",
+              "ok": "True"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 2,
+            "vars": {
+              "run": "2",
+              "ok": "False"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "run": "2",
+              "ok": "False"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 6,
+            "vars": {
+              "run": "0",
+              "ok": "False"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 2,
+            "vars": {
+              "run": "0",
+              "ok": "False"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 7,
+            "vars": {
+              "run": "0",
+              "ok": "False"
+            },
+            "output": "0",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "실패 직후 한 번 성공했어. 현재 기록은?",
+          "code": "def next_run(run):\n    return run + 1\nprint(next_run(0))",
+          "inputs": [],
+          "expected": "1",
+          "hints": [
+            "실패하면 0으로 돌아가.",
+            "next_run은 1을 더해."
+          ],
+          "solution": "1"
+        },
+        "coach": "L4의 if ok와 Unit 3의 else를 연결해요. 실패하면 else 안의 대입이 실행돼요."
+      },
+      {
+        "n": 9,
+        "type": "combo",
+        "title": "The Record Stays",
+        "goal": "지금 기록과 최고 기록을 두 상자에 나눠 담기",
+        "intro": "이미 한 번 성공한 상태야. 한 번 더 성공하고 한 번 실패하면 run과 best 중 어느 쪽이 0이 될까? 이번에는 best를 출력해.",
+        "code": "run = 1\nbest = 1\nfor ok in [True, False]:\n    if ok:\n        run += 1\n    else:\n        run = 0\n    best = max(best, run)\nprint(best)",
+        "inputs": [],
+        "expected": "2",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "run": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "run": "1",
+              "best": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "run": "1",
+              "best": "1",
+              "ok": "True"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "run": "1",
+              "best": "1",
+              "ok": "True"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 5,
+            "vars": {
+              "run": "2",
+              "best": "1",
+              "ok": "True"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 8,
+            "vars": {
+              "run": "2",
+              "best": "2",
+              "ok": "True"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "run": "2",
+              "best": "2",
+              "ok": "False"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "run": "2",
+              "best": "2",
+              "ok": "False"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 7,
+            "vars": {
+              "run": "0",
+              "best": "2",
+              "ok": "False"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 8,
+            "vars": {
+              "run": "0",
+              "best": "2",
+              "ok": "False"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "run": "0",
+              "best": "2",
+              "ok": "False"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 9,
+            "vars": {
+              "run": "0",
+              "best": "2",
+              "ok": "False"
+            },
+            "output": "2",
+            "ask": false
+          }
+        ],
+        "challenge": null,
+        "coach": "실패 후 run이 0이 될 때 best가 2에서 바뀌지 않는 순간을 봐 주세요."
+      },
+      {
+        "n": 10,
+        "type": "mission",
+        "title": "Mission: Fix the Scoreboard",
+        "goal": "대문자를 고치고 최장 연속 성공 기록 계산하기",
+        "parts": [
+          {
+            "id": "a",
+            "kind": "bug",
+            "title": "Read the First Serve",
+            "guide": "기록을 읽을 때 오류가 나. 첫 번째 성공 표시에서 글자 하나만 바꿔 봐.",
+            "code": "serves = [true, False, True]\nprint(serves[0])",
+            "inputs": [],
+            "expected": "True",
+            "hints": [
+              "첫 표시와 마지막 표시를 비교해.",
+              "첫 true의 t를 대문자 T로 바꿔."
+            ],
+            "solution": "serves = [True, False, True]\nprint(serves[0])"
+          },
+          {
+            "id": "b",
+            "kind": "blank",
+            "title": "Keep the Longest Streak",
+            "guide": "실패했을 때의 숫자와 두 수 중 큰 값을 고르는 함수 이름을 채워 줘.",
+            "code": "run = 0\nbest = 0\nfor ok in [True, True, False, True]:\n    if ok:\n        run += 1\n    else:\n        run = ___\n    best = ___(best, run)\nprint(best)",
+            "inputs": [],
+            "expected": "2",
+            "hints": [
+              "첫 칸은 새로 시작할 때의 수야.",
+              "위에는 0, 아래에는 max를 써."
+            ],
+            "solution": "run = 0\nbest = 0\nfor ok in [True, True, False, True]:\n    if ok:\n        run += 1\n    else:\n        run = 0\n    best = max(best, run)\nprint(best)"
+          }
+        ],
+        "celebrate": "최고 기록은 2번! 마지막에 한 번 성공한 것과 가장 길게 연속 성공한 기록을 따로 알아냈어.",
+        "coach": "소문자 true는 이름으로 읽혀 NameError가 나요. 두 번째 기록의 현재 값은 1이고 최고 기록은 2예요."
+      }
+    ]
+  },
+  {
+    "id": "unit15",
+    "number": 15,
+    "title": "Kendo League",
+    "titleKo": "검도 리그전",
+    "subject": "Sports & Counting",
+    "concepts": [
+      "pairs",
+      "!=",
+      "i < j",
+      "counting opponents",
+      "games(n)"
+    ],
+    "theme": {
+      "main": "#282740",
+      "accent": "#ffc489",
+      "soft": "#494765"
+    },
+    "words": {
+      "afternoon": [
+        "the time after noon and before evening",
+        "오후"
+      ],
+      "against": [
+        "playing on the other side from someone",
+        "~을 상대로"
+      ],
+      "choose": [
+        "to pick one",
+        "고르다"
+      ],
+      "club": [
+        "a group that meets to do something together",
+        "동아리"
+      ],
+      "face": [
+        "to play against someone",
+        "겨루다"
+      ],
+      "kendo": [
+        "a sport in which players use bamboo swords",
+        "검도"
+      ],
+      "league": [
+        "a group of players who compete in a series of games",
+        "리그"
+      ],
+      "opponent": [
+        "the person you play against",
+        "상대 선수"
+      ],
+      "play": [
+        "to take part in a game",
+        "경기하다"
+      ],
+      "reverse": [
+        "in the opposite order",
+        "거꾸로 된"
+      ]
+    },
+    "levels": [
+      {
+        "n": 0,
+        "type": "warmup",
+        "title": "Warm-up: Kendo League",
+        "goal": "같은지 비교하고 조건에 맞는 횟수 세기",
+        "items": [
+          {
+            "kind": "predict",
+            "from": "unit3",
+            "code": "print(3 == 3)",
+            "inputs": [],
+            "expected": "True"
+          },
+          {
+            "kind": "predict",
+            "from": "unit1",
+            "code": "print(12 // 2)",
+            "inputs": [],
+            "expected": "6"
+          },
+          {
+            "kind": "order",
+            "from": "unit8",
+            "prompt": "1보다 큰 번호가 몇 개인지 세어 봐. if 줄은 한 번, 더하는 줄은 두 번 들여쓰고 마지막에 출력해.",
+            "lines": [
+              {
+                "text": "hits = 0",
+                "indent": 0
+              },
+              {
+                "text": "for j in [1, 2, 3]:",
+                "indent": 0
+              },
+              {
+                "text": "if 1 < j:",
+                "indent": 1
+              },
+              {
+                "text": "hits += 1",
+                "indent": 2
+              },
+              {
+                "text": "print(hits)",
+                "indent": 0
+              }
+            ],
+            "inputs": [],
+            "expected": "2"
+          }
+        ],
+        "coach": "자기 번호보다 큰 번호를 세는 활동은 같은 경기를 두 번 기록하지 않는 규칙으로 이어져요."
+      },
+      {
+        "n": 1,
+        "type": "reading",
+        "title": "Read: The Kendo League",
+        "goal": "두 선수의 기록에서 같은 경기를 한 번만 세는 방법 찾기",
+        "paragraphs": [
+          "Your kendo club is planning a league for 4 players. Each player has a number. You are player one. You can face players two, three and four. Each player will face every other player exactly once. How many games will the club need to fit into one afternoon?",
+          "Each player writes down three names. You collect the lists and count 12 names in all. Look at the first two lists. Your name is on the second list, and the second player is on yours. Two players have written down the same game.",
+          "Try a new rule for your game list. Keep a pair only when the smaller number comes first. Write one against two, but skip two against one. This also keeps a player from facing the same number on the other side. Can a computer use this rule to make the list?"
+        ],
+        "predict": {
+          "question": "What will you learn about in this story?",
+          "choices": [
+            "How to choose a number for a team",
+            "How to build a scoreboard",
+            "How to count each game just once"
+          ],
+          "answer": 2
+        },
+        "keySentences": [
+          "Each player will face every other player exactly once.",
+          "Two players have written down the same game.",
+          "Keep a pair only when the smaller number comes first."
+        ],
+        "numberNotes": [
+          {
+            "number": "4",
+            "note": "연습 리그에 참가하는 선수 수"
+          },
+          {
+            "number": "12",
+            "note": "네 명이 상대 이름을 세 개씩 적은 전체 횟수"
+          },
+          null
+        ],
+        "keyReasons": [
+          "누가 누구와 몇 번 만나는지 알려 주는 규칙이야. 자신과는 경기를 하지 않아.",
+          "이름을 모두 세면 왜 경기 수보다 큰 수가 나오는지 설명해. 두 선수의 목록에 같은 경기가 있어.",
+          "작은 번호를 앞에 두면 반대 순서의 경기와 자신을 만나는 경우가 모두 빠져."
+        ],
+        "coach": "연습용 가상 리그예요. 모든 두 선수가 한 번씩만 겨룬다는 가정이에요. 경기 수는 각자의 상대 수를 합한 다음 두 선수의 기록이 같은 한 경기를 가리키므로 2로 나눠요."
+      },
+      {
+        "n": 2,
+        "type": "math",
+        "title": "Think: Count the Games",
+        "goal": "A와 B의 한 경기를 AB라고 써 · AB와 BA는 같은 경기야 · 숫자만 입력해 봐",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "There are 4 players. How many other players can you face?",
+            "answers": [
+              "3"
+            ],
+            "hint": "네 명에서 나 한 명을 빼."
+          },
+          {
+            "id": "q2",
+            "prompt": "Each of 4 players writes 3 names. How many names are on the lists in all?",
+            "answers": [
+              "12"
+            ],
+            "hint": "한 명당 이름을 세 번씩 적어."
+          },
+          {
+            "id": "q3",
+            "prompt": "Here is the list without repeats. A plays B, C and D. B plays C and D. C plays D. How many games are on this list?",
+            "answers": [
+              "6"
+            ],
+            "hint": "AB, AC, AD / BC, BD / CD로 나눠 세어 봐."
+          },
+          {
+            "id": "q4",
+            "prompt": "Each of 10 players lists 9 other players. Each game appears twice. How many different games are there?",
+            "answers": [
+              "45"
+            ],
+            "hint": "10 × 9를 계산하고 둘로 나눠."
+          },
+          {
+            "id": "q5",
+            "prompt": "Each of 24 leagues has 45 games. How many games are there in all?",
+            "answers": [
+              "1080"
+            ],
+            "hint": "45 × 20과 45 × 4를 더해."
+          }
+        ],
+        "coach": "3번에서 A로 시작하는 세 경기, B로 시작하는 두 경기, C로 시작하는 한 경기를 줄별로 읽어 주세요. 따로 그림이 없어도 짝이 보여요."
+      },
+      {
+        "n": 3,
+        "type": "concept",
+        "title": "Make Pairs",
+        "goal": "두 번호를 차례로 짝짓기 · 예측에서는 1번과 2번을 12로 적어",
+        "explain": "The outside loop picks the first player. The inside loop tries every number for the second player.",
+        "example": "for i in [1, 2]:\n    for j in [1, 2]:\n        print(i, j)",
+        "block": "(2) 번 반복하기 안에 (2) 번 반복하기",
+        "predicts": [
+          {
+            "code": "for i in [1, 2]:\n    for j in [1, 2]:\n        last = i * 10 + j\nprint(last)",
+            "inputs": [],
+            "expected": "22"
+          }
+        ],
+        "challenge": {
+          "kind": "free",
+          "prompt": "아직 자기 자신도 만나고 있어. 실행해서 두 번호가 같은 줄을 찾아봐.",
+          "code": "for i in [1, 2]:\n    for j in [1, 2]:\n        print(i, j)",
+          "inputs": [],
+          "expected": "",
+          "hints": [
+            "한 줄이 한 쌍이야.",
+            "첫 줄과 마지막 줄을 봐."
+          ],
+          "solution": "1 1과 2 2는 같은 번호끼리 만든 짝이야."
+        },
+        "coach": "아직 자신과의 짝도 포함돼요. last에서 십의 자리는 i, 일의 자리는 j예요."
+      },
+      {
+        "n": 4,
+        "type": "concept",
+        "title": "A Different Player",
+        "goal": "!=는 서로 다른지 물어봐 · True 또는 False로 답해",
+        "explain": "The sign != asks if two values are different. The same number on both sides gives False.",
+        "example": "print(3 != 1)",
+        "block": "(1) ≠ (2)",
+        "predicts": [
+          {
+            "code": "print(2 != 2)",
+            "inputs": [],
+            "expected": "False"
+          },
+          {
+            "code": "print(1 != 2)",
+            "inputs": [],
+            "expected": "True"
+          }
+        ],
+        "challenge": null,
+        "coach": "느낌표 뒤에 등호가 붙어요. 같지 않다는 기호예요."
+      },
+      {
+        "n": 5,
+        "type": "concept",
+        "title": "Smaller Number First",
+        "goal": "앞 번호가 더 작은 짝만 출력해 · 두 번호 사이에 공백 한 칸을 써 줘",
+        "explain": "The smaller number goes first. If you keep the pair in that order, you skip the same game in reverse.",
+        "example": "i = 1\nfor j in [1, 2]:\n    if i < j:\n        print(i, j)",
+        "block": "(i) < (j)",
+        "predicts": [
+          {
+            "code": "i = 2\nfor j in [1, 2, 3]:\n    if i < j:\n        print(i, j)",
+            "inputs": [],
+            "expected": "2 3"
+          }
+        ],
+        "challenge": null,
+        "coach": "2번과 1번의 경기는 1번이 먼저 적었어요. 2번은 자기보다 큰 번호만 적어요."
+      },
+      {
+        "n": 6,
+        "type": "concept",
+        "title": "Count the Opponents",
+        "goal": "1번보다 큰 상대 세기 · 예측에서는 2번과 3번을 이미 셌어",
+        "explain": "Start with zero games. Add one only when the other number is larger.",
+        "example": "count = 0\nfor j in [1, 2, 3, 4]:\n    if 1 < j:\n        count += 1",
+        "block": "[count] 에 (1) 만큼 더하기",
+        "predicts": [
+          {
+            "code": "count = 2\nif 1 < 4:\n    count += 1\nprint(count)",
+            "inputs": [],
+            "expected": "3"
+          }
+        ],
+        "challenge": null,
+        "coach": "예측은 마지막 후보 4번을 확인하는 순간이에요."
+      },
+      {
+        "n": 7,
+        "type": "concept",
+        "title": "A Rule for Any League",
+        "goal": "n명은 상대가 n − 1명씩이야 · 같은 경기를 두 번 세므로 2로 나눠",
+        "explain": "Each player lists every other player. Divide the total by two because each game is on two lists.",
+        "example": "def games(n):\n    return n * (n - 1) // 2\nprint(games(3))",
+        "block": "결괏값 형태 (값 블록)",
+        "predicts": [
+          {
+            "code": "def games(n):\n    return n * (n - 1) // 2\nprint(games(4))",
+            "inputs": [],
+            "expected": "6"
+          }
+        ],
+        "challenge": null,
+        "coach": "n * (n - 1)은 상대 이름이 적힌 횟수예요. 이 수는 짝수라 // 2로 정확히 나눠져요."
+      },
+      {
+        "n": 8,
+        "type": "combo",
+        "title": "Who Can I Face?",
+        "goal": "세 명 중 2번 선수가 만날 상대 수 세기",
+        "intro": "이번에는 2번 선수의 상대만 찾아. 번호가 다르면 1을 더해. 2 != 2 상자에는 True나 False로 답해 줘.",
+        "code": "count = 0\nfor j in [1, 2, 3]:\n    if 2 != j:\n        count += 1\nprint(count)",
+        "inputs": [],
+        "expected": "2",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "count": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "count": "0",
+              "j": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "count": "0",
+              "j": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "count": "1",
+              "j": "1"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 2,
+            "vars": {
+              "count": "1",
+              "j": "2"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "count": "1",
+              "j": "2",
+              "2 != 2": "False"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 2,
+            "vars": {
+              "count": "1",
+              "j": "3"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "count": "1",
+              "j": "3"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "count": "2",
+              "j": "3"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 2,
+            "vars": {
+              "count": "2",
+              "j": "3"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 5,
+            "vars": {
+              "count": "2",
+              "j": "3"
+            },
+            "output": "2",
+            "ask": false
+          }
+        ],
+        "challenge": null,
+        "coach": "j가 2일 때 자기 자신이 빠지고 3일 때 다시 한 명 늘어나요. 전체 리그 경기 수와 구별해요."
+      },
+      {
+        "n": 9,
+        "type": "combo",
+        "title": "Count Each Game Once",
+        "goal": "함수로 네 명의 전체 경기 수 계산하기",
+        "intro": "n은 선수 수야. pairs에는 각 선수가 적은 상대 이름의 개수를 모두 더해 넣어. 그중 같은 경기를 두 번씩 센 걸 바로잡으면 total이 돼.",
+        "code": "def games(n):\n    pairs = n * (n - 1)\n    return pairs // 2\ntotal = games(4)\nprint(total)",
+        "inputs": [],
+        "expected": "6",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {},
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {},
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "n": "4",
+              "pairs": "12"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "n": "4",
+              "pairs": "12"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "total": "6"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 5,
+            "vars": {
+              "total": "6"
+            },
+            "output": "6",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "free",
+          "prompt": "먼저 실행해 봐. 그다음 i < j의 <만 !=로 바꿔 봐. 같은 경기를 양쪽에서 기록하면 결과가 어떻게 될까?",
+          "code": "games = 0\nfor i in [1, 2, 3, 4]:\n    for j in [1, 2, 3, 4]:\n        if i < j:\n            games += 1\nprint(games)",
+          "inputs": [],
+          "expected": "",
+          "hints": [
+            "!=는 자기 자신만 빼 줘.",
+            "1번과 2번, 2번과 1번을 따로 세게 돼."
+          ],
+          "solution": "i < j이면 6, i != j이면 12야."
+        },
+        "coach": "함수 안에서 n과 pairs가 함께 떠요. 첫 상자에는 인원, 둘째에는 중복을 포함한 횟수를 넣어요."
+      },
+      {
+        "n": 10,
+        "type": "mission",
+        "title": "Mission: The Game List",
+        "goal": "두 번 센 경기를 고치고 여섯 명의 경기 수 구하기",
+        "parts": [
+          {
+            "id": "a",
+            "kind": "bug",
+            "title": "Fix the Double Count",
+            "guide": "네 명인데 12경기라고 나와. 같은 경기를 두 번 센 계산을 return 줄에서 고쳐 봐.",
+            "code": "def games(n):\n    return n * (n - 1)\nprint(games(4))",
+            "inputs": [],
+            "expected": "6",
+            "hints": [
+              "각 경기에는 선수가 두 명이야.",
+              "return 줄의 끝에 // 2를 붙여."
+            ],
+            "solution": "def games(n):\n    return n * (n - 1) // 2\nprint(games(4))"
+          },
+          {
+            "id": "b",
+            "kind": "blank",
+            "title": "Six Players",
+            "guide": "상대 수를 구할 때 뺄 수와 중복을 없앨 때 나눌 수를 순서대로 넣어 봐.",
+            "code": "def games(n):\n    return n * (n - ___) // ___\nprint(games(6))",
+            "inputs": [],
+            "expected": "15",
+            "hints": [
+              "자기 자신 한 명을 빼고 두 사람이 적은 경기를 합쳐.",
+              "첫 칸에 1, 둘째 칸에 2를 써."
+            ],
+            "solution": "def games(n):\n    return n * (n - 1) // 2\nprint(games(6))"
+          }
+        ],
+        "celebrate": "대진표 완성! 네 명은 6경기, 여섯 명은 15경기야. 한 경기를 양쪽에서 기록한다는 걸 찾아냈어.",
+        "coach": "전체 리그는 4명일 때 6경기, 6명일 때 15경기예요. 미션은 같은 경기를 한 번만 세는 이유에 집중해요."
+      }
+    ]
   }
 ];
