@@ -2284,10 +2284,16 @@
         let printOnlyOutput = '';
         let pendingLine = '';
 
+        let outCapped = false;
         function flushBytes() {
           if (byteBuf.length > 0) {
-            const text = decoder.decode(new Uint8Array(byteBuf), { stream: true });
+            let text = decoder.decode(new Uint8Array(byteBuf), { stream: true });
             byteBuf = [];
+            if (outCapped) return;
+            if (displayOutput.length + text.length > 100000) {
+              text = text.slice(0, Math.max(0, 100000 - displayOutput.length)) + '\n... (출력이 너무 길어서 여기까지만 보여 줄게)\n';
+              outCapped = true;
+            }
             displayOutput += text;
             pendingLine += text;
             while (pendingLine.indexOf('\n') !== -1) {
@@ -2325,14 +2331,33 @@
             '_ok = True',
             '_tb = ""',
             '_last = ""',
+            'class _LabStop(Exception):',
+            '    pass',
+            '_lab_n = [0]',
+            'def _lab_tr(f, e, a):',
+            '    if f.f_code.co_filename != "<python_lab>":',
+            '        return None',
+            '    if e == "line":',
+            '        _lab_n[0] += 1',
+            '        if _lab_n[0] > 300000:',
+            '            raise _LabStop()',
+            '    return _lab_tr',
             'try:',
+            '    if "while" in _lab_src:',
+            '        sys.settrace(_lab_tr)',
             '    exec(compile(_lab_src, "<python_lab>", "exec"), {})',
+            'except _LabStop:',
+            '    sys.settrace(None)',
+            '    _ok = False',
+            '    _last = "반복이 끝나지 않아서 멈췄어 (30만 줄 넘게 실행). while 조건이 언젠가 False가 되는지 확인해 봐."',
             'except Exception as _e:',
+            '    sys.settrace(None)',
             '    _ok = False',
             '    _tb = traceback.format_exc()',
             '    _lines = [ln for ln in _tb.strip().splitlines() if ln.strip()]',
             '    _last = _lines[-1] if _lines else str(_e)',
             'finally:',
+            '    sys.settrace(None)',
             '    sys.stdout.flush()',
             '(_ok, _last, _tb)'
           ].join('\n'));
@@ -2554,9 +2579,18 @@
       }
 
       /* 3-Stage Progressive Hints: [힌트 1] -> [힌트 2] -> [정답 보기] */
-      // 힌트 잠금: 힌트를 본 뒤 한 번은 직접 실행해 봐야 다음 힌트(정답)가 열림
-      function plBumpTry(lp, hintKey) {
+      // 힌트 잠금: 힌트를 본 뒤 코드(또는 예측)를 실제로 바꿔서 실행해야 다음 힌트(정답)가 열림
+      function plBumpTry(lp, hintKey, attempt, initial) {
         if (!lp.hintTries || typeof lp.hintTries !== 'object') lp.hintTries = {};
+        if (!lp.hintLast || typeof lp.hintLast !== 'object') lp.hintLast = {};
+        if (!lp.hintSeen || typeof lp.hintSeen !== 'object') lp.hintSeen = {};
+        const a = String(attempt == null ? '' : attempt).replace(/\s+$/, '');
+        lp.hintSeen[hintKey] = a;
+        const opened = (lp.hints && lp.hints[hintKey]) || 0;
+        const ref = lp.hintLast[hintKey] !== undefined ? lp.hintLast[hintKey]
+          : (opened > 0 ? String(initial == null ? '' : initial).replace(/\s+$/, '') : null);
+        if (ref !== null && a === ref) return; // 힌트를 본 뒤 바꾼 게 없으면 세지 않음
+        lp.hintLast[hintKey] = a;
         lp.hintTries[hintKey] = (lp.hintTries[hintKey] || 0) + 1;
       }
       function renderHints(containerId, lp, hintKey, hintsArr, solution) {
@@ -2575,12 +2609,12 @@
         } else if (stage === 1) {
           html += triedSince
             ? '<button type="button" class="btn btn-secondary" id="hb_' + hintKey + '">💡 힌트 2</button>'
-            : '<button type="button" class="btn btn-secondary" disabled>💡 힌트 2 · 힌트 1대로 한 번 실행해 보면 열려</button>';
+            : '<button type="button" class="btn btn-secondary" disabled>💡 힌트 2 · 힌트 1대로 고쳐서 실행해 보면 열려</button>';
           if (h1) html += '<div class="hint-item">힌트 1: ' + esc(h1) + '</div>';
         } else if (stage === 2) {
           html += triedSince
             ? '<button type="button" class="btn btn-primary" id="hb_' + hintKey + '">🔑 정답 보기</button>'
-            : '<button type="button" class="btn btn-secondary" disabled>🔑 정답 보기 · 힌트 2대로 한 번 더 해 보면 열려</button>';
+            : '<button type="button" class="btn btn-secondary" disabled>🔑 정답 보기 · 힌트 2대로 고쳐서 한 번 더 해 보면 열려</button>';
           if (h1) html += '<div class="hint-item">힌트 1: ' + esc(h1) + '</div>';
           if (h2) html += '<div class="hint-item">힌트 2: ' + esc(h2) + '</div>';
         } else {
@@ -2596,6 +2630,9 @@
           btn.addEventListener('click', function () {
             lp.hints[hintKey] = stage + 1;
             lp.hintAt[hintKey] = lp.hintTries[hintKey] || 0;
+            if (!lp.hintLast || typeof lp.hintLast !== 'object') lp.hintLast = {};
+            if (lp.hintSeen && lp.hintSeen[hintKey] !== undefined) lp.hintLast[hintKey] = lp.hintSeen[hintKey];
+            else delete lp.hintLast[hintKey];
             plLog('hint', { k: hintKey, stage: stage + 1 });
             saveStore();
             renderHints(containerId, lp, hintKey, hintsArr, solution);
@@ -2667,7 +2704,7 @@
               const res = await executePython(challenge.code || '', curVals);
               runBtn.disabled = false;
               runBtn.textContent = '▶ 실행';
-              plBumpTry(lp, 'chal');
+              plBumpTry(lp, 'chal', lp.preds[key], '');
               renderHints('hints_chal', lp, 'chal', challenge.hints, challenge.solution);
               if (!res.ok) {
                 document.getElementById('pout_' + key).innerHTML = renderErrorHtml(res);
@@ -2698,7 +2735,7 @@
             '</div>';
 
           attachEditableCode(lp, key, challenge.code || '', challenge.inputs, function (res) {
-            plBumpTry(lp, 'chal');
+            plBumpTry(lp, 'chal', lp.codes[key], challenge.code || '');
             renderHints('hints_chal', lp, 'chal', challenge.hints, challenge.solution);
             saveStore();
             const outEl = document.getElementById('out_' + key);
@@ -4363,7 +4400,7 @@
         parts.forEach(function (part) {
           const pKey = 'm_' + part.id;
           attachEditableCode(lp, pKey, part.code || '', part.inputs, function (res) {
-            plBumpTry(lp, 'mh_' + part.id);
+            plBumpTry(lp, 'mh_' + part.id, lp.codes[pKey], part.code || '');
             renderHints('mhints_' + part.id, lp, 'mh_' + part.id, part.hints, part.solution);
             saveStore();
             const outEl = document.getElementById('out_' + pKey);
