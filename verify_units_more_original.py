@@ -57,14 +57,24 @@ def chk(tag, code, inputs, expected):
     else:
         print("OK  ", tag)
 
-def same_trace(py, tr, for_lines=()):
-    # 파이썬은 반복문이 끝날 때 for 줄을 한 번 더 확인함: trace에서 그 마지막 확인(for 줄)은 빼도 됨
-    if py == tr:
-        return True
-    for i in range(len(py)):
-        if py[i] in for_lines and py[:i] + py[i + 1:] == tr:
+def same_trace(py, tr, bodies=None):
+    # 파이썬은 반복문이 끝날 때 for 줄을 한 번 더 확인함.
+    # 그 종료 확인(다음 줄이 반복 본문 밖인 for 줄)은 몇 개든 trace에서 빼도 됨. 기본 검사기와 같은 규칙.
+    bodies = bodies or {}
+    def skippable(i):
+        rng = bodies.get(py[i])
+        if not rng:
+            return False
+        return i == len(py) - 1 or not (rng[0] <= py[i + 1] <= rng[1])
+    from functools import lru_cache
+    @lru_cache(None)
+    def ok(i, j):
+        if i == len(py):
+            return j == len(tr)
+        if j < len(tr) and py[i] == tr[j] and ok(i + 1, j + 1):
             return True
-    return False
+        return skippable(i) and ok(i + 1, j)
+    return ok(0, 0)
 
 split = lambda p: re.split(r"(?<=[.!?])\s+", p.strip())
 num = re.compile(r"\d+(?:,\d{3})*(?:\.\d+)?(?:\^\d+)?")
@@ -115,7 +125,8 @@ for U in units:
             tr = [s["line"] for s in L["trace"]]
             py = lines_of(L["code"], L.get("inputs", []))
             import ast as _ast
-            fl = {n.lineno for n in _ast.walk(_ast.parse(L["code"])) if isinstance(n, _ast.For)}
+            fl = {n.lineno: (n.body[0].lineno, n.body[-1].end_lineno)
+                  for n in _ast.walk(_ast.parse(L["code"])) if isinstance(n, _ast.For)}
             if not same_trace(py, tr, fl):
                 fail(f"{t}: trace 줄 순서 {tr} 가 실제 실행 순서 {py} 와 달라요")
             if len(tr) > 12:
