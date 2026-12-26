@@ -4267,5 +4267,613 @@ window.PL_UNITS_MORE = [
         "coach": "a에서는 따옴표 두 개만 없애요. b의 실제 평균은 100.75이고 보고용 숫자는 101이에요."
       }
     ]
+  },
+  {
+    "id": "unit11",
+    "number": 11,
+    "title": "Pizza Recipe Machine",
+    "titleKo": "피자 레시피 기계",
+    "subject": "Math & Cooking",
+    "concepts": [
+      "def and call",
+      "one parameter",
+      "return",
+      "saving a result",
+      "reusing a function"
+    ],
+    "theme": {
+      "main": "#522016",
+      "accent": "#ffcf73",
+      "soft": "#803b25"
+    },
+    "words": {
+      "bag": [
+        "a container for things like flour",
+        "봉지, 자루"
+      ],
+      "calculation": [
+        "using numbers to work out an answer",
+        "계산"
+      ],
+      "cheese": [
+        "a food made from milk that can melt on pizza",
+        "치즈"
+      ],
+      "cook": [
+        "a person who makes food",
+        "요리하는 사람"
+      ],
+      "cut": [
+        "to divide something into pieces",
+        "자르다"
+      ],
+      "def": [
+        "a Python word that starts a new function",
+        "함수를 정의할 때 맨 앞에 쓰는 말"
+      ],
+      "dinner": [
+        "the meal you eat in the evening",
+        "저녁 식사"
+      ],
+      "double": [
+        "to make an amount twice as big",
+        "두 배로 만들다"
+      ],
+      "flour": [
+        "a soft powder used to make bread or pizza",
+        "밀가루"
+      ],
+      "function": [
+        "a named group of instructions you can use again",
+        "함수, 이름을 붙여 다시 쓰는 명령 묶음"
+      ],
+      "g": [
+        "a short way to write grams",
+        "그램을 줄여 쓴 글자, 여기서는 재료의 양을 받는 이름"
+      ],
+      "gram": [
+        "a small unit for measuring how heavy something is",
+        "그램, 무게를 나타내는 단위"
+      ],
+      "group": [
+        "people who are together",
+        "무리, 함께 있는 사람들"
+      ],
+      "half": [
+        "one of two equal parts",
+        "절반"
+      ],
+      "idea": [
+        "a new thought or plan",
+        "생각, 아이디어"
+      ],
+      "ingredient": [
+        "one food you use to make a dish",
+        "음식에 들어가는 재료"
+      ],
+      "later": [
+        "at a time after this",
+        "나중에"
+      ],
+      "night": [
+        "the time when it is dark outside",
+        "밤, 저녁"
+      ],
+      "pass": [
+        "to give a number to a function",
+        "함수에 값을 건네다"
+      ],
+      "pizza": [
+        "a flat bread often covered with cheese and sauce",
+        "피자"
+      ],
+      "plus": [
+        "added to another number",
+        "더하기"
+      ],
+      "recipe": [
+        "a set of directions for making food",
+        "요리법, 레시피"
+      ],
+      "result": [
+        "the answer you get after doing something",
+        "결과, 계산한 값"
+      ],
+      "return": [
+        "to send a value back to where a function was called",
+        "함수를 부른 곳으로 값을 돌려주다"
+      ],
+      "sauce": [
+        "a thick liquid that adds flavor to food",
+        "소스"
+      ],
+      "stand": [
+        "stands for means that a letter has a meaning",
+        "stands for로 쓰여 무언가를 뜻하다"
+      ],
+      "sure": [
+        "make sure means to check that something happens",
+        "make sure로 쓰여 꼭 그렇게 되도록 하다"
+      ],
+      "tomato": [
+        "a juicy fruit often used to make pizza sauce",
+        "토마토"
+      ],
+      "walk": [
+        "to move on foot",
+        "걷다"
+      ],
+      "weigh": [
+        "to have a certain weight",
+        "무게가 ~이다"
+      ]
+    },
+    "levels": [
+      {
+        "n": 0,
+        "type": "warmup",
+        "title": "Warm-up: Pizza Math",
+        "goal": "재료의 양 계산하기 · 1.5배는 원래 양에 절반을 더한 양이야. 20 * 1.5는 30.0처럼 .0까지 써 줘.",
+        "items": [
+          {
+            "kind": "predict",
+            "from": "unit10",
+            "code": "print(sum([400, 160, 80]))",
+            "inputs": [],
+            "expected": "640"
+          },
+          {
+            "kind": "predict",
+            "from": "unit1",
+            "code": "print(400 * 1.5)",
+            "inputs": [],
+            "expected": "600.0"
+          },
+          {
+            "kind": "order",
+            "from": "unit5",
+            "prompt": "치즈와 소스의 무게를 합쳐 봐. 더하는 줄만 → 한 번 눌러. 마지막에 합계만 출력해 줘.",
+            "lines": [
+              {
+                "text": "total = 0",
+                "indent": 0
+              },
+              {
+                "text": "for g in [160, 80]:",
+                "indent": 0
+              },
+              {
+                "text": "total += g",
+                "indent": 1
+              },
+              {
+                "text": "print(total)",
+                "indent": 0
+              }
+            ],
+            "inputs": [],
+            "expected": "240"
+          }
+        ],
+        "coach": "1.5배는 원래 양에 그 절반을 더한 양이에요. 수로는 600과 600.0이 같지만 출력 모양을 맞추는 예측에서는 .0도 필요해요."
+      },
+      {
+        "n": 1,
+        "type": "reading",
+        "title": "Read: The Pizza Recipe Machine",
+        "goal": "친구가 두 명 더 오면 모든 재료의 양을 어떻게 바꿀지 알아보기",
+        "paragraphs": [
+          "It is pizza night at camp. You and three friends have a recipe for 4 people. Just as you open the bag of flour, two more friends walk in. Now you need enough pizza for six people. How can you make sure everyone gets the same amount as before?",
+          "The recipe uses 400 grams of flour, 160 grams of cheese and 80 grams of tomato sauce. Two more friends need half as much food as the first group of four. For each ingredient, add half of the amount you started with. Will the same rule work for the sauce?",
+          "You pick up a pencil. Then you have an idea. What if you could build a little recipe machine? A Python function can use the same rule for different ingredients. Give it the amount of cheese and it sends back the new amount. You can use it again for the sauce."
+        ],
+        "predict": {
+          "question": "What will you learn about in this story?",
+          "choices": [
+            "How to cut a pizza into equal pieces",
+            "How to change a recipe with a Python function",
+            "How to grow tomatoes at camp"
+          ],
+          "answer": 1
+        },
+        "keySentences": [
+          "Now you need enough pizza for six people.",
+          "For each ingredient, add half of the amount you started with.",
+          "A Python function can use the same rule for different ingredients."
+        ],
+        "numberNotes": [
+          {
+            "number": "4",
+            "note": "처음 레시피로 먹을 수 있는 사람 수"
+          },
+          {
+            "number": "400",
+            "note": "처음 레시피에 필요한 밀가루의 무게(g)"
+          },
+          null
+        ],
+        "keyReasons": [
+          "처음에는 네 명이었는데 친구 두 명이 더 왔어. 왜 재료의 양을 바꿔야 하는지 알려 주는 문장이야.",
+          "밀가루와 치즈, 소스의 양은 달라도 계산 규칙은 하나야. 어떤 재료든 처음 양의 절반을 더하면 돼.",
+          "기계에 치즈의 양을 넣었다가 소스의 양을 넣어도 돼. 같은 함수를 다시 쓸 수 있어서야."
+        ],
+        "coach": "피자 파티와 재료의 양은 학습용으로 만든 가상 설정이에요. 실제 조리법은 아니에요. 처음 4명에는 예훈이도 포함돼요. 2명은 4명의 절반이라서 각 재료에 원래 양의 절반을 더하면 돼요. 함수 개념 참고 자료는 파이썬 3.12 자습서 https://docs.python.org/3.12/tutorial/controlflow.html#defining-functions 예요."
+      },
+      {
+        "n": 2,
+        "type": "math",
+        "title": "Think: Dinner for Six",
+        "goal": "4인분 재료를 6인분으로 바꾸기 · 여기서는 g를 빼고 정수로 써 줘 · 숫자만 입력해 봐",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "The recipe uses 400 grams of flour, 160 grams of cheese and 80 grams of sauce. How many grams is that in all?",
+            "answers": [
+              "640"
+            ],
+            "hint": "160과 80을 먼저 더한 뒤 400을 더해 봐."
+          },
+          {
+            "id": "q2",
+            "prompt": "To get 1.5 times an amount, add half of it. For example, 20 plus 10 is 30. You have 400 grams of flour for four people. How many grams do you need for six?",
+            "answers": [
+              "600"
+            ],
+            "hint": "400의 절반은 200이야. 원래 양에 그만큼 더해."
+          },
+          {
+            "id": "q3",
+            "prompt": "For four people you need 160 grams of cheese. For six people you need 1.5 times as much. How many grams of cheese do you need?",
+            "answers": [
+              "240"
+            ],
+            "hint": "160을 반으로 나누면 80이야. 160에 80을 더해 봐."
+          },
+          {
+            "id": "q4",
+            "prompt": "The three ingredients weigh 640 grams in all for four people. For six people you need 1.5 times that amount. How many grams is that?",
+            "answers": [
+              "960"
+            ],
+            "hint": "640을 600과 40으로 나눠서 각각의 절반을 구해 봐."
+          },
+          {
+            "id": "q5",
+            "prompt": "Each team needs 960 grams of ingredients for six people. How many grams do 12 teams need together?",
+            "answers": [
+              "11520"
+            ],
+            "hint": "10팀이 9,600g이고 2팀이 1,920g이야. 두 양을 더해 봐."
+          }
+        ],
+        "coach": "1.5배를 처음 만난다면 10개에 5개를 더하는 예부터 말해 보세요. 마지막은 960을 10배와 2배로 나눠서 더해요."
+      },
+      {
+        "n": 3,
+        "type": "concept",
+        "title": "Call the Cook",
+        "goal": "def로 함수에 이름을 붙이고 ready()로 불러 보기 · 느낌표도 써 줘",
+        "explain": "Use def to give a function a name. The lines inside run when you call the function.",
+        "example": "def ready():\n    print(\"Ready!\")\nready()",
+        "block": "함수 정의하기 → ready",
+        "predicts": [
+          {
+            "code": "def ready():\n    print(\"Ready!\")\nready()",
+            "inputs": [],
+            "expected": "Ready!"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "맨 아래 줄에는 ready()가 없어. 화면에 보이는 말을 느낌표까지 써 봐.",
+          "code": "def ready():\n    print(\"Ready!\")\nprint(\"Go!\")",
+          "inputs": [],
+          "expected": "Go!",
+          "hints": [
+            "안쪽 줄은 ready()로 불렀을 때만 실행돼.",
+            "왼쪽 끝에서 시작하는 print만 실행돼."
+          ],
+          "solution": "Go!"
+        },
+        "coach": "들여쓴 줄이 함수 안이에요. 함수 이름을 붙이는 것과 부르는 것을 나눠 보세요. 엔트리의 함수 정의하기와 만든 함수 블록 사용에 해당해요. https://docs.playentry.org/user/block_function.html"
+      },
+      {
+        "n": 4,
+        "type": "concept",
+        "title": "Pass a Number",
+        "goal": "괄호에 넣은 숫자가 함수 안의 g에 담기는 모습 따라가기",
+        "explain": "The name g holds the number you give the function. Here g stands for grams.",
+        "example": "def show(g):\n    print(g)\nshow(80)",
+        "block": "show (문자/숫자값 1)",
+        "predicts": [
+          {
+            "code": "def show(g):\n    print(g)\nshow(400)",
+            "inputs": [],
+            "expected": "400"
+          }
+        ],
+        "challenge": {
+          "kind": "write",
+          "prompt": "소스 80g 대신 치즈 160g을 보여 줘. 마지막 줄의 숫자만 고쳐 봐.",
+          "code": "def show(g):\n    print(g)\nshow(80)",
+          "inputs": [],
+          "expected": "160",
+          "hints": [
+            "show를 부르는 곳을 찾아봐.",
+            "마지막 줄을 show(160)으로 바꿔."
+          ],
+          "solution": "def show(g):\n    print(g)\nshow(160)"
+        },
+        "coach": "g처럼 값을 받아 쓰는 이름을 매개변수라고 불러요. 용어를 외울 필요는 없어요."
+      },
+      {
+        "n": 5,
+        "type": "concept",
+        "title": "Send a Value Back",
+        "goal": "return으로 값을 돌려주고 print로 화면에 보여 주기",
+        "explain": "The word return sends a value back without showing it. You can use that value in a calculation.",
+        "example": "def give(g):\n    return g\nprint(give(80))",
+        "block": "결괏값 형태 (값 블록)",
+        "predicts": [
+          {
+            "code": "def give(g):\n    return g\ngive(400)\nprint(\"Done\")",
+            "inputs": [],
+            "expected": "Done"
+          },
+          {
+            "code": "def give(g):\n    return g\nprint(give(400) + 100)",
+            "inputs": [],
+            "expected": "500"
+          }
+        ],
+        "challenge": null,
+        "coach": "첫 코드에서는 400이 돌아왔지만 보여 달라는 줄이 없어요. Done만 보인 이유를 물어보세요. 두 번째 코드에서는 돌아온 400에 100을 더할 수 있어요."
+      },
+      {
+        "n": 6,
+        "type": "concept",
+        "title": "Keep the Result",
+        "goal": "함수에서 돌려받은 값을 x에 담아 두기",
+        "explain": "You can keep the result of a function in a variable. Read the value from that variable later.",
+        "example": "def give(g):\n    return g\nx = give(80)\nprint(x)",
+        "block": "[x] 를 (give (80)) (으)로 정하기",
+        "predicts": [
+          {
+            "code": "def give(g):\n    return g\nx = give(160)\nprint(x)",
+            "inputs": [],
+            "expected": "160"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "x에 담긴 양에 20g을 더해서 보여 주면?",
+          "code": "def give(g):\n    return g\nx = give(80)\nprint(x + 20)",
+          "inputs": [],
+          "expected": "100",
+          "hints": [
+            "먼저 x에 담긴 양을 찾아봐.",
+            "80에 20을 더해."
+          ],
+          "solution": "100"
+        },
+        "coach": "return 줄에서 화면에 숫자가 보이는지, 마지막 print 줄에서 보이는지 구분해 보세요."
+      },
+      {
+        "n": 7,
+        "type": "concept",
+        "title": "Use the Same Rule Twice",
+        "goal": "이번 연습은 두 배야 · 같은 함수를 두 번 불러서 결과 더하기",
+        "explain": "A function can do math before it returns a value. Call double twice to double two different amounts.",
+        "example": "def double(g):\n    return g * 2\nprint(double(80))",
+        "block": "(double (160)) + (double (80))",
+        "predicts": [
+          {
+            "code": "def double(g):\n    return g * 2\nprint(double(160) + double(80))",
+            "inputs": [],
+            "expected": "480"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "두 배 연습은 여기까지! 이번에는 6인분용 for_six를 불러. 1.5배로 계산한 결과에 .0도 적어 줘.",
+          "code": "def for_six(g):\n    return g * 1.5\nprint(for_six(20))",
+          "inputs": [],
+          "expected": "30.0",
+          "hints": [
+            "함수 안에서 곱하는 수가 2에서 1.5로 바뀌었어.",
+            "20에 절반인 10을 더해. 출력은 30.0이야."
+          ],
+          "solution": "30.0"
+        },
+        "coach": "예제는 한 번, 예측은 두 번 호출해요. 320과 160을 각각 종이에 적어도 좋아요. 두 배는 별도 연습이고 6인분 변환은 1.5배예요."
+      },
+      {
+        "n": 8,
+        "type": "combo",
+        "title": "Flour for Six",
+        "goal": "4인분 밀가루를 6인분으로 바꾸는 함수 따라가기",
+        "intro": "for_six는 4인분의 양을 받아 6인분의 양을 돌려줘. flour는 밀가루야. g에는 넣은 숫자를 그대로 써. 20 * 1.5의 결과는 30.0이야. 이번에도 1.5를 곱한 결과는 상자에 .0까지 써 줘.",
+        "code": "def for_six(g):\n    return g * 1.5\nflour = for_six(400)\nprint(flour)",
+        "inputs": [],
+        "expected": "600.0",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {},
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {},
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "g": "400"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "flour": "600.0"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 4,
+            "vars": {
+              "flour": "600.0"
+            },
+            "output": "600.0",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "4인분에 200g이 필요한 재료라면? 출력 모양도 맞춰 봐.",
+          "code": "def for_six(g):\n    return g * 1.5\nx = for_six(200)\nprint(x)",
+          "inputs": [],
+          "expected": "300.0",
+          "hints": [
+            "200의 절반을 더해 봐.",
+            "300 뒤에 .0이 붙어."
+          ],
+          "solution": "300.0"
+        },
+        "coach": "L4~6에서 익힌 함수 호출과 저장, 곱셈, 출력을 연결해요. 3단계 g는 400이고 4단계 flour는 600.0이에요. 함수가 끝나면 g가 사라져요."
+      },
+      {
+        "n": 9,
+        "type": "combo",
+        "title": "Cheese or Sauce?",
+        "goal": "같은 함수를 두 번 불러 치즈와 소스의 양 비교하기",
+        "intro": "치즈와 소스 중 어느 쪽이 더 무거울까? 치즈 양을 저장하고 소스 양을 계산해 봐. g에는 넣은 숫자를 그대로 써. 20 * 1.5의 결과는 30.0이야. 이번에도 1.5를 곱한 결과는 상자에 .0까지 써 줘.",
+        "code": "def for_six(g):\n    return g * 1.5\ncheese = for_six(160)\nsauce = for_six(80)\nprint(cheese > sauce)",
+        "inputs": [],
+        "expected": "True",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {},
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {},
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "g": "160"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "cheese": "240.0"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 4,
+            "vars": {
+              "cheese": "240.0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "cheese": "240.0",
+              "g": "80"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 4,
+            "vars": {
+              "cheese": "240.0",
+              "sauce": "120.0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 5,
+            "vars": {
+              "cheese": "240.0",
+              "sauce": "120.0"
+            },
+            "output": "True",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "이번에는 소스가 치즈보다 무거운지 물어볼게. True 또는 False로 써 줘.",
+          "code": "def for_six(g):\n    return g * 1.5\ncheese = for_six(160)\nsauce = for_six(80)\nprint(sauce > cheese)",
+          "inputs": [],
+          "expected": "False",
+          "hints": [
+            "비교하는 순서가 바뀌었어.",
+            "120.0은 240.0보다 작아."
+          ],
+          "solution": "False"
+        },
+        "coach": "L7의 두 번 호출, L6의 변수 저장, Unit 3의 비교를 연결해요. g는 160 → ? → 80으로 보이고 두 번째 호출 중에도 cheese는 240.0으로 남아요. 마지막 True가 어떤 뜻인지 물어보세요."
+      },
+      {
+        "n": 10,
+        "type": "mission",
+        "title": "Mission: Fix the Recipe Machine",
+        "goal": "한 번만 출력되도록 함수를 고치고 6인분 재료의 총무게 구하기",
+        "parts": [
+          {
+            "id": "a",
+            "kind": "bug",
+            "title": "Where Did the Number Go?",
+            "guide": "먼저 실행해 봐. 600.0 아래에 왜 None이 보일까? 함수에 return이 없으면 None이라는 값이 돌아와. 계산한 숫자가 x에 담겨서 600.0만 한 번 보이게 함수 안의 한 단어를 고쳐 봐.",
+            "code": "def for_six(g):\n    print(g * 1.5)\nx = for_six(400)\nprint(x)",
+            "inputs": [],
+            "expected": "600.0",
+            "hints": [
+              "x에 None이 들어갔어. 지금은 계산한 수를 화면에만 보여 줘. L5에서 값을 돌려줄 때 어떤 단어를 썼지?",
+              "함수 안의 print만 return으로 바꿔. 괄호는 두고 새 줄은 쓰지 않아도 돼."
+            ],
+            "solution": "def for_six(g):\n    return(g * 1.5)\nx = for_six(400)\nprint(x)"
+          },
+          {
+            "id": "b",
+            "kind": "blank",
+            "title": "Pizza for Everyone",
+            "guide": "4인분 재료의 합은 640g이야. 두 칸을 채워서 6인분의 무게를 구해 봐.",
+            "code": "def for_six(g):\n    ___ g * ___\nprint(for_six(640))",
+            "inputs": [],
+            "expected": "960.0",
+            "hints": [
+              "첫 칸은 값을 돌려주는 단어, 둘째 칸은 몇 배인지 알려 주는 수야.",
+              "첫 칸에 return, 둘째 칸에 1.5를 넣어."
+            ],
+            "solution": "def for_six(g):\n    return g * 1.5\nprint(for_six(640))"
+          }
+        ],
+        "celebrate": "여섯 명의 재료 준비 끝! 밀가루 600g, 치즈 240g, 소스 120g을 합하면 960g이야. 한 번 만든 함수를 다른 재료에도 쓸 수 있네!",
+        "coach": "함수 안의 print만 return으로 바꾸면 괄호를 남겨도 돼요. print를 남기고 return을 새로 쓰면 같은 숫자가 두 번 보여요. 계산 결과가 x로 돌아왔는지 확인해 주세요."
+      }
+    ]
   }
 ];
