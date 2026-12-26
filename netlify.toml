@@ -3,3 +3,5 @@
   command = "rm -rf dist && mkdir dist && cp *.html *.js dist/"
   publish = "dist"
   functions = "netlify/functions"
+  # 사이트에 실제로 올라가는 파일이 안 바뀌면 배포를 건너뜀(무료 한도: 배포 1번 = 15크레딧). 검사기·README만 고치면 배포 안 함
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- '*.html' '*.js' netlify/ netlify.toml package.json"
