@@ -2580,6 +2580,11 @@
 
       /* 3-Stage Progressive Hints: [힌트 1] -> [힌트 2] -> [정답 보기] */
       // 힌트 잠금: 힌트를 본 뒤 코드(또는 예측)를 실제로 바꿔서 실행해야 다음 힌트(정답)가 열림
+      function plEditorText(lp, key, initial) {
+        const ta = document.getElementById('ed_' + key);
+        if (ta) return ta.value;
+        return lp.codes && lp.codes[key] !== undefined ? lp.codes[key] : (initial || '');
+      }
       function plBumpTry(lp, hintKey, attempt, initial) {
         if (!lp.hintTries || typeof lp.hintTries !== 'object') lp.hintTries = {};
         if (!lp.hintLast || typeof lp.hintLast !== 'object') lp.hintLast = {};
@@ -2704,7 +2709,7 @@
               const res = await executePython(challenge.code || '', curVals);
               runBtn.disabled = false;
               runBtn.textContent = '▶ 실행';
-              plBumpTry(lp, 'chal', lp.preds[key], '');
+              plBumpTry(lp, 'chal', lp.preds[key] || '', '');
               renderHints('hints_chal', lp, 'chal', challenge.hints, challenge.solution);
               if (!res.ok) {
                 document.getElementById('pout_' + key).innerHTML = renderErrorHtml(res);
@@ -2735,7 +2740,7 @@
             '</div>';
 
           attachEditableCode(lp, key, challenge.code || '', challenge.inputs, function (res) {
-            plBumpTry(lp, 'chal', lp.codes[key], challenge.code || '');
+            plBumpTry(lp, 'chal', plEditorText(lp, key, challenge.code || ''), challenge.code || '');
             renderHints('hints_chal', lp, 'chal', challenge.hints, challenge.solution);
             saveStore();
             const outEl = document.getElementById('out_' + key);
@@ -4400,7 +4405,7 @@
         parts.forEach(function (part) {
           const pKey = 'm_' + part.id;
           attachEditableCode(lp, pKey, part.code || '', part.inputs, function (res) {
-            plBumpTry(lp, 'mh_' + part.id, lp.codes[pKey], part.code || '');
+            plBumpTry(lp, 'mh_' + part.id, plEditorText(lp, pKey, part.code || ''), part.code || '');
             renderHints('mhints_' + part.id, lp, 'mh_' + part.id, part.hints, part.solution);
             saveStore();
             const outEl = document.getElementById('out_' + pKey);
