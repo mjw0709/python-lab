@@ -7833,5 +7833,2533 @@ window.PL_UNITS_MORE = [
         "coach": "a는 실제로 KeyError가 나요. 에러 메시지에 'cheeta'가 그대로 보여서 무엇이 틀렸는지 찾기 쉬워요. b는 L6의 in과 L4의 값 바꾸기를 함께 써요."
       }
     ]
+  },
+  {
+    "id": "unit17",
+    "number": 17,
+    "title": "Treasure Grid",
+    "titleKo": "보물 격자 지도",
+    "subject": "Maps & Math",
+    "concepts": [
+      "a grid as a list of rows",
+      "grid[row][col]",
+      "changing a square",
+      "for row in grid",
+      "a loop inside a loop"
+    ],
+    "theme": {
+      "main": "#4a1d3a",
+      "accent": "#ffb3d9",
+      "soft": "#6e2d57"
+    },
+    "words": {
+      "bake": [
+        "to cook in an oven",
+        "굽다"
+      ],
+      "boat": [
+        "a small thing that floats and carries people on water",
+        "배, 보트"
+      ],
+      "bury": [
+        "to put something under the ground",
+        "묻다"
+      ],
+      "buried": [
+        "put under the ground",
+        "묻힌"
+      ],
+      "cake": [
+        "a sweet baked food",
+        "케이크"
+      ],
+      "careful": [
+        "paying attention so you do not make a mistake",
+        "조심하는"
+      ],
+      "dig": [
+        "to make a hole in the ground",
+        "땅을 파다"
+      ],
+      "dug": [
+        "made a hole, past form of dig",
+        "팠다, dig의 과거형"
+      ],
+      "drawn": [
+        "made as a picture, a form of draw",
+        "그려진"
+      ],
+      "gem": [
+        "a pretty, shiny stone that is worth a lot",
+        "보석"
+      ],
+      "grid": [
+        "boxes lined up in rows and columns",
+        "격자, 칸으로 나눈 표"
+      ],
+      "island": [
+        "land with water all around it",
+        "섬"
+      ],
+      "mix": [
+        "mix up means to confuse one thing with another",
+        "mix up으로 쓰여 헷갈리다"
+      ],
+      "pirate": [
+        "a person who robs ships at sea",
+        "해적"
+      ],
+      "sail": [
+        "to travel on water in a boat",
+        "배를 타고 가다"
+      ],
+      "swap": [
+        "to change places with each other",
+        "서로 바꾸다"
+      ],
+      "treasure": [
+        "gold, gems or other things worth a lot",
+        "보물"
+      ]
+    },
+    "levels": [
+      {
+        "n": 0,
+        "type": "warmup",
+        "title": "Warm-up: Labels, Loops and Lists",
+        "goal": "이름표로 값 꺼내기, 칸 수 세기, 리스트 합계 구하기",
+        "items": [
+          {
+            "kind": "predict",
+            "from": "unit16",
+            "code": "speed = {\"cat\": 30, \"dog\": 25}\nprint(speed[\"dog\"])",
+            "inputs": [],
+            "expected": "25"
+          },
+          {
+            "kind": "predict",
+            "from": "unit13",
+            "code": "count = 0\nfor i in [1, 2]:\n    for j in [1, 2]:\n        count += 1\nprint(count)",
+            "inputs": [],
+            "expected": "4"
+          },
+          {
+            "kind": "order",
+            "from": "unit7",
+            "prompt": "보석 3개와 5개를 더해서 8이 나오게 해 봐. 더하는 줄만 → 한 번 눌러 줘.",
+            "lines": [
+              {
+                "text": "gems = [3, 5]",
+                "indent": 0
+              },
+              {
+                "text": "total = 0",
+                "indent": 0
+              },
+              {
+                "text": "for g in gems:",
+                "indent": 0
+              },
+              {
+                "text": "total += g",
+                "indent": 1
+              },
+              {
+                "text": "print(total)",
+                "indent": 0
+              }
+            ],
+            "inputs": [],
+            "expected": "8"
+          }
+        ],
+        "coach": "두 번째 문제는 Unit 13의 2×2 칸 세기예요. 오늘은 줄과 칸으로 된 표를 리스트 하나에 담아요."
+      },
+      {
+        "n": 1,
+        "type": "reading",
+        "title": "Read: The Treasure Grid",
+        "goal": "보물 지도에서 칸을 찾을 때 줄 번호와 칸 번호를 어떤 순서로 말하는지 찾기",
+        "paragraphs": [
+          "Your team finds an old treasure map. The island is drawn as a grid with two rows and two columns, so it has four squares. Each square shows how many gems are buried there. The top row says 3 and 9. Which square should you dig first if you want the most gems?",
+          "To find a square, you need two numbers. First say the row, then say the column. In Python, the top row is row 0 and the left column is column 0, just like a list. So grid[0][1] means row 0, column 1. That square has 9 gems. Be careful not to mix up the two numbers!",
+          "The second row says 7 and 2. A storm moves some gems, so one square changes. Counting every square by hand takes time on a bigger map. Python can visit each row, then each square in that row, and add up all the gems for you. How many gems are on the whole island?"
+        ],
+        "predict": {
+          "question": "What will you learn about in this story?",
+          "choices": [
+            "How to bake a cake",
+            "How to find gems on a map grid",
+            "How to sail a boat"
+          ],
+          "answer": 1
+        },
+        "numberNotes": [
+          {
+            "number": "9",
+            "note": "윗줄 오른쪽 칸에 묻힌 보석 수"
+          },
+          null,
+          {
+            "number": "7",
+            "note": "둘째 줄 왼쪽 칸에 묻힌 보석 수"
+          }
+        ],
+        "keySentences": [
+          "Each square shows how many gems are buried there.",
+          "First say the row, then say the column.",
+          "Python can visit each row, then each square in that row, and add up all the gems for you."
+        ],
+        "keyReasons": [
+          "지도의 칸마다 숫자가 하나씩 있다는 걸 알려 줘. 이 숫자들이 표 모양 리스트에 들어가.",
+          "칸을 찾을 때 꼭 지켜야 하는 순서야. 줄이 먼저, 칸이 나중이야.",
+          "중첩 반복이 하는 일을 한 문장으로 설명해. L7과 L9에서 직접 해 봐."
+        ],
+        "coach": "보물섬과 보석 수는 가상 설정이에요. 수학 시간의 (x, y) 좌표와 섞지 않으려고 이 Unit에서는 '몇 번째 줄, 몇 번째 칸'으로만 말해요. 줄 번호와 칸 번호 모두 0부터 세요."
+      },
+      {
+        "n": 2,
+        "type": "math",
+        "title": "Think: Counting Squares",
+        "goal": "줄 수와 칸 수로 격자의 칸과 보석 세기 · 숫자만 입력해 봐",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "A big treasure map has 12 rows. Each row has 15 squares. How many squares are on the map?",
+            "answers": [
+              "180"
+            ],
+            "hint": "10줄과 2줄로 나눠서 구한 뒤 더해 봐."
+          },
+          {
+            "id": "q2",
+            "prompt": "Each of those 180 squares has 6 gems. How many gems are on the whole map?",
+            "answers": [
+              "1080"
+            ],
+            "hint": "100칸과 80칸으로 나눠서 생각해 봐."
+          },
+          {
+            "id": "q3",
+            "prompt": "On our island, row 0 has 3 and 9 gems. Row 1 has 7 and 2 gems. How many gems are on the island in all?",
+            "answers": [
+              "21"
+            ],
+            "hint": "줄마다 먼저 더한 다음 두 줄의 합을 더해 봐."
+          },
+          {
+            "id": "q4",
+            "prompt": "A pirate map has 8 rows with 8 squares in each row. A pirate digs every square in 3 of the rows. How many squares does he dig?",
+            "answers": [
+              "24"
+            ],
+            "hint": "한 줄에 몇 칸인지 먼저 생각해 봐."
+          },
+          {
+            "id": "q5",
+            "prompt": "On that 8 by 8 map, the pirate has dug 24 squares. How many squares are still left to dig?",
+            "answers": [
+              "40"
+            ],
+            "hint": "지도 전체의 칸 수를 먼저 구해 봐."
+          }
+        ],
+        "coach": "3번의 21은 L7 선택 도전에서 파이썬으로 다시 확인해요. 5번은 전체 칸 수 64를 먼저 구해야 해요."
+      },
+      {
+        "n": 3,
+        "type": "concept",
+        "title": "One Row at a Time",
+        "goal": "표 리스트에서 줄 하나 꺼내기 · 예측할 때 [ ]와 쉼표도 써 줘",
+        "explain": "A grid is a list of rows. grid[0] gives you the first row, and that row is a list too.",
+        "example": "grid = [[3, 9], [7, 2]]\nprint(grid[0])",
+        "predicts": [
+          {
+            "code": "grid = [[3, 9], [7, 2]]\nprint(grid[1])",
+            "inputs": [],
+            "expected": "[7, 2]"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "len은 이 표에서 무엇을 셀까? 칸 수일까, 줄 수일까?",
+          "code": "grid = [[3, 9], [7, 2]]\nprint(len(grid))",
+          "inputs": [],
+          "expected": "2",
+          "hints": [
+            "grid 안에 리스트가 몇 개 들어 있지?",
+            "줄이 두 개야. 칸 수가 아니라 줄 수를 세."
+          ],
+          "solution": "2"
+        },
+        "coach": "큰 대괄호 안에 작은 리스트(줄)가 두 개 들어 있어요. 예측에서 [7, 2]의 대괄호까지 쓰는지 봐 주세요. 도전에서 4라고 했다면 '바깥 리스트에 든 건 숫자일까, 줄일까?'라고 물어보세요."
+      },
+      {
+        "n": 4,
+        "type": "concept",
+        "title": "One Square",
+        "goal": "줄 번호를 먼저, 칸 번호를 나중에 쓰기",
+        "explain": "Use two pairs of brackets. The first number picks the row, and the second number picks the square in that row.",
+        "example": "grid = [[3, 9], [7, 2]]\nprint(grid[0][1])",
+        "predicts": [
+          {
+            "code": "grid = [[3, 9], [7, 2]]\nprint(grid[1][0])",
+            "inputs": [],
+            "expected": "7"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "두 번호의 순서만 바꿔서 두 칸을 보여 줬어. 뭐가 나올까?",
+          "code": "grid = [[3, 9], [7, 2]]\nprint(grid[0][1], grid[1][0])",
+          "inputs": [],
+          "expected": "9 7",
+          "hints": [
+            "앞 번호가 줄, 뒤 번호가 칸이야.",
+            "0번 줄 1번 칸은 9, 1번 줄 0번 칸은 7이야."
+          ],
+          "solution": "9 7"
+        },
+        "coach": "grid[1][0]은 grid[1]로 줄 [7, 2]를 꺼낸 다음 그 줄의 0번을 꺼내는 거예요. 두 단계로 나눠 말해 보게 해 주세요."
+      },
+      {
+        "n": 5,
+        "type": "concept",
+        "title": "Change a Square",
+        "goal": "칸 하나의 값을 바꾸기",
+        "explain": "Put the row and the square in brackets, then use = to give that square a new value.",
+        "example": "grid = [[3, 9], [7, 2]]\ngrid[1][1] = 5\nprint(grid[1][1])",
+        "predicts": [
+          {
+            "code": "grid = [[3, 9], [7, 2]]\ngrid[0][0] = 8\nprint(grid[0])",
+            "inputs": [],
+            "expected": "[8, 9]"
+          }
+        ],
+        "challenge": {
+          "kind": "write",
+          "prompt": "폭풍이 1번 줄 0번 칸의 보석을 모두 가져갔어. 두 번째 줄의 번호만 고쳐서 [0, 2]가 나오게 해 봐.",
+          "code": "grid = [[3, 9], [7, 2]]\ngrid[0][1] = 0\nprint(grid[1])",
+          "inputs": [],
+          "expected": "[0, 2]",
+          "hints": [
+            "바꿀 칸은 1번 줄에 있어. 줄 번호가 먼저야.",
+            "grid[1][0] = 0이 되도록 두 번호를 고쳐."
+          ],
+          "solution": "grid = [[3, 9], [7, 2]]\ngrid[1][0] = 0\nprint(grid[1])"
+        },
+        "coach": "Unit 16에서 딕셔너리 값을 바꾼 것과 같은 = 모양이에요. 줄 전체가 출력될 때 바뀐 칸만 달라지는지 확인해요."
+      },
+      {
+        "n": 6,
+        "type": "concept",
+        "title": "Row by Row",
+        "goal": "for로 한 줄씩 꺼내기 · 줄마다 한 줄씩 써 줘",
+        "explain": "A for loop over a grid gives you one row at a time. Each row is a list, so sum works on it.",
+        "example": "for row in [[3, 9], [7, 2]]:\n    print(row)",
+        "predicts": [
+          {
+            "code": "grid = [[3, 9], [7, 2]]\nfor row in grid:\n    print(sum(row))",
+            "inputs": [],
+            "expected": "12\n9"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "이번에는 줄마다 0번 칸만 보여 줘. 무엇이 나올까?",
+          "code": "grid = [[3, 9], [7, 2]]\nfor row in grid:\n    print(row[0])",
+          "inputs": [],
+          "expected": "3\n7",
+          "hints": [
+            "row에는 줄 하나가 통째로 들어가.",
+            "첫 줄의 0번은 3, 둘째 줄의 0번은 7이야."
+          ],
+          "solution": "3\n7"
+        },
+        "coach": "row는 숫자가 아니라 줄(리스트)이에요. 그래서 sum(row)와 row[0]을 쓸 수 있어요. 도전의 3, 7은 왼쪽 세로줄이에요."
+      },
+      {
+        "n": 7,
+        "type": "concept",
+        "title": "Every Square",
+        "goal": "줄 안의 칸까지 하나씩 꺼내기 · 마지막에 남는 칸을 찾아봐",
+        "explain": "Put a loop inside a loop. The outside loop picks a row, and the inside loop visits each square in that row.",
+        "example": "for row in [[3, 9], [7, 2]]:\n    for x in row:\n        print(x)",
+        "predicts": [
+          {
+            "code": "for row in [[3, 9], [7, 2]]:\n    for x in row:\n        last = x\nprint(last)",
+            "inputs": [],
+            "expected": "2"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "섬 전체의 보석을 더해 봐. 수학 3번의 답과 같을까?",
+          "code": "total = 0\nfor row in [[3, 9], [7, 2]]:\n    for x in row:\n        total += x\nprint(total)",
+          "inputs": [],
+          "expected": "21",
+          "hints": [
+            "칸 네 개를 모두 더해.",
+            "3 + 9 + 7 + 2야."
+          ],
+          "solution": "21"
+        },
+        "coach": "Unit 13의 중첩 반복과 같은 모양이에요. 바깥 반복이 줄을 고르고, 안쪽 반복이 그 줄의 칸을 돌아요. 예측의 2는 마지막 줄의 마지막 칸이에요."
+      },
+      {
+        "n": 8,
+        "type": "combo",
+        "title": "The Left Column",
+        "goal": "세로줄 하나의 보석 합 구하기",
+        "intro": "r은 줄 번호야. grid[r][0]은 r번 줄의 0번 칸(왼쪽 세로줄)이야. total이 어떻게 커지는지 따라가 봐.",
+        "code": "grid = [[3, 9], [7, 2]]\ntotal = 0\nfor r in range(2):\n    total += grid[r][0]\nprint(total)",
+        "inputs": [],
+        "expected": "10",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "grid": "[[3, 9], [7, 2]]"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "grid": "[[3, 9], [7, 2]]",
+              "total": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "grid": "[[3, 9], [7, 2]]",
+              "total": "0",
+              "r": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "grid": "[[3, 9], [7, 2]]",
+              "total": "3",
+              "r": "0"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "grid": "[[3, 9], [7, 2]]",
+              "total": "3",
+              "r": "1"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 4,
+            "vars": {
+              "grid": "[[3, 9], [7, 2]]",
+              "total": "10",
+              "r": "1"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 5,
+            "vars": {
+              "grid": "[[3, 9], [7, 2]]",
+              "total": "10",
+              "r": "1"
+            },
+            "output": "10",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "이번에는 1번 칸(오른쪽 세로줄)을 더했어. total은?",
+          "code": "grid = [[3, 9], [7, 2]]\ntotal = 0\nfor r in range(2):\n    total += grid[r][1]\nprint(total)",
+          "inputs": [],
+          "expected": "11",
+          "hints": [
+            "r이 0일 때와 1일 때 1번 칸을 꺼내.",
+            "9 + 2야."
+          ],
+          "solution": "11"
+        },
+        "coach": "Unit 4의 range, L4의 grid[줄][칸], Unit 5의 누적을 연결해요. 줄 번호 r은 바뀌고 칸 번호 0은 그대로라 세로줄 하나만 더해져요."
+      },
+      {
+        "n": 9,
+        "type": "combo",
+        "title": "Gem Points",
+        "goal": "중첩 반복으로 모든 칸의 점수 보여 주기",
+        "intro": "보석 하나가 10점이야. 바깥 반복이 줄을, 안쪽 반복이 칸을 돌아. 다음 줄로 내려갈 때 row와 x가 언제 바뀌는지 지켜봐. 줄을 예측할 때는 [ ]와 쉼표도 써 줘.",
+        "code": "for row in [[3, 9], [7, 2]]:\n    for x in row:\n        print(x * 10)",
+        "inputs": [],
+        "expected": "30\n90\n70\n20",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "row": "[3, 9]"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "row": "[3, 9]",
+              "x": "3"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "row": "[3, 9]",
+              "x": "3"
+            },
+            "output": "30",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "row": "[3, 9]",
+              "x": "9"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "row": "[3, 9]",
+              "x": "9"
+            },
+            "output": "90",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "row": "[3, 9]",
+              "x": "9"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 1,
+            "vars": {
+              "row": "[7, 2]",
+              "x": "9"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 2,
+            "vars": {
+              "row": "[7, 2]",
+              "x": "7"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "row": "[7, 2]",
+              "x": "7"
+            },
+            "output": "70",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "row": "[7, 2]",
+              "x": "2"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "row": "[7, 2]",
+              "x": "2"
+            },
+            "output": "20",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "row": "[7, 2]",
+              "x": "2"
+            },
+            "output": "",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "5개보다 많은 칸만 보여 주면 무엇이 나올까?",
+          "code": "for row in [[3, 9], [7, 2]]:\n    for x in row:\n        if x > 5:\n            print(x)",
+          "inputs": [],
+          "expected": "9\n7",
+          "hints": [
+            "3, 9, 7, 2 중에서 5보다 큰 수를 찾아.",
+            "9와 7이 차례로 나와."
+          ],
+          "solution": "9\n7"
+        },
+        "coach": "안쪽 반복이 끝나면 안쪽 for 줄을 한 번 더 확인하고 바깥 for 줄로 올라가요. 이때 x는 아직 9로 남아 있다가 새 줄의 첫 칸 7로 바뀌어요."
+      },
+      {
+        "n": 10,
+        "type": "mission",
+        "title": "Mission: Dig the Right Square",
+        "goal": "뒤바뀐 번호를 고치고, 바뀐 칸을 한 줄로 직접 써 보기",
+        "parts": [
+          {
+            "id": "a",
+            "kind": "bug",
+            "title": "Swap the Numbers",
+            "guide": "1번 줄 0번 칸의 보석 수를 보여 주려는데 9가 나와. 에러는 없어. 어디가 뒤바뀌었을까?",
+            "code": "grid = [[3, 9], [7, 2]]\nprint(grid[0][1])",
+            "inputs": [],
+            "expected": "7",
+            "hints": [
+              "앞 번호는 줄, 뒤 번호는 칸이야. 1번 줄 0번 칸을 다시 말해 봐.",
+              "grid[0][1]의 두 번호 자리를 서로 바꿔."
+            ],
+            "solution": "grid = [[3, 9], [7, 2]]\nprint(grid[1][0])"
+          },
+          {
+            "id": "b",
+            "kind": "blank",
+            "title": "After the Storm",
+            "guide": "폭풍이 지나가서 1번 줄 1번 칸의 보석이 5개가 됐어. 빈칸(___) 줄에 그 칸을 5로 바꾸는 한 줄을 직접 써 봐. 빈칸을 먼저 채우고 실행해.",
+            "code": "grid = [[3, 9], [7, 2]]\n___\nprint(grid[1])",
+            "inputs": [],
+            "expected": "[7, 5]",
+            "hints": [
+              "L5에서 칸을 바꿀 때 = 를 썼어. 줄 번호와 칸 번호를 먼저 정해 봐.",
+              "grid[___][___] = ___ 모양이야."
+            ],
+            "solution": "grid = [[3, 9], [7, 2]]\ngrid[1][1] = 5\nprint(grid[1])"
+          }
+        ],
+        "celebrate": "보물 지도 완성! 줄 번호를 먼저, 칸 번호를 나중에 쓰면 어떤 칸이든 찾고 바꿀 수 있어.",
+        "coach": "a는 에러 없이 다른 칸이 나오는 버그예요. b는 처음으로 한 줄을 직접 쓰는 문제예요. 힌트 2도 뼈대만 보여 줘요. print(grid[1])로 [7, 5]가 나와야 성공이에요."
+      }
+    ]
+  },
+  {
+    "id": "unit18",
+    "number": 18,
+    "title": "Water Tank Race",
+    "titleKo": "물탱크 채우기",
+    "subject": "Science & Math",
+    "concepts": [
+      "while",
+      "filling to a goal",
+      "counting down with -=",
+      "break",
+      "break before or after print"
+    ],
+    "theme": {
+      "main": "#4b3b0f",
+      "accent": "#7fd8ff",
+      "soft": "#6b5520"
+    },
+    "words": {
+      "bike": [
+        "a bicycle with two wheels",
+        "자전거"
+      ],
+      "bucket": [
+        "an open container for carrying water",
+        "양동이"
+      ],
+      "emergency": [
+        "a sudden danger that needs action right away",
+        "비상, 위급한 상황"
+      ],
+      "fuel": [
+        "something that is burned to make a machine go",
+        "연료"
+      ],
+      "garden": [
+        "a place where people grow plants",
+        "텃밭, 정원"
+      ],
+      "goal": [
+        "the result you are trying to reach",
+        "목표"
+      ],
+      "grid": [
+        "boxes lined up in rows and columns",
+        "격자"
+      ],
+      "hose": [
+        "a long tube that carries water",
+        "호스"
+      ],
+      "know": [
+        "to have the facts about something",
+        "알다"
+      ],
+      "least": [
+        "at least means that much or more",
+        "at least로 쓰여 적어도"
+      ],
+      "might": [
+        "could possibly",
+        "~일지도 모른다"
+      ],
+      "program": [
+        "a set of instructions for a computer",
+        "프로그램"
+      ],
+      "shown": [
+        "made to be seen, a form of show",
+        "보이는"
+      ],
+      "someone": [
+        "a person, but we do not say who",
+        "누군가"
+      ],
+      "tall": [
+        "high from bottom to top",
+        "키가 큰, 높은"
+      ],
+      "tank": [
+        "a large container that holds water",
+        "물탱크"
+      ],
+      "until": [
+        "up to the time when",
+        "~할 때까지"
+      ],
+      "valve": [
+        "a part that opens or closes to control water",
+        "밸브, 물을 막거나 여는 장치"
+      ]
+    },
+    "levels": [
+      {
+        "n": 0,
+        "type": "warmup",
+        "title": "Warm-up: Grids and Goals",
+        "goal": "격자 칸 꺼내기, 크기 비교하기, 조금씩 더하기",
+        "items": [
+          {
+            "kind": "predict",
+            "from": "unit17",
+            "code": "grid = [[3, 9], [7, 2]]\nprint(grid[1][0])",
+            "inputs": [],
+            "expected": "7"
+          },
+          {
+            "kind": "predict",
+            "from": "unit3",
+            "code": "print(25 >= 40)",
+            "inputs": [],
+            "expected": "False"
+          },
+          {
+            "kind": "order",
+            "from": "unit5",
+            "prompt": "물 10L에 15L씩 두 번 부어서 40이 나오게 해 봐. 네 줄 모두 왼쪽에 맞춰 줘.",
+            "lines": [
+              {
+                "text": "water = 10",
+                "indent": 0
+              },
+              {
+                "text": "water += 15",
+                "indent": 0
+              },
+              {
+                "text": "water += 15",
+                "indent": 0
+              },
+              {
+                "text": "print(water)",
+                "indent": 0
+              }
+            ],
+            "inputs": [],
+            "expected": "40"
+          }
+        ],
+        "coach": "세 번째 문제처럼 몇 번 부을지 미리 알면 줄을 그만큼 쓰면 돼요. 오늘은 몇 번 부을지 모를 때 쓰는 while을 배워요."
+      },
+      {
+        "n": 1,
+        "type": "reading",
+        "title": "Read: The Garden Tank",
+        "goal": "몇 번 반복할지 모를 때 어떻게 멈추는지 찾기",
+        "paragraphs": [
+          "Your class has a big water tank for the school garden. You fill it with a bucket that holds 15 liters. The tank needs 40 liters before the plants can be watered. How many buckets will you need? You might not know at the start, so you keep pouring and checking.",
+          "A for loop is good when you know how many times to repeat. A while loop is different. It keeps going while a rule is true, like water < 40. Each time, Python checks the rule again. When the rule becomes false, the loop stops. If the rule never becomes false, the loop never ends!",
+          "The tank also has an emergency valve. If the water gets too close to the top, someone opens the valve and stops pouring right away, even before the plan is finished. In Python, break works like that valve. It stops the loop at once, and the program goes on to the next line after the loop."
+        ],
+        "predict": {
+          "question": "What will you learn about in this story?",
+          "choices": [
+            "How to grow tomatoes",
+            "How to fix a bike",
+            "How to keep filling until you reach a goal"
+          ],
+          "answer": 2
+        },
+        "numberNotes": [
+          {
+            "number": "40",
+            "note": "식물에 물을 주기 전에 탱크에 채워야 하는 물의 양(L)"
+          },
+          null,
+          null
+        ],
+        "keySentences": [
+          "You might not know at the start, so you keep pouring and checking.",
+          "It keeps going while a rule is true, like water < 40.",
+          "In Python, break works like that valve."
+        ],
+        "keyReasons": [
+          "몇 번 부을지 모르는 상황이 while이 필요한 이유야.",
+          "while의 규칙을 한 문장으로 알려 줘. 조건이 True인 동안만 반복해.",
+          "비상 밸브 이야기가 break가 하는 일을 설명해. 조건과 상관없이 반복을 바로 멈춰."
+        ],
+        "coach": "학교 텃밭 물탱크와 양동이 크기는 가상 설정이에요. 2문단 마지막 문장처럼 조건이 끝까지 True면 반복이 끝나지 않아요. 사이트는 30만 줄이 넘으면 자동으로 멈추고 안내해요."
+      },
+      {
+        "n": 2,
+        "type": "math",
+        "title": "Think: Until It Is Full",
+        "goal": "목표에 닿을 때까지 몇 번 반복해야 하는지 구하기 · 숫자만 입력해 봐",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "The tank starts empty. Each bucket adds 15 liters. How many buckets do you need to have at least 40 liters?",
+            "answers": [
+              "3"
+            ],
+            "hint": "15, 30, …처럼 한 통씩 더해 보면서 처음으로 40 이상이 되는 때를 찾아."
+          },
+          {
+            "id": "q2",
+            "prompt": "After those buckets, the tank holds 45 liters. The goal was 40 liters. How many extra liters are in the tank?",
+            "answers": [
+              "5"
+            ],
+            "hint": "넘친 양은 들어 있는 양에서 목표를 뺀 만큼이야."
+          },
+          {
+            "id": "q3",
+            "prompt": "A bigger tank needs 1,000 liters. A hose adds 125 liters each minute. How many minutes does it take to fill it?",
+            "answers": [
+              "8"
+            ],
+            "hint": "125를 몇 번 더하면 1,000이 될까? 125 × 4부터 구해 봐."
+          },
+          {
+            "id": "q4",
+            "prompt": "A plant is 1 centimeter tall. It doubles its height every week. After how many weeks is it at least 16 centimeters tall?",
+            "answers": [
+              "4"
+            ],
+            "hint": "1, 2, …처럼 두 배씩 적어 보며 주를 세어 봐."
+          },
+          {
+            "id": "q5",
+            "prompt": "Each of 24 classes fills a 40 liter tank. How many liters do they use in all?",
+            "answers": [
+              "960"
+            ],
+            "hint": "40 × 24는 4 × 24를 먼저 구하면 쉬워."
+          }
+        ],
+        "coach": "1번과 4번은 몇 번 반복할지 미리 모르고 하나씩 해 보며 찾는 문제예요. while이 하는 일과 같아요. 1번에서 40 ÷ 15를 하려고 하면 '세 번째 양동이를 붓고 나면 얼마지?'라고 물어보세요."
+      },
+      {
+        "n": 3,
+        "type": "concept",
+        "title": "Repeat While True",
+        "goal": "조건이 True인 동안 반복하기",
+        "explain": "A while loop repeats its lines as long as the rule is True. Python checks the rule before every round.",
+        "example": "n = 1\nwhile n <= 3:\n    print(n)\n    n += 1",
+        "predicts": [
+          {
+            "code": "n = 1\nwhile n < 3:\n    n += 1\nprint(n)",
+            "inputs": [],
+            "expected": "3"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "이번에는 n이 5에서 시작해. 반복 안쪽이 몇 번 실행될까? 마지막에 보이는 수를 써 봐.",
+          "code": "n = 5\nwhile n < 3:\n    n += 1\nprint(n)",
+          "inputs": [],
+          "expected": "5",
+          "hints": [
+            "처음부터 5 < 3인지 확인해 봐.",
+            "False라서 안쪽 줄은 한 번도 실행되지 않아."
+          ],
+          "solution": "5"
+        },
+        "coach": "엔트리의 '~이 될 때까지 반복하기'와는 조건이 반대예요. while은 조건이 True인 동안 반복해요. 조건을 먼저 확인하기 때문에, 처음부터 False면 한 번도 반복하지 않아요."
+      },
+      {
+        "n": 4,
+        "type": "concept",
+        "title": "Fill to the Goal",
+        "goal": "목표에 닿을 때까지 붓기 · 목표를 넘을 수도 있어",
+        "explain": "Keep adding while the water is less than the goal. The loop stops after the water reaches or passes the goal.",
+        "example": "water = 0\nwhile water < 40:\n    water += 15\nprint(water)",
+        "predicts": [
+          {
+            "code": "water = 10\nwhile water < 40:\n    water += 15\nprint(water)",
+            "inputs": [],
+            "expected": "40"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "이번에는 25L씩 부어. 40에서 딱 멈출까?",
+          "code": "water = 0\nwhile water < 40:\n    water += 25\nprint(water)",
+          "inputs": [],
+          "expected": "50",
+          "hints": [
+            "25 다음에는 얼마가 될까?",
+            "50이 되어서야 조건이 False가 돼. 40을 넘고 멈춰."
+          ],
+          "solution": "50"
+        },
+        "coach": "예제의 45는 수학 2번의 넘친 양과 이어져요. 조건을 확인하는 때는 부은 다음이라는 점을 짚어 주세요."
+      },
+      {
+        "n": 5,
+        "type": "concept",
+        "title": "Count Down",
+        "goal": "-=로 줄이면서 멈추기",
+        "explain": "fuel -= 4 takes 4 away from fuel. It is a short way to write fuel = fuel - 4.",
+        "example": "fuel = 8\nwhile fuel > 0:\n    fuel -= 4\nprint(fuel)",
+        "predicts": [
+          {
+            "code": "fuel = 12\nwhile fuel > 0:\n    fuel -= 4\nprint(fuel)",
+            "inputs": [],
+            "expected": "0"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "이번에는 4보다 클 때만 3씩 줄여. 어디서 멈출까?",
+          "code": "fuel = 10\nwhile fuel > 4:\n    fuel -= 3\nprint(fuel)",
+          "inputs": [],
+          "expected": "4",
+          "hints": [
+            "10에서 3씩 줄면서 매번 4보다 큰지 확인해.",
+            "10, 7, 4야. 4 > 4는 False라서 4에서 멈춰."
+          ],
+          "solution": "4"
+        },
+        "coach": "-=는 Unit 5의 +=와 짝이에요. 모든 답이 0 이상이 되도록 숫자를 골랐어요.",
+        "block": "[fuel] 에 (-4) 만큼 더하기"
+      },
+      {
+        "n": 6,
+        "type": "concept",
+        "title": "Stop with break",
+        "goal": "break를 만나면 반복을 바로 멈추기 · 줄마다 하나씩 써 줘",
+        "explain": "break stops a loop right away. Python jumps to the first line after the loop.",
+        "example": "for x in [3, 7, 12, 5]:\n    if x > 10:\n        break\n    print(x)",
+        "predicts": [
+          {
+            "code": "for x in [8, 15, 2]:\n    if x > 10:\n        break\n    print(x)",
+            "inputs": [],
+            "expected": "8"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "이번에는 10보다 큰 수가 없어. 무엇이 나올까?",
+          "code": "for x in [2, 4, 6]:\n    if x > 10:\n        break\n    print(x)",
+          "inputs": [],
+          "expected": "2\n4\n6",
+          "hints": [
+            "break가 실행되는 순간이 있는지 찾아봐.",
+            "break가 한 번도 실행되지 않아서 셋 다 나와."
+          ],
+          "solution": "2\n4\n6"
+        },
+        "coach": "예측에서 2까지 나온다고 했다면, 15를 만나는 순간 반복 전체가 끝나서 뒤의 2는 확인하지도 않는다는 걸 보여 주세요."
+      },
+      {
+        "n": 7,
+        "type": "concept",
+        "title": "Before or After?",
+        "goal": "break가 print보다 앞인지 뒤인지 보기",
+        "explain": "The order of lines matters. If print comes before break, the number is shown first and then the loop stops.",
+        "example": "for n in range(1, 10):\n    print(n)\n    if n == 3:\n        break",
+        "predicts": [
+          {
+            "code": "for n in range(1, 10):\n    print(n)\n    if n == 2:\n        break",
+            "inputs": [],
+            "expected": "1\n2"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "이번에는 확인이 print보다 먼저야. 무엇이 나올까?",
+          "code": "for n in range(1, 10):\n    if n == 2:\n        break\n    print(n)",
+          "inputs": [],
+          "expected": "1",
+          "hints": [
+            "n이 2일 때 print 전에 멈출까, 뒤에 멈출까?",
+            "확인이 먼저라서 2는 보여 주기 전에 멈춰. 1만 나와."
+          ],
+          "solution": "1"
+        },
+        "coach": "range(1, 10)은 9까지 갈 수 있지만 break가 먼저 끝내요. 예측과 도전의 출력이 한 줄 차이 나는 이유를 줄 순서로 설명해 보게 해 주세요."
+      },
+      {
+        "n": 8,
+        "type": "combo",
+        "title": "Double Until Big",
+        "goal": "두 배씩 커지면서 몇 번 반복했는지 세기",
+        "intro": "n은 지금 수, steps는 반복한 횟수야. 반복할 때마다 while 줄에서 조건을 다시 확인해. 비교 상자에는 True나 False를 써 줘.",
+        "code": "n = 1\nsteps = 0\nwhile n < 4:\n    n = n * 2\n    steps += 1\nprint(steps)",
+        "inputs": [],
+        "expected": "2",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "n": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "n": "1",
+              "steps": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "n": "1",
+              "steps": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "n": "2",
+              "steps": "0"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 5,
+            "vars": {
+              "n": "2",
+              "steps": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "n": "2",
+              "steps": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "n": "4",
+              "steps": "1"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 5,
+            "vars": {
+              "n": "4",
+              "steps": "2"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "n": "4",
+              "steps": "2",
+              "4 < 4": "False"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 6,
+            "vars": {
+              "n": "4",
+              "steps": "2"
+            },
+            "output": "2",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "목표를 10으로 바꿨어. 몇 번 만에 멈출까?",
+          "code": "n = 1\nsteps = 0\nwhile n < 10:\n    n = n * 2\n    steps += 1\nprint(steps)",
+          "inputs": [],
+          "expected": "4",
+          "hints": [
+            "1, 2, 4, 8, … 다음은 몇이지?",
+            "16이 되어서야 멈춰. 두 배를 네 번 했어."
+          ],
+          "solution": "4"
+        },
+        "coach": "수학 4번(두 배씩 자라는 식물)과 같은 흐름이에요. 마지막 단계에서 4 < 4가 False가 되어 반복이 끝나는 순간을 물어요."
+      },
+      {
+        "n": 9,
+        "type": "combo",
+        "title": "The Emergency Valve",
+        "goal": "while 안에서 break로 먼저 멈추기",
+        "intro": "n은 3씩 커져. 20보다 작으면 계속하지만, 9가 되면 비상 밸브(break)가 열려. 비교 상자에는 True나 False를 써 줘.",
+        "code": "n = 3\nwhile n < 20:\n    if n == 9:\n        break\n    n += 3\nprint(n)",
+        "inputs": [],
+        "expected": "9",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "n": "3"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "n": "3"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "n": "3"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 5,
+            "vars": {
+              "n": "6"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 2,
+            "vars": {
+              "n": "6"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "n": "6"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 5,
+            "vars": {
+              "n": "9"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 2,
+            "vars": {
+              "n": "9"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "n": "9",
+              "9 == 9": "True"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 4,
+            "vars": {
+              "n": "9"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 6,
+            "vars": {
+              "n": "9"
+            },
+            "output": "9",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "밸브가 10에서 열리게 바꿨어. 이번에는 어디서 멈출까?",
+          "code": "n = 3\nwhile n < 20:\n    if n == 10:\n        break\n    n += 3\nprint(n)",
+          "inputs": [],
+          "expected": "21",
+          "hints": [
+            "3씩 커지면 10을 만날 수 있을까?",
+            "3, 6, 9, …로는 10이 안 나와. 20 이상이 되는 21에서 while이 멈춰."
+          ],
+          "solution": "21"
+        },
+        "coach": "L4의 while, L6의 break, Unit 3의 if를 연결해요. break 줄 다음에 n += 3을 건너뛰고 바로 print로 가는 순간을 봐 주세요."
+      },
+      {
+        "n": 10,
+        "type": "mission",
+        "title": "Mission: Fix the Tank",
+        "goal": "빠진 기호를 고치고, while 한 줄을 직접 써 보기",
+        "parts": [
+          {
+            "id": "a",
+            "kind": "bug",
+            "title": "Missing Mark",
+            "guide": "실행하면 SyntaxError가 나. 에러가 가리키는 줄의 끝을 잘 봐.",
+            "code": "n = 1\nwhile n < 10\n    n += 3\nprint(n)",
+            "inputs": [],
+            "expected": "10",
+            "hints": [
+              "if나 for 줄 끝에는 늘 어떤 기호가 붙었지?",
+              "while n < 10 뒤에 쌍점(:)을 붙여."
+            ],
+            "solution": "n = 1\nwhile n < 10:\n    n += 3\nprint(n)"
+          },
+          {
+            "id": "b",
+            "kind": "blank",
+            "title": "Fill to 20",
+            "guide": "물을 5L씩 부어서 20L가 되면 멈추게 하려고 해. 빈칸(___) 줄에 while 한 줄을 직접 써 봐. 빈칸을 먼저 채우고 실행해.",
+            "code": "n = 5\n___\n    n += 5\nprint(n)",
+            "inputs": [],
+            "expected": "20",
+            "hints": [
+              "n이 20보다 작은 동안 계속 부어야 해.",
+              "while ___ < ___: 모양이야. 끝의 쌍점도 잊지 마."
+            ],
+            "solution": "n = 5\nwhile n < 20:\n    n += 5\nprint(n)"
+          }
+        ],
+        "celebrate": "물탱크 완성! 몇 번 부어야 할지 몰라도 while이 목표까지 반복해 주고, break가 비상 밸브가 되어 줘.",
+        "coach": "a는 실제로 SyntaxError가 나요. b는 빈칸을 그대로 두고 실행하면 IndentationError가 나요. 빈칸을 먼저 채우라고 안내했어요."
+      }
+    ]
+  },
+  {
+    "id": "unit19",
+    "number": 19,
+    "title": "Dice Scoreboard",
+    "titleKo": "주사위 기록판",
+    "subject": "Math & Data",
+    "concepts": [
+      "a ready scoreboard",
+      "counts[x] += 1",
+      "counting a list",
+      "checking with in",
+      "starting a new count"
+    ],
+    "theme": {
+      "main": "#5a2a00",
+      "accent": "#ffe08a",
+      "soft": "#7a3d10"
+    },
+    "words": {
+      "brand": [
+        "brand new means completely new",
+        "brand new로 쓰여 아주 새로운"
+      ],
+      "came": [
+        "came up means appeared, past form of come",
+        "나왔다, come의 과거형"
+      ],
+      "exist": [
+        "to be real or to be there",
+        "있다, 존재하다"
+      ],
+      "hard": [
+        "not easy",
+        "어려운"
+      ],
+      "might": [
+        "could possibly",
+        "~일지도 모른다"
+      ],
+      "overwrite": [
+        "to write over old information so it is lost",
+        "덮어쓰다"
+      ],
+      "r": [
+        "the name for the number we just rolled",
+        "방금 굴린 눈을 담는 변수"
+      ],
+      "score": [
+        "the number of points or marks you have",
+        "점수, 기록"
+      ],
+      "someone": [
+        "a person, but we do not say who",
+        "누군가"
+      ],
+      "twelve": [
+        "the number 12",
+        "열둘, 12"
+      ],
+      "yet": [
+        "up to now",
+        "아직"
+      ]
+    },
+    "levels": [
+      {
+        "n": 0,
+        "type": "warmup",
+        "title": "Warm-up: Loops and Labels",
+        "goal": "while 결과, 딕셔너리 값 바꾸기, 시드로 주사위 굴리기",
+        "items": [
+          {
+            "kind": "predict",
+            "from": "unit18",
+            "code": "n = 1\nwhile n < 10:\n    n = n * 2\nprint(n)",
+            "inputs": [],
+            "expected": "16"
+          },
+          {
+            "kind": "predict",
+            "from": "unit16",
+            "code": "speed = {\"cat\": 30}\nspeed[\"cat\"] = 35\nprint(speed[\"cat\"])",
+            "inputs": [],
+            "expected": "35"
+          },
+          {
+            "kind": "order",
+            "from": "unit8",
+            "prompt": "시드 37로 주사위를 한 번 굴려서 6이 나오게 해 봐. 세 줄 모두 왼쪽에 맞춰 줘.",
+            "lines": [
+              {
+                "text": "import random",
+                "indent": 0
+              },
+              {
+                "text": "random.seed(37)",
+                "indent": 0
+              },
+              {
+                "text": "print(random.randint(1, 6))",
+                "indent": 0
+              }
+            ],
+            "inputs": [],
+            "expected": "6"
+          }
+        ],
+        "coach": "세 번째 문제는 Unit 8에서 본 시드 37의 첫 눈 6이에요. 오늘은 여러 번 굴린 눈을 딕셔너리 기록판에 세어요."
+      },
+      {
+        "n": 1,
+        "type": "reading",
+        "title": "Read: The Dice Scoreboard",
+        "goal": "숫자별로 몇 번 나왔는지 한 기록판에 모으는 방법 찾기",
+        "paragraphs": [
+          "Your camp group plays a dice game every night. After each roll, someone writes the number on a scoreboard. On the first night, you roll 12 times. Which number came up the most? Looking at a long line of numbers is hard, so you need a better way to keep score.",
+          "You could make six boxes, one for each number on the die. But a dictionary can hold all six counts at once. The label is the number on the die, and the value is how many times it came up. Each time you roll, you add one to the box with that label.",
+          "What if a number has not come up yet? On a new scoreboard, its box might not even exist. Before you add one, you can check whether the label is there. If it is, add one. If it is not, start its count at 1. Then the scoreboard is ready for any number."
+        ],
+        "predict": {
+          "question": "What will you learn about in this story?",
+          "choices": [
+            "How to count each number on a die",
+            "How to build a scoreboard out of wood",
+            "How to sleep at camp"
+          ],
+          "answer": 0
+        },
+        "numberNotes": [
+          {
+            "number": "12",
+            "note": "첫날 밤 주사위를 굴린 횟수"
+          },
+          null,
+          {
+            "number": "1",
+            "note": "처음 나온 눈의 기록을 시작하는 수"
+          }
+        ],
+        "keySentences": [
+          "Which number came up the most?",
+          "The label is the number on the die, and the value is how many times it came up.",
+          "Before you add one, you can check whether the label is there."
+        ],
+        "keyReasons": [
+          "이 글이 풀려는 질문이야. 길게 늘어선 숫자만 봐서는 알기 어려워.",
+          "Unit 16의 이름표와 값을 주사위에 맞게 다시 정해 줘. 이름표는 눈, 값은 나온 횟수야.",
+          "아직 없는 이름표에 1을 더하면 KeyError가 나. 그래서 먼저 확인해야 해."
+        ],
+        "coach": "캠프 주사위 게임은 가상 설정이에요. 12번 굴린 기록은 미션 b에서 시드 1로 실제로 굴려 확인해요."
+      },
+      {
+        "n": 2,
+        "type": "math",
+        "title": "Think: Many Rolls",
+        "goal": "굴린 횟수와 눈별 횟수 계산하기 · 숫자만 입력해 봐",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Your group rolls a die 12 times each night for 7 nights. How many rolls is that?",
+            "answers": [
+              "84"
+            ],
+            "hint": "하루에 몇 번인지와 며칠인지를 곱해 봐. 10번과 2번으로 나눠도 돼."
+          },
+          {
+            "id": "q2",
+            "prompt": "In those 84 rolls, the 4 came up 18 times and the 6 came up 11 times. How many more times did the 4 come up?",
+            "answers": [
+              "7"
+            ],
+            "hint": "두 횟수의 차이를 구해."
+          },
+          {
+            "id": "q3",
+            "prompt": "Imagine all six numbers came up equally often in 84 rolls. How many times would each number come up?",
+            "answers": [
+              "14"
+            ],
+            "hint": "84를 여섯 묶음으로 똑같이 나눠 봐. 60과 24로 나누면 쉬워."
+          },
+          {
+            "id": "q4",
+            "prompt": "Another group rolls 600 times. If all six numbers came up equally often, how many times would the 6 come up?",
+            "answers": [
+              "100"
+            ],
+            "hint": "600을 여섯 묶음으로 나눠."
+          },
+          {
+            "id": "q5",
+            "prompt": "On the first night, the six numbers came up 3, 2, 1, 4, 1 and 1 times. What is the difference between the most and the fewest?",
+            "answers": [
+              "3"
+            ],
+            "hint": "가장 큰 수와 가장 작은 수를 찾아서 빼."
+          }
+        ],
+        "coach": "3번과 4번은 '모두 똑같이 나왔다면'이라는 가정이에요. 실제로는 Unit 8처럼 꼭 똑같이 나뉘지 않아요. 5번의 횟수는 미션 b의 실제 기록과 같아요."
+      },
+      {
+        "n": 3,
+        "type": "concept",
+        "title": "Add One to a Box",
+        "goal": "미리 만든 기록판의 한 칸에 1 더하기",
+        "explain": "Make a scoreboard with every label set to 0. Then counts[6] += 1 adds one to the box for 6.",
+        "example": "counts = {1: 0, 2: 0}\ncounts[1] += 1\nprint(counts[1])",
+        "predicts": [
+          {
+            "code": "counts = {1: 0, 6: 0}\ncounts[6] += 1\ncounts[6] += 1\nprint(counts[6])",
+            "inputs": [],
+            "expected": "2"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "6 상자에만 1을 더했어. 1 상자는 몇일까?",
+          "code": "counts = {1: 0, 6: 0}\ncounts[6] += 1\nprint(counts[1])",
+          "inputs": [],
+          "expected": "0",
+          "hints": [
+            "1을 더한 상자는 어느 이름표지?",
+            "1 상자는 건드리지 않아서 처음 값 0 그대로야."
+          ],
+          "solution": "0"
+        },
+        "coach": "Unit 16의 값 바꾸기와 Unit 5의 +=를 합친 거예요. 이름표가 숫자라서 따옴표가 없어요."
+      },
+      {
+        "n": 4,
+        "type": "concept",
+        "title": "Count a List",
+        "goal": "리스트를 돌면서 나온 눈마다 1 더하기",
+        "explain": "Loop over the rolls. Each roll r is a label, so counts[r] += 1 adds one to that number's box.",
+        "example": "counts = {1: 0, 2: 0}\nfor r in [1, 2, 1]:\n    counts[r] += 1",
+        "predicts": [
+          {
+            "code": "counts = {1: 0, 2: 0}\nfor r in [1, 2, 1]:\n    counts[r] += 1\nprint(counts[1])",
+            "inputs": [],
+            "expected": "2"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "두 상자를 더하면 몇일까? 이 수는 무엇을 뜻할까?",
+          "code": "counts = {1: 0, 2: 0}\nfor r in [1, 2, 1]:\n    counts[r] += 1\nprint(counts[1] + counts[2])",
+          "inputs": [],
+          "expected": "3",
+          "hints": [
+            "1 상자는 2, 2 상자는 몇이지?",
+            "2 + 1 = 3이야. 굴린 횟수와 같아."
+          ],
+          "solution": "3"
+        },
+        "coach": "r에 들어간 눈이 곧 이름표예요. 모든 상자를 더하면 굴린 횟수가 된다는 걸 도전에서 발견하게 해 주세요."
+      },
+      {
+        "n": 5,
+        "type": "concept",
+        "title": "Is It on the Board?",
+        "goal": "in으로 이름표가 있는지 확인하기 · True 또는 False로 써 줘",
+        "explain": "Use in to check if a label is already on the scoreboard. It checks the labels, not the counts.",
+        "example": "counts = {6: 2}\nprint(6 in counts)",
+        "predicts": [
+          {
+            "code": "counts = {6: 2}\nprint(4 in counts)",
+            "inputs": [],
+            "expected": "False"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "6 상자의 값이 0이야. 그래도 6은 기록판에 있을까?",
+          "code": "counts = {6: 0}\nprint(6 in counts)",
+          "inputs": [],
+          "expected": "True",
+          "hints": [
+            "in은 값이 아니라 이름표를 봐.",
+            "이름표 6이 있으니까 True야. 값이 0이어도 상관없어."
+          ],
+          "solution": "True"
+        },
+        "coach": "Unit 16 L6과 같아요. 값이 0인 것과 이름표가 없는 것은 다르다는 점이 L9에서 중요해요."
+      },
+      {
+        "n": 6,
+        "type": "concept",
+        "title": "A Brand-New Label",
+        "goal": "빈 기록판에 처음 나온 눈 적기",
+        "explain": "An empty scoreboard has no labels. To start a new count, use = 1 instead of += 1.",
+        "example": "counts = {}\ncounts[6] = 1\nprint(counts[6])",
+        "predicts": [
+          {
+            "code": "counts = {}\nx = 6\ncounts[x] = 1\nprint(counts[6])",
+            "inputs": [],
+            "expected": "1"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "빈 기록판에 4를 처음 적었어. 이름표는 몇 개일까?",
+          "code": "counts = {}\ncounts[4] = 1\nprint(len(counts))",
+          "inputs": [],
+          "expected": "1",
+          "hints": [
+            "처음에는 이름표가 0개였어.",
+            "4 하나가 생겼으니 1이야."
+          ],
+          "solution": "1"
+        },
+        "coach": "빈 기록판에서 counts[6] += 1을 하면 아직 없는 이름표라 KeyError가 나요. 그래서 처음에는 = 1로 시작해요."
+      },
+      {
+        "n": 7,
+        "type": "concept",
+        "title": "Add Only If It Is There",
+        "goal": "이름표가 있을 때만 1 더하기",
+        "explain": "Check with in first. If the label is there, add one. If it is not, Python skips the line inside the if.",
+        "example": "counts = {6: 1}\nif 6 in counts:\n    counts[6] += 1\nprint(counts[6])",
+        "predicts": [
+          {
+            "code": "counts = {6: 1, 4: 3}\nif 4 in counts:\n    counts[4] += 1\nprint(counts[4])",
+            "inputs": [],
+            "expected": "4"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "4는 기록판에 없어. 마지막에 이름표는 몇 개일까?",
+          "code": "counts = {6: 1}\nif 4 in counts:\n    counts[4] += 1\nprint(len(counts))",
+          "inputs": [],
+          "expected": "1",
+          "hints": [
+            "4 in counts가 True일까, False일까?",
+            "False라서 안쪽 줄을 건너뛰어. 이름표는 6 하나뿐이야."
+          ],
+          "solution": "1"
+        },
+        "coach": "L5의 in과 L3의 += 1을 if로 묶었어요. L9에서는 else로 '없으면 1로 시작'까지 이어져요."
+      },
+      {
+        "n": 8,
+        "type": "combo",
+        "title": "Count the Sixes",
+        "goal": "미리 만든 기록판으로 눈 세기",
+        "intro": "r은 이번에 나온 눈이야. counts는 기록판이라 통째로 예측하지 않아. r이 바뀔 때와 마지막 ans만 예측해 봐.",
+        "code": "counts = {1: 0, 6: 0}\nfor r in [6, 1, 6]:\n    counts[r] += 1\nans = counts[6]\nprint(ans)",
+        "inputs": [],
+        "expected": "2",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "counts": "{1: 0, 6: 0}"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "counts": "{1: 0, 6: 0}",
+              "r": "6"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "counts": "{1: 0, 6: 1}",
+              "r": "6"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "counts": "{1: 0, 6: 1}",
+              "r": "1"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "counts": "{1: 1, 6: 1}",
+              "r": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "counts": "{1: 1, 6: 1}",
+              "r": "6"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "counts": "{1: 1, 6: 2}",
+              "r": "6"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "counts": "{1: 1, 6: 2}",
+              "r": "6",
+              "ans": "2"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 5,
+            "vars": {
+              "counts": "{1: 1, 6: 2}",
+              "r": "6",
+              "ans": "2"
+            },
+            "output": "2",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "기록이 6, 6, 6, 1이면 ans는?",
+          "code": "counts = {1: 0, 6: 0}\nfor r in [6, 6, 6, 1]:\n    counts[r] += 1\nans = counts[6]\nprint(ans)",
+          "inputs": [],
+          "expected": "3",
+          "hints": [
+            "6이 몇 번 나왔는지 세어 봐.",
+            "6은 세 번이야."
+          ],
+          "solution": "3"
+        },
+        "coach": "L4의 리스트 세기와 Unit 16의 값 꺼내기를 연결해요. 기록판이 바뀌는 줄은 예측하지 않고 눈 r과 결과 ans만 물어요."
+      },
+      {
+        "n": 9,
+        "type": "combo",
+        "title": "A Brand-New Scoreboard",
+        "goal": "처음 나온 눈은 1로 시작하고, 다시 나오면 1 더하기",
+        "intro": "빈 기록판에서 시작해. x가 기록판에 있으면 1을 더하고, 없으면 1로 새로 적어. x가 바뀔 때와 ans만 예측해 봐.",
+        "code": "counts = {}\nfor x in [4, 2, 4]:\n    if x in counts:\n        counts[x] += 1\n    else:\n        counts[x] = 1\nans = counts[4]\nprint(ans)",
+        "inputs": [],
+        "expected": "2",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "counts": "{}"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "counts": "{}",
+              "x": "4"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "counts": "{}",
+              "x": "4"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 6,
+            "vars": {
+              "counts": "{4: 1}",
+              "x": "4"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "counts": "{4: 1}",
+              "x": "2"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "counts": "{4: 1}",
+              "x": "2"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 6,
+            "vars": {
+              "counts": "{4: 1, 2: 1}",
+              "x": "2"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "counts": "{4: 1, 2: 1}",
+              "x": "4"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "counts": "{4: 1, 2: 1}",
+              "x": "4"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "counts": "{4: 2, 2: 1}",
+              "x": "4"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 7,
+            "vars": {
+              "counts": "{4: 2, 2: 1}",
+              "x": "4",
+              "ans": "2"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 8,
+            "vars": {
+              "counts": "{4: 2, 2: 1}",
+              "x": "4",
+              "ans": "2"
+            },
+            "output": "2",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "기록이 4, 2, 4, 2면 2는 몇 번일까?",
+          "code": "counts = {}\nfor x in [4, 2, 4, 2]:\n    if x in counts:\n        counts[x] += 1\n    else:\n        counts[x] = 1\nans = counts[2]\nprint(ans)",
+          "inputs": [],
+          "expected": "2",
+          "hints": [
+            "2가 처음 나올 때는 1로 시작해.",
+            "두 번째 2에서 1을 더해서 2야."
+          ],
+          "solution": "2"
+        },
+        "coach": "L6의 새 이름표, L7의 있을 때만 더하기, Unit 3의 else를 연결해요. 처음 4와 2는 else로, 두 번째 4는 if로 가는 걸 보여 주세요."
+      },
+      {
+        "n": 10,
+        "type": "mission",
+        "title": "Mission: Fix the Scoreboard",
+        "goal": "덮어쓰는 버그를 고치고, 세는 한 줄을 직접 써 보기",
+        "parts": [
+          {
+            "id": "a",
+            "kind": "bug",
+            "title": "Stop Overwriting",
+            "guide": "2는 세 번 나왔는데 기록판에는 1이라고 나와. 에러는 없어. 세는 줄을 살펴봐.",
+            "code": "counts = {2: 0, 3: 0}\nfor r in [2, 3, 2, 2]:\n    counts[r] = 1\nprint(counts[2])",
+            "inputs": [],
+            "expected": "3",
+            "hints": [
+              "= 1은 '1로 정하기', += 1은 '1 더하기'야.",
+              "counts[r] = 1을 counts[r] += 1로 고쳐."
+            ],
+            "solution": "counts = {2: 0, 3: 0}\nfor r in [2, 3, 2, 2]:\n    counts[r] += 1\nprint(counts[2])"
+          },
+          {
+            "id": "b",
+            "kind": "blank",
+            "title": "Twelve Rolls",
+            "guide": "시드 1로 주사위를 12번 굴려서 기록판에 세려고 해. 빈칸(___) 줄에 눈 r의 상자에 1을 더하는 한 줄을 직접 써 봐. 4는 몇 번 나왔을까? 빈칸을 먼저 채우고 실행해.",
+            "code": "import random\nrandom.seed(1)\ncounts = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0}\nfor i in range(12):\n    r = random.randint(1, 6)\n    ___\nprint(counts[4])",
+            "inputs": [],
+            "expected": "4",
+            "hints": [
+              "나온 눈 r이 곧 이름표야. L4에서 쓴 모양을 떠올려 봐.",
+              "counts[___] += ___ 모양이야."
+            ],
+            "solution": "import random\nrandom.seed(1)\ncounts = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0}\nfor i in range(12):\n    r = random.randint(1, 6)\n    counts[r] += 1\nprint(counts[4])"
+          }
+        ],
+        "celebrate": "기록판 완성! 시드 1로 12번 굴렸더니 4가 4번으로 가장 많이 나왔어. 숫자 하나하나를 보지 않아도 기록판이 알려 줘.",
+        "coach": "a는 에러 없이 1만 나오는 버그예요. b의 시드 1 기록은 1이 3번, 2가 2번, 3이 1번, 4가 4번, 5가 1번, 6이 1번이에요. 수학 5번과 같아요. 성공한 뒤 print(counts[1])로 바꿔 다른 눈도 확인해 보게 해 주세요."
+      }
+    ]
+  },
+  {
+    "id": "unit20",
+    "number": 20,
+    "title": "Hailstone Lab",
+    "titleKo": "우박수 실험실",
+    "subject": "Math Experiment",
+    "concepts": [
+      "even or odd with %",
+      "the even rule",
+      "the odd rule",
+      "one step with if",
+      "repeat until 1"
+    ],
+    "theme": {
+      "main": "#2f2f2f",
+      "accent": "#9fe8ff",
+      "soft": "#4a4a4a"
+    },
+    "words": {
+      "arrow": [
+        "a mark that points from one thing to the next",
+        "화살표"
+      ],
+      "cloud": [
+        "a white or gray shape in the sky made of water",
+        "구름"
+      ],
+      "explorer": [
+        "a person who looks for new things to learn",
+        "탐험가"
+      ],
+      "fallen": [
+        "dropped down, a form of fall",
+        "떨어진"
+      ],
+      "guess": [
+        "an answer you give when you are not sure",
+        "추측, 짐작"
+      ],
+      "hail": [
+        "small balls of ice that fall from the sky",
+        "우박"
+      ],
+      "hailstone": [
+        "one small ball of hail",
+        "우박 한 알"
+      ],
+      "huge": [
+        "very, very big",
+        "엄청나게 큰"
+      ],
+      "ice": [
+        "frozen water",
+        "얼음"
+      ],
+      "mathematician": [
+        "a person who studies math",
+        "수학자"
+      ],
+      "n": [
+        "the name for the number we are working on",
+        "지금 다루는 수를 담는 변수"
+      ],
+      "nobody": [
+        "no person",
+        "아무도 ~ 않다"
+      ],
+      "odd": [
+        "not able to be split into two equal whole numbers, like 3 or 7",
+        "홀수의"
+      ],
+      "prove": [
+        "to show that something is always true",
+        "증명하다"
+      ],
+      "proved": [
+        "showed that something is always true",
+        "증명했다"
+      ],
+      "seven": [
+        "the number 7",
+        "일곱, 7"
+      ],
+      "solve": [
+        "to find the answer",
+        "풀다, 해결하다"
+      ],
+      "solved": [
+        "found the answer",
+        "풀린, 해결된"
+      ],
+      "until": [
+        "up to the time when",
+        "~할 때까지"
+      ],
+      "yet": [
+        "up to now",
+        "아직"
+      ]
+    },
+    "levels": [
+      {
+        "n": 0,
+        "type": "warmup",
+        "title": "Warm-up: Count, Return, Repeat",
+        "goal": "기록판 세기, 돌려받은 값, while 반복 떠올리기",
+        "items": [
+          {
+            "kind": "predict",
+            "from": "unit19",
+            "code": "counts = {4: 0}\nfor r in [4, 4]:\n    counts[r] += 1\nprint(counts[4])",
+            "inputs": [],
+            "expected": "2"
+          },
+          {
+            "kind": "predict",
+            "from": "unit11",
+            "code": "def half(n):\n    return n // 2\nprint(half(10))",
+            "inputs": [],
+            "expected": "5"
+          },
+          {
+            "kind": "order",
+            "from": "unit18",
+            "prompt": "1에서 시작해서 두 배씩 키워 8이 나오게 해 봐. 반복할 줄만 → 한 번 눌러 줘.",
+            "lines": [
+              {
+                "text": "n = 1",
+                "indent": 0
+              },
+              {
+                "text": "while n < 8:",
+                "indent": 0
+              },
+              {
+                "text": "n = n * 2",
+                "indent": 1
+              },
+              {
+                "text": "print(n)",
+                "indent": 0
+              }
+            ],
+            "inputs": [],
+            "expected": "8"
+          }
+        ],
+        "coach": "두 번째 문제의 // 2가 오늘 짝수 규칙이에요. 세 번째 문제의 while이 '1이 될 때까지'로 이어져요."
+      },
+      {
+        "n": 1,
+        "type": "reading",
+        "title": "Read: Hailstone Numbers",
+        "goal": "짝수와 홀수 규칙을 찾고, 아직 아무도 증명하지 못한 문제라는 점 알아보기",
+        "paragraphs": [
+          "Pick any whole number. If it is even, cut it in half. If it is odd, multiply it by 3 and add 1. Then repeat with the new number. Start with 6 and you get 3, 10, 5, 16, 8, 4, 2 and 1. The numbers go up and down like hail in a storm.",
+          "Numbers like these are called hailstone numbers. Mathematicians have used computers to test a huge number of starting numbers. Every one of them has fallen all the way down to 1. But nobody has proved that this happens for every number. It is still one of the great puzzles in math.",
+          "You can be a math explorer too. Python can follow the rule for you and count the steps. A while loop keeps going until the number reaches 1. Which start number takes more steps, 6 or 7? Make a guess first. Then let the computer check, and see if your guess was right."
+        ],
+        "predict": {
+          "question": "What will you learn about in this story?",
+          "choices": [
+            "How to make ice",
+            "A number puzzle that nobody has solved yet",
+            "How to draw clouds"
+          ],
+          "answer": 1
+        },
+        "numberNotes": [
+          {
+            "number": "16",
+            "note": "6에서 시작했을 때 가장 높이 올라간 수"
+          },
+          null,
+          {
+            "number": "7",
+            "note": "6과 단계 수를 비교해 볼 시작 수"
+          }
+        ],
+        "keySentences": [
+          "If it is odd, multiply it by 3 and add 1.",
+          "But nobody has proved that this happens for every number.",
+          "A while loop keeps going until the number reaches 1."
+        ],
+        "keyReasons": [
+          "짝수 규칙과 함께 이 실험의 두 규칙 중 하나야. 홀수일 때 수가 커지는 이유가 여기 있어.",
+          "컴퓨터로 아주 많이 확인했지만 모든 수에 대해서는 아직 아무도 몰라. 그래서 수학의 큰 수수께끼야.",
+          "몇 번 반복할지 모르니까 Unit 18의 while을 써. 조건은 '1보다 큰 동안'이야."
+        ],
+        "coach": "콜라츠 추측(우박수 문제)이라고 불러요. 컴퓨터로 아주 큰 수까지 확인했지만 모든 자연수에 대한 증명은 아직 없는 미해결 문제예요. 6은 8단계, 7은 16단계 만에 1이 돼요."
+      },
+      {
+        "n": 2,
+        "type": "math",
+        "title": "Think: Follow the Hailstones",
+        "goal": "규칙대로 손으로 따라가며 단계 세기 · 숫자만 입력해 봐",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Start with 6: 6, 3, 10, 5, 16, 8, 4, 2, 1. Each arrow from one number to the next is one step. How many steps does it take to reach 1?",
+            "answers": [
+              "8"
+            ],
+            "hint": "숫자 사이의 화살표를 세. 숫자 개수보다 하나 적어."
+          },
+          {
+            "id": "q2",
+            "prompt": "Start with 5. How many steps does it take to reach 1?",
+            "answers": [
+              "5"
+            ],
+            "hint": "5는 홀수라서 3배 하고 1을 더해. 그다음부터는 계속 짝수야."
+          },
+          {
+            "id": "q3",
+            "prompt": "Start with 12. How many steps does it take to reach 1?",
+            "answers": [
+              "9"
+            ],
+            "hint": "12 다음은 6이야. 6부터는 1번 문제와 같은 길이야."
+          },
+          {
+            "id": "q4",
+            "prompt": "Start with 7. The numbers go 7, 22, 11, 34, 17 and so on. What number comes right after 17?",
+            "answers": [
+              "52"
+            ],
+            "hint": "17은 짝수일까, 홀수일까?"
+          },
+          {
+            "id": "q5",
+            "prompt": "Start with 9: 9, 28, 14, 7, and then the same path as 7. What is the highest number on the way down to 1?",
+            "answers": [
+              "52"
+            ],
+            "hint": "7에서 시작한 길이 4번 문제에서 어디까지 올라갔는지 떠올려 봐."
+          }
+        ],
+        "coach": "3번은 12 → 6에서 1번의 길과 합쳐져서 8 + 1 = 9단계예요. 5번은 9가 7의 길과 합쳐지는 걸 발견하면 칭찬해 주세요."
+      },
+      {
+        "n": 3,
+        "type": "concept",
+        "title": "Even or Odd?",
+        "goal": "% 2로 짝수인지 확인하기 · True 또는 False로 써 줘",
+        "explain": "n % 2 is the remainder when you divide n by 2. If it is 0, n is even.",
+        "example": "n = 6\nprint(n % 2 == 0)",
+        "predicts": [
+          {
+            "code": "n = 7\nprint(n % 2 == 0)",
+            "inputs": [],
+            "expected": "False"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "10과 7을 2로 나눈 나머지를 함께 보여 줘. 무엇이 나올까?",
+          "code": "print(10 % 2, 7 % 2)",
+          "inputs": [],
+          "expected": "0 1",
+          "hints": [
+            "짝수를 2로 나누면 나머지가 없어.",
+            "10은 0, 7은 1이야."
+          ],
+          "solution": "0 1"
+        },
+        "coach": "Unit 1의 %와 Unit 3의 ==를 합쳐요. 나머지가 0이면 짝수, 1이면 홀수예요."
+      },
+      {
+        "n": 4,
+        "type": "concept",
+        "title": "The Even Rule",
+        "goal": "짝수는 반으로 줄이기",
+        "explain": "For an even number, n // 2 cuts it in half. Put the answer back in n to use it next.",
+        "example": "n = 6\nn = n // 2\nprint(n)",
+        "predicts": [
+          {
+            "code": "n = 16\nn = n // 2\nn = n // 2\nprint(n)",
+            "inputs": [],
+            "expected": "4"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "홀수 5를 반으로 나누면 어떻게 될까?",
+          "code": "n = 5\nprint(n // 2)",
+          "inputs": [],
+          "expected": "2",
+          "hints": [
+            "//는 나머지를 버려.",
+            "5 // 2는 2야. 그래서 홀수에는 다른 규칙이 필요해."
+          ],
+          "solution": "2"
+        },
+        "coach": "도전에서 2.5라고 했다면 //는 몫만 남긴다는 Unit 1 내용을 떠올려 주세요."
+      },
+      {
+        "n": 5,
+        "type": "concept",
+        "title": "The Odd Rule",
+        "goal": "홀수는 3배 하고 1 더하기",
+        "explain": "For an odd number, n * 3 + 1 makes it bigger. Python multiplies first, then adds.",
+        "example": "n = 3\nn = n * 3 + 1\nprint(n)",
+        "predicts": [
+          {
+            "code": "n = 5\nn = n * 3 + 1\nprint(n)",
+            "inputs": [],
+            "expected": "16"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "홀수 7에 홀수 규칙을 쓰면 짝수가 될까?",
+          "code": "n = 7\nn = n * 3 + 1\nprint(n % 2 == 0)",
+          "inputs": [],
+          "expected": "True",
+          "hints": [
+            "7 × 3 + 1부터 구해 봐.",
+            "22는 짝수라서 True야."
+          ],
+          "solution": "True"
+        },
+        "coach": "홀수 × 3은 홀수, 거기에 1을 더하면 짝수예요. 그래서 홀수 규칙 다음에는 늘 짝수 규칙이 와요."
+      },
+      {
+        "n": 6,
+        "type": "concept",
+        "title": "Only If Even",
+        "goal": "짝수일 때만 반으로 줄이기",
+        "explain": "Use if to check the remainder first. The even rule runs only when n % 2 == 0 is True.",
+        "example": "n = 10\nif n % 2 == 0:\n    n = n // 2\nprint(n)",
+        "predicts": [
+          {
+            "code": "n = 8\nif n % 2 == 0:\n    n = n // 2\nprint(n)",
+            "inputs": [],
+            "expected": "4"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "이번에는 n이 7이야. 무엇이 나올까?",
+          "code": "n = 7\nif n % 2 == 0:\n    n = n // 2\nprint(n)",
+          "inputs": [],
+          "expected": "7",
+          "hints": [
+            "7 % 2 == 0이 True일까?",
+            "False라서 안쪽 줄을 건너뛰어. 7 그대로야."
+          ],
+          "solution": "7"
+        },
+        "coach": "L3의 짝수 확인과 L4의 짝수 규칙을 if로 묶었어요. 홀수 규칙은 L9에서 else로 붙어요."
+      },
+      {
+        "n": 7,
+        "type": "concept",
+        "title": "Down to 1",
+        "goal": "1이 될 때까지 반으로 줄이기",
+        "explain": "while n > 1 keeps going until n reaches 1. Each round uses the even rule.",
+        "example": "n = 8\nwhile n > 1:\n    n = n // 2\nprint(n)",
+        "predicts": [
+          {
+            "code": "n = 16\nwhile n > 1:\n    n = n // 2\nprint(n)",
+            "inputs": [],
+            "expected": "1"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "이번에는 5보다 클 때만 반으로 줄여. 어디서 멈출까?",
+          "code": "n = 20\nwhile n > 5:\n    n = n // 2\nprint(n)",
+          "inputs": [],
+          "expected": "5",
+          "hints": [
+            "20 다음에는 10이야.",
+            "10, 5가 되면 5 > 5는 False라서 5에서 멈춰."
+          ],
+          "solution": "5"
+        },
+        "coach": "예측처럼 1까지 반복하면 마지막 수는 늘 1이에요. 그래서 미션에서는 마지막 수 대신 단계 수를 세요."
+      },
+      {
+        "n": 8,
+        "type": "combo",
+        "title": "Count the Steps",
+        "goal": "1이 될 때까지 몇 단계인지 세기",
+        "intro": "n은 지금 수, steps는 지금까지의 단계 수야. 반복할 때마다 while 줄에서 n > 1인지 다시 확인해. 비교 상자에는 True나 False를 써 줘.",
+        "code": "n = 4\nsteps = 0\nwhile n > 1:\n    n = n // 2\n    steps += 1\nprint(steps)",
+        "inputs": [],
+        "expected": "2",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "n": "4"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "n": "4",
+              "steps": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "n": "4",
+              "steps": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "n": "2",
+              "steps": "0"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 5,
+            "vars": {
+              "n": "2",
+              "steps": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "n": "2",
+              "steps": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "n": "1",
+              "steps": "1"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 5,
+            "vars": {
+              "n": "1",
+              "steps": "2"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "n": "1",
+              "steps": "2",
+              "1 > 1": "False"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 6,
+            "vars": {
+              "n": "1",
+              "steps": "2"
+            },
+            "output": "2",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "16에서 시작하면 몇 단계일까?",
+          "code": "n = 16\nsteps = 0\nwhile n > 1:\n    n = n // 2\n    steps += 1\nprint(steps)",
+          "inputs": [],
+          "expected": "4",
+          "hints": [
+            "16, 8, 4, … 다음은?",
+            "16 → 8 → 4 → 2 → 1, 화살표가 네 개야."
+          ],
+          "solution": "4"
+        },
+        "coach": "L7의 while과 Unit 18의 횟수 세기를 연결해요. 마지막에 1 > 1이 False가 되어 멈추는 순간을 물어요."
+      },
+      {
+        "n": 9,
+        "type": "combo",
+        "title": "Up and Down",
+        "goal": "짝·홀 규칙으로 두 걸음 따라가기",
+        "intro": "3에서 시작해서 규칙을 두 번 써. 홀수면 else로 가서 커지고, 짝수면 반으로 줄어. 비교 상자에는 True나 False를 써 줘.",
+        "code": "n = 3\nfor i in range(2):\n    if n % 2 == 0:\n        n = n // 2\n    else:\n        n = n * 3 + 1\nprint(n)",
+        "inputs": [],
+        "expected": "5",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "n": "3"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "n": "3",
+              "i": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "n": "3",
+              "i": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 6,
+            "vars": {
+              "n": "10",
+              "i": "0"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 2,
+            "vars": {
+              "n": "10",
+              "i": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "n": "10",
+              "i": "1",
+              "10 % 2 == 0": "True"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 4,
+            "vars": {
+              "n": "5",
+              "i": "1"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 7,
+            "vars": {
+              "n": "5",
+              "i": "1"
+            },
+            "output": "5",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "세 걸음을 가면 n은 몇이 될까?",
+          "code": "n = 3\nfor i in range(3):\n    if n % 2 == 0:\n        n = n // 2\n    else:\n        n = n * 3 + 1\nprint(n)",
+          "inputs": [],
+          "expected": "16",
+          "hints": [
+            "3 → 10 → 5 다음은?",
+            "5는 홀수라서 16이 돼."
+          ],
+          "solution": "16"
+        },
+        "coach": "L6의 if에 Unit 3의 else를 붙여 두 규칙을 합쳐요. 3이 10이 되는 순간, 10이 짝수인지 확인하는 순간, 5가 되는 순간을 물어요."
+      },
+      {
+        "n": 10,
+        "type": "mission",
+        "title": "Mission: The Hailstone Machine",
+        "goal": "같은지 묻는 기호를 고치고, while 한 줄을 써서 7의 단계 세기",
+        "parts": [
+          {
+            "id": "a",
+            "kind": "bug",
+            "title": "Ask, Do Not Set",
+            "guide": "6에서 1까지 몇 단계인지 세는 기계인데 SyntaxError가 나. 에러가 가리키는 줄을 L3의 코드와 비교해 봐.",
+            "code": "n = 6\nsteps = 0\nwhile n > 1:\n    if n % 2 = 0:\n        n = n // 2\n    else:\n        n = n * 3 + 1\n    steps += 1\nprint(steps)",
+            "inputs": [],
+            "expected": "8",
+            "hints": [
+              "= 하나는 상자에 넣는 기호야. 같은지 물을 때는 무엇을 썼지?",
+              "n % 2 = 0을 n % 2 == 0으로 고쳐."
+            ],
+            "solution": "n = 6\nsteps = 0\nwhile n > 1:\n    if n % 2 == 0:\n        n = n // 2\n    else:\n        n = n * 3 + 1\n    steps += 1\nprint(steps)"
+          },
+          {
+            "id": "b",
+            "kind": "blank",
+            "title": "Try Seven",
+            "guide": "이번에는 7에서 시작해. 빈칸(___) 줄에 '1보다 큰 동안 반복'하는 while 한 줄을 직접 써 봐. 6은 8단계였어. 7은 더 많을까, 적을까? 먼저 생각해 보고, 빈칸을 채운 뒤 실행해.",
+            "code": "n = 7\nsteps = 0\n___\n    if n % 2 == 0:\n        n = n // 2\n    else:\n        n = n * 3 + 1\n    steps += 1\nprint(steps)",
+            "inputs": [],
+            "expected": "16",
+            "hints": [
+              "n이 1이 될 때까지 계속해야 해. L7의 조건을 떠올려 봐.",
+              "while ___ > ___: 모양이야. 끝의 쌍점도 잊지 마."
+            ],
+            "solution": "n = 7\nsteps = 0\nwhile n > 1:\n    if n % 2 == 0:\n        n = n // 2\n    else:\n        n = n * 3 + 1\n    steps += 1\nprint(steps)"
+          }
+        ],
+        "celebrate": "우박수 실험 성공! 6은 8단계, 7은 16단계였어. 더 실험하고 싶으면 n = 7을 100 이하의 다른 수로 바꿔서 몇 단계인지 예측하고 돌려 봐.",
+        "coach": "a는 실제로 SyntaxError가 나요. b가 끝나면 시작 수를 바꿔 실험해 보게 해 주세요. 27은 111단계나 걸려서 아이들이 깜짝 놀라요. 큰 수를 넣어도 몇백 단계 안에 끝나지만, 시작 수는 100 이하로 안내했어요."
+      }
+    ]
   }
 ];
