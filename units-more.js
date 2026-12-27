@@ -10361,5 +10361,3159 @@ window.PL_UNITS_MORE = [
         "coach": "a는 실제로 SyntaxError가 나요. b가 끝나면 시작 수를 바꿔 실험해 보게 해 주세요. 27은 111단계나 걸려서 아이들이 깜짝 놀라요. 큰 수를 넣어도 몇백 단계 안에 끝나지만, 시작 수는 100 이하로 안내했어요."
       }
     ]
+  },
+  {
+    "id": "unit21",
+    "number": 21,
+    "title": "Deep-Sea Fishing",
+    "titleKo": "심해 낚시 대작전",
+    "subject": "Ocean & Math",
+    "concepts": [
+      "and: both rules",
+      "or: one rule is enough",
+      "a range with and",
+      "choosing with or",
+      "random catches"
+    ],
+    "theme": {
+      "main": "#0b2f4a",
+      "accent": "#6fe3d1",
+      "soft": "#164a6e"
+    },
+    "words": {
+      "bonus": [
+        "extra points you get as a prize",
+        "보너스, 추가 점수"
+      ],
+      "captain": [
+        "the leader of a ship",
+        "선장"
+      ],
+      "cast": [
+        "to throw a fishing line into water",
+        "(낚싯줄을) 던지다"
+      ],
+      "casts": [
+        "throws of a fishing line",
+        "낚싯줄 던지기(여러 번)"
+      ],
+      "catch": [
+        "to get a fish or an animal",
+        "잡다"
+      ],
+      "catches": [
+        "gets a fish or an animal",
+        "잡다"
+      ],
+      "caught": [
+        "got a fish or an animal",
+        "잡았다"
+      ],
+      "cheers": [
+        "shouts happily",
+        "환호하다"
+      ],
+      "cod": [
+        "a big fish that lives in cold seas",
+        "대구(물고기)"
+      ],
+      "crew": [
+        "the people who work on a ship",
+        "선원들"
+      ],
+      "rare": [
+        "not seen very often",
+        "드문, 희귀한"
+      ],
+      "sea": [
+        "a very big area of salt water",
+        "바다"
+      ],
+      "shark": [
+        "a big fish with sharp teeth",
+        "상어"
+      ],
+      "sharks": [
+        "big fish with sharp teeth",
+        "상어들"
+      ],
+      "tuna": [
+        "a big fast fish that lives in the sea",
+        "참치"
+      ],
+      "tunas": [
+        "big fast sea fish",
+        "참치들"
+      ],
+      "whale": [
+        "the biggest animal in the sea",
+        "고래"
+      ],
+      "whales": [
+        "the biggest animals in the sea",
+        "고래들"
+      ]
+    },
+    "levels": [
+      {
+        "n": 0,
+        "type": "warmup",
+        "title": "Warm-up: Even, Count, Fill",
+        "goal": "짝수 확인, 딕셔너리 값 더하기, while 순서 맞추기",
+        "items": [
+          {
+            "kind": "predict",
+            "from": "unit20",
+            "code": "n = 10\nprint(n % 2 == 0)",
+            "inputs": [],
+            "expected": "True"
+          },
+          {
+            "kind": "predict",
+            "from": "unit19",
+            "code": "counts = {\"red\": 0}\ncounts[\"red\"] += 1\nprint(counts[\"red\"])",
+            "inputs": [],
+            "expected": "1"
+          },
+          {
+            "kind": "order",
+            "from": "unit18",
+            "prompt": "물이 40 이상이 될 때까지 15L씩 부어서 45가 나오게 해 봐. 붓는 줄만 → 한 번 눌러 줘.",
+            "lines": [
+              {
+                "text": "water = 0",
+                "indent": 0
+              },
+              {
+                "text": "while water < 40:",
+                "indent": 0
+              },
+              {
+                "text": "water += 15",
+                "indent": 1
+              },
+              {
+                "text": "print(water)",
+                "indent": 0
+              }
+            ],
+            "inputs": [],
+            "expected": "45"
+          }
+        ],
+        "coach": "첫 문제는 True/False로 답하는 비교예요. 오늘은 비교 두 개를 and, or로 묶어요."
+      },
+      {
+        "n": 1,
+        "type": "reading",
+        "title": "Read: The Fishing Machine",
+        "goal": "두 규칙이 모두 맞아야 할 때와 하나만 맞아도 될 때를 구별하기",
+        "paragraphs": [
+          "Your crew sails out to catch fish in the deep sea. Each time you drop your line, a machine shows a number from 1 to 100. The number tells you what you caught. A number from 1 to 5 means a giant whale! Whales are very rare, so the whole crew cheers.",
+          "A number from 6 to 25 means a shark. To check for a shark, two rules must both be true. The number must be 6 or more, and it must be 25 or less. In Python, and joins two rules. The answer is True only when both rules are True.",
+          "The captain gives bonus points too. A shark or a tuna gets 10 points. Here only one rule needs to be true. The fish can be a shark, or it can be a tuna. In Python, or joins two rules too. The answer is True when at least one rule is True."
+        ],
+        "predict": {
+          "question": "What will you learn about in this story?",
+          "choices": [
+            "How to cook fish",
+            "How to check two rules at once",
+            "How to build a boat"
+          ],
+          "answer": 1
+        },
+        "numberNotes": [
+          {
+            "number": "100",
+            "note": "낚시 기계가 보여 주는 가장 큰 번호"
+          },
+          {
+            "number": "25",
+            "note": "상어 번호 구간의 마지막 수"
+          },
+          null
+        ],
+        "keySentences": [
+          "The number tells you what you caught.",
+          "The answer is True only when both rules are True.",
+          "The answer is True when at least one rule is True."
+        ],
+        "keyReasons": [
+          "번호 하나로 어떤 물고기인지 정해져. 그래서 번호의 구간을 확인해야 해.",
+          "and는 두 규칙이 모두 True일 때만 True야.",
+          "or는 두 규칙 중 하나만 True여도 True야."
+        ],
+        "coach": "낚시 기계와 번호 구간은 가상 설정이에요. and는 '둘 다', or는 '하나라도'라고 짧게 말해 주면 돼요."
+      },
+      {
+        "n": 2,
+        "type": "math",
+        "title": "Think: Counting the Catch",
+        "goal": "구간에 들어가는 수의 개수와 점수 구하기 · 숫자만 입력해 봐",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "How many numbers are there from 6 to 25? Count both 6 and 25.",
+            "answers": [
+              "20"
+            ],
+            "hint": "6, 7, 8, …처럼 세지 말고 25 - 6을 먼저 구해 봐.",
+            "wrongHints": {
+              "19": "6과 25를 둘 다 세야 해. 25 - 6에 1을 더해 봐."
+            }
+          },
+          {
+            "id": "q2",
+            "prompt": "A cod is any number from 26 to 100. How many numbers mean a cod?",
+            "answers": [
+              "75"
+            ],
+            "hint": "100 - 26을 먼저 구해 봐.",
+            "wrongHints": {
+              "74": "26과 100을 둘 다 세야 해."
+            }
+          },
+          {
+            "id": "q3",
+            "prompt": "Your crew catches 3 sharks and 2 tunas. Each one gives 10 bonus points. How many bonus points in all?",
+            "answers": [
+              "50"
+            ],
+            "hint": "모두 몇 마리인지 먼저 세어 봐.",
+            "wrongHints": {
+              "5": "5는 물고기 수야. 이 문제는 점수를 물어봐.",
+              "10": "한 마리가 10점이야. 모두 몇 마리인지 세어 봐."
+            }
+          },
+          {
+            "id": "q4",
+            "prompt": "A whale is 1 to 5, and a shark is 6 to 25. How many numbers mean a whale or a shark?",
+            "answers": [
+              "25"
+            ],
+            "hint": "고래 번호 개수와 상어 번호 개수를 더해 봐.",
+            "wrongHints": {
+              "20": "20은 상어 번호 개수야. 고래 번호 1~5도 더해."
+            }
+          },
+          {
+            "id": "q5",
+            "prompt": "You fish 100 times, and every number from 1 to 100 comes up once. How many whales do you catch?",
+            "answers": [
+              "5"
+            ],
+            "hint": "고래 번호가 몇 개인지 세어 봐.",
+            "wrongHints": {
+              "1": "고래 번호는 1부터 5까지야. 모두 몇 개지?"
+            }
+          }
+        ],
+        "coach": "1번과 2번은 양 끝을 둘 다 세는 문제예요. 19나 74를 쓰면 화면이 바로 알려 줘요."
+      },
+      {
+        "n": 3,
+        "type": "concept",
+        "title": "Both Rules: and",
+        "goal": "두 규칙이 모두 맞는지 확인하기 · True나 False로 답해",
+        "explain": "and joins two rules. The answer is True only when both rules are True.",
+        "example": "n = 10\nprint(n >= 6 and n <= 25)",
+        "predicts": [
+          {
+            "code": "n = 30\nprint(n >= 6 and n <= 25)",
+            "inputs": [],
+            "expected": "False"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "끝 번호 6은 상어일까? 무엇이 나올까?",
+          "code": "n = 6\nprint(n >= 6 and n <= 25)",
+          "inputs": [],
+          "expected": "True",
+          "hints": [
+            "6 >= 6은 True일까?",
+            "두 규칙이 모두 True라서 True야."
+          ],
+          "solution": "True"
+        },
+        "coach": "30은 앞 규칙(30 >= 6)은 True지만 뒤 규칙(30 <= 25)이 False라서 전체가 False예요. 도전은 끝 번호도 포함된다는 걸 확인해요."
+      },
+      {
+        "n": 4,
+        "type": "concept",
+        "title": "One Rule: or",
+        "goal": "두 규칙 중 하나라도 맞는지 확인하기",
+        "explain": "or joins two rules too. The answer is True when at least one rule is True.",
+        "example": "fish = \"shark\"\nprint(fish == \"shark\" or fish == \"tuna\")",
+        "predicts": [
+          {
+            "code": "fish = \"cod\"\nprint(fish == \"shark\" or fish == \"tuna\")",
+            "inputs": [],
+            "expected": "False"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "숫자로도 해 보자. 무엇이 나올까?",
+          "code": "print(3 > 5 or 2 < 4)",
+          "inputs": [],
+          "expected": "True",
+          "hints": [
+            "3 > 5와 2 < 4를 하나씩 확인해 봐.",
+            "뒤 규칙이 True라서 전체가 True야."
+          ],
+          "solution": "True"
+        },
+        "coach": "cod는 shark도 tuna도 아니라서 두 규칙이 모두 False예요. or는 둘 다 False일 때만 False예요."
+      },
+      {
+        "n": 5,
+        "type": "concept",
+        "title": "Which Fish?",
+        "goal": "and로 번호 구간 확인해서 출력하기",
+        "explain": "Put an and rule after if. The line inside runs only when both rules are True.",
+        "example": "roll = 4\nif roll >= 1 and roll <= 5:\n    print(\"whale\")",
+        "predicts": [
+          {
+            "code": "roll = 9\nif roll >= 1 and roll <= 5:\n    print(\"whale\")\nprint(\"done\")",
+            "inputs": [],
+            "expected": "done"
+          }
+        ],
+        "challenge": {
+          "kind": "write",
+          "prompt": "18번은 상어야. 두 숫자만 고쳐서 shark가 나오게 해 봐.",
+          "code": "roll = 18\nif roll >= 1 and roll <= 5:\n    print(\"shark\")",
+          "inputs": [],
+          "expected": "shark",
+          "hints": [
+            "상어 구간은 몇부터 몇까지였지? 글 2문단을 봐.",
+            "roll >= ___ and roll <= ___ 의 두 숫자를 바꿔."
+          ],
+          "solution": "roll = 18\nif roll >= 6 and roll <= 25:\n    print(\"shark\")"
+        },
+        "coach": "예측에서는 9가 고래 구간이 아니라 whale 줄을 건너뛰고 done만 나와요. 도전은 구간의 시작과 끝 숫자를 고치는 연습이에요."
+      },
+      {
+        "n": 6,
+        "type": "concept",
+        "title": "Bonus with or",
+        "goal": "or로 둘 중 하나면 보너스 주기",
+        "explain": "Put an or rule after if. The line inside runs when at least one rule is True.",
+        "example": "fish = \"tuna\"\nif fish == \"shark\" or fish == \"tuna\":\n    print(10)",
+        "predicts": [
+          {
+            "code": "fish = \"cod\"\nif fish == \"shark\" or fish == \"tuna\":\n    print(10)\nprint(\"next\")",
+            "inputs": [],
+            "expected": "next"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "아주 작거나 아주 큰 번호가 행운이야. 50번이면 무엇이 나올까?",
+          "code": "roll = 50\nif roll <= 5 or roll >= 90:\n    print(\"lucky\")\nprint(\"end\")",
+          "inputs": [],
+          "expected": "end",
+          "hints": [
+            "50 <= 5와 50 >= 90을 하나씩 확인해 봐.",
+            "둘 다 False라서 lucky 줄을 건너뛰어."
+          ],
+          "solution": "end"
+        },
+        "coach": "도전은 '5 이하이거나 90 이상'처럼 양 끝을 or로 묶는 모양이에요. and로 바꾸면 어떤 수도 True가 될 수 없다는 것도 물어볼 수 있어요."
+      },
+      {
+        "n": 7,
+        "type": "concept",
+        "title": "Cast a Random Line",
+        "goal": "랜덤 번호에 and 규칙 쓰기 · 예제 결과를 보고 예측해",
+        "explain": "random.randint(1, 100) gives a number from 1 to 100. With the same seed, you get the same number again.",
+        "example": "import random\nrandom.seed(1)\nroll = random.randint(1, 100)\nprint(roll)",
+        "predicts": [
+          {
+            "code": "import random\nrandom.seed(1)\nroll = random.randint(1, 100)\nprint(roll >= 6 and roll <= 25)",
+            "inputs": [],
+            "expected": "True"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "같은 번호로 다른 규칙을 확인해. 무엇이 나올까?",
+          "code": "import random\nrandom.seed(1)\nroll = random.randint(1, 100)\nprint(roll <= 5 or roll >= 26)",
+          "inputs": [],
+          "expected": "False",
+          "hints": [
+            "seed(1)이면 예제와 같은 18이 나와.",
+            "18은 5 이하도, 26 이상도 아니야."
+          ],
+          "solution": "False"
+        },
+        "coach": "Unit 8의 seed처럼 같은 seed면 같은 번호(18)가 나와요. 예제 결과를 보고 예측하는 레벨이에요."
+      },
+      {
+        "n": 8,
+        "type": "combo",
+        "title": "Count the Sharks",
+        "goal": "and 규칙으로 상어만 세기",
+        "intro": "번호 세 개를 차례로 확인해. 6 이상이고 25 이하일 때만 rare가 1씩 늘어.",
+        "code": "rare = 0\nfor roll in [12, 3, 20]:\n    if roll >= 6 and roll <= 25:\n        rare += 1\nprint(rare)",
+        "inputs": [],
+        "expected": "2",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "rare": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "rare": "0",
+              "roll": "12"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "rare": "0",
+              "roll": "12"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "rare": "1",
+              "roll": "12"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 2,
+            "vars": {
+              "rare": "1",
+              "roll": "3"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "rare": "1",
+              "roll": "3"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "rare": "1",
+              "roll": "20"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "rare": "1",
+              "roll": "20"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "rare": "2",
+              "roll": "20"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 5,
+            "vars": {
+              "rare": "2",
+              "roll": "20"
+            },
+            "output": "2",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "끝 번호들이 섞여 있어. rare는?",
+          "code": "rare = 0\nfor roll in [30, 6, 25]:\n    if roll >= 6 and roll <= 25:\n        rare += 1\nprint(rare)",
+          "inputs": [],
+          "expected": "2",
+          "hints": [
+            "30, 6, 25를 하나씩 확인해 봐.",
+            "6과 25는 끝 번호라서 상어야."
+          ],
+          "solution": "2"
+        },
+        "coach": "L5의 and 구간과 Unit 9의 개수 세기를 합쳤어요. 3은 고래라서 rare가 늘지 않아요."
+      },
+      {
+        "n": 9,
+        "type": "combo",
+        "title": "Bonus Points",
+        "goal": "or 규칙으로 보너스 점수 더하기",
+        "intro": "상어나 참치면 10점씩 더해. 대구는 점수가 없어.",
+        "code": "bonus = 0\nfor fish in [\"shark\", \"cod\", \"tuna\"]:\n    if fish == \"shark\" or fish == \"tuna\":\n        bonus += 10\nprint(bonus)",
+        "inputs": [],
+        "expected": "20",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "bonus": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "bonus": "0",
+              "fish": "shark"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "bonus": "0",
+              "fish": "shark"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "bonus": "10",
+              "fish": "shark"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 2,
+            "vars": {
+              "bonus": "10",
+              "fish": "cod"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "bonus": "10",
+              "fish": "cod"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "bonus": "10",
+              "fish": "tuna"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "bonus": "10",
+              "fish": "tuna"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "bonus": "20",
+              "fish": "tuna"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 5,
+            "vars": {
+              "bonus": "20",
+              "fish": "tuna"
+            },
+            "output": "20",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "이번에는 참치, 참치, 대구야. bonus는?",
+          "code": "bonus = 0\nfor fish in [\"tuna\", \"tuna\", \"cod\"]:\n    if fish == \"shark\" or fish == \"tuna\":\n        bonus += 10\nprint(bonus)",
+          "inputs": [],
+          "expected": "20",
+          "hints": [
+            "참치가 몇 마리지?",
+            "10 + 10이야."
+          ],
+          "solution": "20"
+        },
+        "coach": "L6의 or와 Unit 5의 누적을 합쳤어요. cod일 때 bonus가 그대로인 순간을 보게 해 주세요."
+      },
+      {
+        "n": 10,
+        "type": "mission",
+        "title": "Mission: Fix the Fishing Log",
+        "goal": "잘못된 구간 숫자를 고치고, 상어 구간을 직접 채우기",
+        "parts": [
+          {
+            "id": "a",
+            "kind": "bug",
+            "title": "Too Many Whales",
+            "guide": "고래(1~5)만 세려는데 3이 나와. 에러는 없어. 18도 고래로 센 것 같아. 어디가 틀렸을까?",
+            "code": "whale = 0\nfor roll in [3, 18, 50, 5]:\n    if roll >= 1 and roll <= 25:\n        whale += 1\nprint(whale)",
+            "inputs": [],
+            "expected": "2",
+            "hints": [
+              "18은 고래일까? 고래 구간의 끝 번호를 확인해 봐.",
+              "roll <= 25의 25를 고래 구간의 끝 번호로 바꿔."
+            ],
+            "solution": "whale = 0\nfor roll in [3, 18, 50, 5]:\n    if roll >= 1 and roll <= 5:\n        whale += 1\nprint(whale)"
+          },
+          {
+            "id": "b",
+            "kind": "blank",
+            "title": "100 Casts",
+            "guide": "낚시를 100번 해서 상어를 세어 봐. 빈칸(___) 두 곳에 상어 구간의 시작 번호와 끝 번호를 써. 빈칸을 먼저 채우고 실행해.",
+            "code": "import random\nrandom.seed(4)\nshark = 0\nfor i in range(100):\n    roll = random.randint(1, 100)\n    if roll >= ___ and roll <= ___:\n        shark += 1\nprint(shark)",
+            "inputs": [],
+            "expected": "20",
+            "hints": [
+              "상어 구간은 글 2문단에 있어.",
+              "roll >= 6 and roll <= ___ 모양이야."
+            ],
+            "solution": "import random\nrandom.seed(4)\nshark = 0\nfor i in range(100):\n    roll = random.randint(1, 100)\n    if roll >= 6 and roll <= 25:\n        shark += 1\nprint(shark)"
+          }
+        ],
+        "celebrate": "낚시 성공! 100번 중 상어가 20번 나왔어. 번호 100개 중 상어 번호도 20개였지?",
+        "coach": "a는 에러 없이 숫자가 틀린 버그예요. b의 정답 20은 수학 1번의 20과 같아요. 랜덤인데도 기대한 개수와 딱 맞아서 아이들이 신기해해요."
+      }
+    ]
+  },
+  {
+    "id": "unit22",
+    "number": 22,
+    "title": "Boss Crit Lab",
+    "titleKo": "보스전 치명타 공식",
+    "subject": "Games & Math",
+    "concepts": [
+      "every third turn",
+      "taking away HP",
+      "two rules with and",
+      "a critical hit",
+      "fighting until HP is 0"
+    ],
+    "theme": {
+      "main": "#3d0f14",
+      "accent": "#ff8a5c",
+      "soft": "#5c1a22"
+    },
+    "words": {
+      "attack": [
+        "to try to hurt an enemy",
+        "공격하다, 공격"
+      ],
+      "attacking": [
+        "trying to hurt an enemy",
+        "공격하는"
+      ],
+      "attacks": [
+        "tries to hurt an enemy",
+        "공격하다"
+      ],
+      "blocks": [
+        "stands in the way",
+        "막다"
+      ],
+      "boss": [
+        "the strongest enemy in a game",
+        "보스(게임의 강한 적)"
+      ],
+      "colon": [
+        "the mark : that ends an if or while line",
+        "쌍점(:)"
+      ],
+      "critical": [
+        "very strong, much bigger than usual",
+        "치명적인, 치명타의"
+      ],
+      "damage": [
+        "how much you hurt something",
+        "피해, 데미지"
+      ],
+      "defeat": [
+        "to win against someone",
+        "이기다, 물리치다"
+      ],
+      "fight": [
+        "a battle between two sides",
+        "싸움, 싸우다"
+      ],
+      "health": [
+        "how strong and well something is",
+        "체력, 건강"
+      ],
+      "hero": [
+        "the brave main person in a story",
+        "영웅, 주인공"
+      ],
+      "hp": [
+        "health points in a game",
+        "체력(HP)"
+      ],
+      "normal": [
+        "usual, not special",
+        "보통의, 평범한"
+      ],
+      "third": [
+        "number 3 in order",
+        "세 번째"
+      ],
+      "took": [
+        "needed, used (time)",
+        "(시간이) 걸렸다"
+      ]
+    },
+    "levels": [
+      {
+        "n": 0,
+        "type": "warmup",
+        "title": "Warm-up: Rules and Repeats",
+        "goal": "and 규칙, while 두 배, 반복해서 더하기",
+        "items": [
+          {
+            "kind": "predict",
+            "from": "unit21",
+            "code": "n = 30\nprint(n >= 6 and n <= 25)",
+            "inputs": [],
+            "expected": "False"
+          },
+          {
+            "kind": "predict",
+            "from": "unit18",
+            "code": "n = 1\nwhile n < 10:\n    n = n * 2\nprint(n)",
+            "inputs": [],
+            "expected": "16"
+          },
+          {
+            "kind": "order",
+            "from": "unit5",
+            "prompt": "점수 0에서 10을 두 번 더해서 20이 나오게 해 봐. 더하는 줄만 → 한 번 눌러 줘.",
+            "lines": [
+              {
+                "text": "score = 0",
+                "indent": 0
+              },
+              {
+                "text": "for i in range(2):",
+                "indent": 0
+              },
+              {
+                "text": "score += 10",
+                "indent": 1
+              },
+              {
+                "text": "print(score)",
+                "indent": 0
+              }
+            ],
+            "inputs": [],
+            "expected": "20"
+          }
+        ],
+        "coach": "두 번째 문제는 while이 언제 멈추는지 보는 문제예요. 오늘은 보스 체력이 0이 될 때까지 싸워요."
+      },
+      {
+        "n": 1,
+        "type": "reading",
+        "title": "Read: The Castle Boss",
+        "goal": "치명타가 언제 나오는지, 싸움이 언제 끝나는지 찾기",
+        "paragraphs": [
+          "A huge boss blocks the castle gate. It has 120 health points, or HP. Each turn, your hero attacks once. A normal attack takes away 10 HP. When the HP reaches 0, the boss falls and the gate opens.",
+          "Every third turn, your hero lands a critical hit. A critical hit takes away 40 HP instead of 10. Turns 3, 6, and 9 are critical turns. How can Python know? If the turn number divided by 3 leaves no remainder, it is a critical turn.",
+          "Your hero does not know how many turns the fight will take. So Python keeps attacking while the boss still has HP left. When the HP is 0, the rule hp > 0 becomes False, and the loop stops. Then Python shows how many turns it took."
+        ],
+        "predict": {
+          "question": "What will you learn about in this story?",
+          "choices": [
+            "How to beat a boss with math",
+            "How to draw a castle",
+            "How to grow a garden"
+          ],
+          "answer": 0
+        },
+        "numberNotes": [
+          {
+            "number": "120",
+            "note": "보스의 처음 체력"
+          },
+          {
+            "number": "40",
+            "note": "치명타 한 번에 줄어드는 체력"
+          },
+          null
+        ],
+        "keySentences": [
+          "A normal attack takes away 10 HP.",
+          "If the turn number divided by 3 leaves no remainder, it is a critical turn.",
+          "So Python keeps attacking while the boss still has HP left."
+        ],
+        "keyReasons": [
+          "평소 공격의 힘이야. 체력에서 10씩 빼.",
+          "3으로 나눈 나머지가 0인지 보면 치명타 턴을 찾을 수 있어. % 기호를 써.",
+          "몇 턴이 걸릴지 모를 때 while을 써. 체력이 남아 있는 동안 계속해."
+        ],
+        "coach": "보스와 체력은 가상 게임 설정이에요. 체력은 0에서 딱 멈추도록 숫자를 맞춰 두어서 음수는 나오지 않아요."
+      },
+      {
+        "n": 2,
+        "type": "math",
+        "title": "Think: How Many Turns?",
+        "goal": "치명타가 섞인 데미지와 턴 수 구하기 · 숫자만 입력해 봐",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "In turns 1, 2 and 3, the hero does 10, 10 and 40 damage. How much damage is that in all?",
+            "answers": [
+              "60"
+            ],
+            "hint": "세 수를 모두 더해 봐.",
+            "wrongHints": {
+              "30": "3번째 턴은 치명타라서 40이야."
+            }
+          },
+          {
+            "id": "q2",
+            "prompt": "The boss has 120 HP. Every 3 turns take away 60 HP. How many turns does it take to reach 0?",
+            "answers": [
+              "6"
+            ],
+            "hint": "3턴 묶음이 몇 번 필요한지 먼저 구해 봐.",
+            "wrongHints": {
+              "2": "2는 3턴 묶음의 개수야. 턴이 모두 몇 번인지 물어봐."
+            }
+          },
+          {
+            "id": "q3",
+            "prompt": "A bigger boss has 180 HP. How many 3-turn groups does it take to reach 0?",
+            "answers": [
+              "3"
+            ],
+            "hint": "한 묶음이 60이야. 60을 몇 번 더하면 180일까?"
+          },
+          {
+            "id": "q4",
+            "prompt": "Which turn is the first critical turn after turn 10?",
+            "answers": [
+              "12"
+            ],
+            "hint": "10보다 큰 수 중에서 3으로 나누어떨어지는 첫 수를 찾아 봐.",
+            "wrongHints": {
+              "11": "11을 3으로 나누면 나머지가 있어. 다음 수를 확인해 봐."
+            }
+          },
+          {
+            "id": "q5",
+            "prompt": "From turn 1 to turn 12, how many critical turns are there?",
+            "answers": [
+              "4"
+            ],
+            "hint": "3, 6, …처럼 적어 봐.",
+            "wrongHints": {
+              "3": "12도 3으로 나누어떨어져. 12번 턴도 세."
+            }
+          }
+        ],
+        "coach": "2번은 '묶음의 개수'와 '턴의 개수'를 구별하는 문제예요. 2를 쓰면 화면이 알려 줘요."
+      },
+      {
+        "n": 3,
+        "type": "concept",
+        "title": "Every Third Turn",
+        "goal": "3으로 나누어떨어지는지 확인하기 · True나 False로 답해",
+        "explain": "turn % 3 is the remainder. If it is 0, turn % 3 == 0 is True, and it is a critical turn.",
+        "example": "turn = 6\nprint(turn % 3 == 0)",
+        "predicts": [
+          {
+            "code": "turn = 7\nprint(turn % 3 == 0)",
+            "inputs": [],
+            "expected": "False"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "이번에는 == 0이 없어. 무엇이 나올까?",
+          "code": "turn = 9\nprint(turn % 3)",
+          "inputs": [],
+          "expected": "0",
+          "hints": [
+            "%는 나머지를 구해. 9를 3으로 나누면 나머지는?",
+            "비교가 없으니 True가 아니라 나머지 숫자가 나와."
+          ],
+          "solution": "0"
+        },
+        "coach": "Unit 4에서 True/False 상자에 나머지를 쓴 적이 있어요. 이 도전으로 '나머지(0)'와 '나머지가 0인가?(True)'의 차이를 짚어 주세요."
+      },
+      {
+        "n": 4,
+        "type": "concept",
+        "title": "Take Away HP",
+        "goal": "-=로 체력 줄이기",
+        "explain": "hp -= 25 takes 25 away from hp. It is a short way to write hp = hp - 25.",
+        "example": "hp = 100\nhp -= 25\nprint(hp)",
+        "predicts": [
+          {
+            "code": "hp = 50\nhp -= 10\nhp -= 40\nprint(hp)",
+            "inputs": [],
+            "expected": "0"
+          }
+        ],
+        "challenge": {
+          "kind": "write",
+          "prompt": "체력 90에서 30을 빼서 60이 나오게 기호 하나만 고쳐 봐.",
+          "code": "hp = 90\nhp += 30\nprint(hp)",
+          "inputs": [],
+          "expected": "60",
+          "hints": [
+            "체력은 줄어들어야 해.",
+            "+=를 -=로 바꿔."
+          ],
+          "solution": "hp = 90\nhp -= 30\nprint(hp)"
+        },
+        "coach": "Unit 18의 연료 줄이기와 같은 -=예요. 예측은 평소 공격 한 번과 치명타 한 번을 맞은 모습이에요."
+      },
+      {
+        "n": 5,
+        "type": "concept",
+        "title": "Two Rules Together",
+        "goal": "and와 or로 턴 규칙 묶기",
+        "explain": "You can join a remainder rule and a size rule with and or or.",
+        "example": "t = 4\nprint(t % 2 == 0 and t >= 4)",
+        "predicts": [
+          {
+            "code": "t = 2\nprint(t % 2 == 0 and t >= 4)",
+            "inputs": [],
+            "expected": "False"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "이번에는 or야. 무엇이 나올까?",
+          "code": "t = 6\nprint(t % 3 == 0 or t > 10)",
+          "inputs": [],
+          "expected": "True",
+          "hints": [
+            "앞 규칙 6 % 3 == 0은 True일까?",
+            "하나가 True라서 전체가 True야."
+          ],
+          "solution": "True"
+        },
+        "coach": "Unit 21의 and, or를 나머지 규칙과 함께 써 봐요. 2는 짝수지만 4 이상이 아니라서 False예요."
+      },
+      {
+        "n": 6,
+        "type": "concept",
+        "title": "Critical Hit!",
+        "goal": "치명타 턴에만 40 보여 주기",
+        "explain": "Put the remainder rule after if. The line inside runs only on a critical turn.",
+        "example": "turn = 3\nif turn % 3 == 0:\n    print(40)",
+        "predicts": [
+          {
+            "code": "turn = 5\nif turn % 3 == 0:\n    print(40)\nprint(10)",
+            "inputs": [],
+            "expected": "10"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "두 턴을 차례로 확인해. 무엇이 나올까?",
+          "code": "for turn in [2, 3]:\n    if turn % 3 == 0:\n        print(turn)",
+          "inputs": [],
+          "expected": "3",
+          "hints": [
+            "2와 3 중에서 3으로 나누어떨어지는 수는?",
+            "3만 나와."
+          ],
+          "solution": "3"
+        },
+        "coach": "예측에서 5는 치명타 턴이 아니라서 40을 건너뛰고 10만 나와요."
+      },
+      {
+        "n": 7,
+        "type": "concept",
+        "title": "Fight to Zero",
+        "goal": "체력이 0이 될 때까지 while로 공격하기",
+        "explain": "while hp > 0 keeps attacking as long as the boss has HP. It stops when hp becomes 0.",
+        "example": "hp = 90\nwhile hp > 0:\n    hp -= 30\nprint(hp)",
+        "predicts": [
+          {
+            "code": "hp = 50\nwhile hp > 20:\n    hp -= 10\nprint(hp)",
+            "inputs": [],
+            "expected": "20"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "한 방에 끝날까? 무엇이 나올까?",
+          "code": "hp = 40\nwhile hp > 0:\n    hp -= 40\nprint(hp)",
+          "inputs": [],
+          "expected": "0",
+          "hints": [
+            "40에서 40을 빼면?",
+            "0 > 0은 False라서 바로 멈춰."
+          ],
+          "solution": "0"
+        },
+        "coach": "90 → 60 → 30 → 0에서 멈춰요. 예측은 20에서 멈추는 걸 보는 거예요. 20 > 20이 False이기 때문이에요."
+      },
+      {
+        "n": 8,
+        "type": "combo",
+        "title": "Three Turns",
+        "goal": "치명타가 섞인 세 턴 동안 체력 따라가기",
+        "intro": "1턴, 2턴은 10씩, 3턴은 치명타 40을 빼. hp가 어떻게 줄어드는지 따라가 봐.",
+        "code": "hp = 100\nfor t in [1, 2, 3]:\n    if t % 3 == 0:\n        hp -= 40\n    else:\n        hp -= 10\nprint(hp)",
+        "inputs": [],
+        "expected": "40",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "hp": "100"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "hp": "100",
+              "t": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "hp": "100",
+              "t": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 6,
+            "vars": {
+              "hp": "90",
+              "t": "1"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 2,
+            "vars": {
+              "hp": "90",
+              "t": "2"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "hp": "90",
+              "t": "2"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 6,
+            "vars": {
+              "hp": "80",
+              "t": "2"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 2,
+            "vars": {
+              "hp": "80",
+              "t": "3"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "hp": "80",
+              "t": "3"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "hp": "40",
+              "t": "3"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 7,
+            "vars": {
+              "hp": "40",
+              "t": "3"
+            },
+            "output": "40",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "4턴까지 싸우면 hp는?",
+          "code": "hp = 100\nfor t in [1, 2, 3, 4]:\n    if t % 3 == 0:\n        hp -= 40\n    else:\n        hp -= 10\nprint(hp)",
+          "inputs": [],
+          "expected": "30",
+          "hints": [
+            "3턴까지는 40이 남아.",
+            "4턴은 평소 공격이라 10을 빼."
+          ],
+          "solution": "30"
+        },
+        "coach": "L6의 치명타 if에 Unit 3의 else를 붙였어요. 3턴에서 else가 아니라 if 안쪽으로 가는 순간을 봐 주세요."
+      },
+      {
+        "n": 9,
+        "type": "combo",
+        "title": "Count the Turns",
+        "goal": "while로 체력이 0이 될 때까지 턴 세기",
+        "intro": "hp가 0보다 큰 동안 공격하면서 turn을 1씩 늘려. 비교 상자에는 True나 False를 써 줘.",
+        "code": "hp = 60\nturn = 0\nwhile hp > 0:\n    turn += 1\n    hp -= 30\nprint(turn)",
+        "inputs": [],
+        "expected": "2",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "hp": "60"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "hp": "60",
+              "turn": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "hp": "60",
+              "turn": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "hp": "60",
+              "turn": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 5,
+            "vars": {
+              "hp": "30",
+              "turn": "1"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "hp": "30",
+              "turn": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "hp": "30",
+              "turn": "2"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 5,
+            "vars": {
+              "hp": "0",
+              "turn": "2"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "hp": "0",
+              "turn": "2",
+              "0 > 0": "False"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 6,
+            "vars": {
+              "hp": "0",
+              "turn": "2"
+            },
+            "output": "2",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "체력이 90이면 몇 턴일까?",
+          "code": "hp = 90\nturn = 0\nwhile hp > 0:\n    turn += 1\n    hp -= 30\nprint(turn)",
+          "inputs": [],
+          "expected": "3",
+          "hints": [
+            "90 → 60 → 30 → … 다음은?",
+            "30씩 세 번이면 0이야."
+          ],
+          "solution": "3"
+        },
+        "coach": "Unit 18의 while 횟수 세기와 같아요. 마지막에 0 > 0이 False가 되어 멈추는 순간을 물어요."
+      },
+      {
+        "n": 10,
+        "type": "mission",
+        "title": "Mission: Defeat the Boss",
+        "goal": "빠진 쌍점을 고치고, 치명타 if 한 줄을 직접 쓰기",
+        "parts": [
+          {
+            "id": "a",
+            "kind": "bug",
+            "title": "Missing Colon",
+            "guide": "90 체력 보스를 몇 턴에 쓰러뜨리는지 세는데 SyntaxError가 나. 에러가 가리키는 줄을 L7과 비교해 봐.",
+            "code": "hp = 90\nturns = 0\nwhile hp > 0\n    hp -= 30\n    turns += 1\nprint(turns)",
+            "inputs": [],
+            "expected": "3",
+            "hints": [
+              "while 줄 끝에는 무엇이 있어야 하지?",
+              "while hp > 0 끝에 :를 붙여."
+            ],
+            "solution": "hp = 90\nturns = 0\nwhile hp > 0:\n    hp -= 30\n    turns += 1\nprint(turns)"
+          },
+          {
+            "id": "b",
+            "kind": "blank",
+            "title": "The Critical Rule",
+            "guide": "120 체력 보스와 6턴을 싸워. 빈칸(___) 줄에 '3번째 턴마다 치명타'인지 묻는 if 한 줄을 써 봐. 빈칸 줄을 먼저 쓰고 실행해 봐.",
+            "code": "hp = 120\nfor t in range(1, 7):\n    ___\n        hp -= 40\n    else:\n        hp -= 10\nprint(hp)",
+            "inputs": [],
+            "expected": "0",
+            "hints": [
+              "치명타는 3으로 나누어떨어지는 턴이야. L3의 규칙을 떠올려 봐.",
+              "if t % ___ == ___: 모양이야. 끝의 쌍점도 잊지 마."
+            ],
+            "solution": "hp = 120\nfor t in range(1, 7):\n    if t % 3 == 0:\n        hp -= 40\n    else:\n        hp -= 10\nprint(hp)"
+          }
+        ],
+        "celebrate": "보스 처치! 120 → 110 → 100 → 60 → 50 → 40 → 0, 6턴 만에 성문이 열렸어.",
+        "coach": "a는 실제로 SyntaxError가 나요. b는 if 줄 하나를 통째로 쓰는 문제예요. 정답은 0이에요. 수학 2번의 6턴과 같아요."
+      }
+    ]
+  },
+  {
+    "id": "unit23",
+    "number": 23,
+    "title": "Clicker Growth Race",
+    "titleKo": "클리커 폭증 경주",
+    "subject": "Patterns & Math",
+    "concepts": [
+      "adding the same amount",
+      "doubling",
+      "who is ahead?",
+      "doubling to a goal",
+      "two rules in a loop"
+    ],
+    "theme": {
+      "main": "#1f3a0f",
+      "accent": "#d4ff5c",
+      "soft": "#2f5518"
+    },
+    "words": {
+      "ahead": [
+        "in front, winning",
+        "앞서서"
+      ],
+      "bank": [
+        "a place that keeps money safe",
+        "은행"
+      ],
+      "clicker": [
+        "a game where you click to get points",
+        "클리커(누를 때마다 점수가 오르는 게임)"
+      ],
+      "coin": [
+        "a small round piece of money",
+        "동전"
+      ],
+      "coins": [
+        "small round pieces of money",
+        "동전들"
+      ],
+      "comeback": [
+        "winning after being behind",
+        "역전"
+      ],
+      "finally": [
+        "at last, after a long time",
+        "마침내"
+      ],
+      "growth": [
+        "getting bigger",
+        "성장, 커짐"
+      ],
+      "lead": [
+        "first place in a race",
+        "선두, 앞섬"
+      ],
+      "taken": [
+        "got, took",
+        "차지한, 가져간"
+      ],
+      "win": [
+        "to be first in a race or game",
+        "이기다"
+      ]
+    },
+    "levels": [
+      {
+        "n": 0,
+        "type": "warmup",
+        "title": "Warm-up: Turns and Doubles",
+        "goal": "치명타 턴 확인, or 규칙, while 두 배 순서",
+        "items": [
+          {
+            "kind": "predict",
+            "from": "unit22",
+            "code": "turn = 9\nprint(turn % 3 == 0)",
+            "inputs": [],
+            "expected": "True"
+          },
+          {
+            "kind": "predict",
+            "from": "unit21",
+            "code": "fish = \"cod\"\nprint(fish == \"shark\" or fish == \"cod\")",
+            "inputs": [],
+            "expected": "True"
+          },
+          {
+            "kind": "order",
+            "from": "unit18",
+            "prompt": "1에서 시작해 두 배씩 키워서 16이 나오게 해 봐. 두 배 하는 줄만 → 한 번 눌러 줘.",
+            "lines": [
+              {
+                "text": "n = 1",
+                "indent": 0
+              },
+              {
+                "text": "while n < 16:",
+                "indent": 0
+              },
+              {
+                "text": "n = n * 2",
+                "indent": 1
+              },
+              {
+                "text": "print(n)",
+                "indent": 0
+              }
+            ],
+            "inputs": [],
+            "expected": "16"
+          }
+        ],
+        "coach": "세 번째 문제의 두 배씩 커지기가 오늘의 주인공이에요."
+      },
+      {
+        "n": 1,
+        "type": "reading",
+        "title": "Read: Two Clicker Machines",
+        "goal": "꾸준히 더하기와 두 배 되기 중 무엇이 결국 이기는지 찾기",
+        "paragraphs": [
+          "Two clicker machines are in a race. Machine A starts with 30 coins. Every turn, it adds 10 more coins. Machine B starts with only 1 coin. Every turn, its coins double. At first, Machine A is far ahead. Which machine do you think will win?",
+          "Look at the first few turns. Machine B has 2, then 4, then 8, then 16 coins. Machine A has 40, then 50, then 60, then 70 coins. Adding 10 makes the coins grow by the same amount each time. Doubling makes them grow faster and faster.",
+          "So when does Machine B pass Machine A? You could keep writing numbers by hand. Or Python can do it for you with a while loop. It keeps playing turns while b is less than a, and it counts the turns. When the loop stops, B has finally taken the lead."
+        ],
+        "predict": {
+          "question": "What will you learn about in this story?",
+          "choices": [
+            "How fast doubling grows",
+            "How to fix a machine",
+            "How to save coins in a bank"
+          ],
+          "answer": 0
+        },
+        "numberNotes": [
+          {
+            "number": "30",
+            "note": "기계 A가 처음 가진 동전"
+          },
+          {
+            "number": "16",
+            "note": "4번째 턴 뒤 기계 B의 동전"
+          },
+          null
+        ],
+        "keySentences": [
+          "At first, Machine A is far ahead.",
+          "Doubling makes them grow faster and faster.",
+          "It keeps playing turns while b is less than a, and it counts the turns."
+        ],
+        "keyReasons": [
+          "처음에는 A가 이기고 있어. 결과가 뒤집히는 게 이 이야기의 재미야.",
+          "10씩 더하기와 두 배 되기의 차이를 한 문장으로 말해.",
+          "역전이 언제 일어나는지 while로 찾는 방법이야. 미션 b에서 직접 써 봐."
+        ],
+        "coach": "클리커 기계는 가상 설정이에요. 두 배씩 커지는 것을 '폭증'이라고 불러요. 7번째 턴에 B가 128로 A의 100을 넘어요."
+      },
+      {
+        "n": 2,
+        "type": "math",
+        "title": "Think: Who Is Ahead?",
+        "goal": "더하기와 두 배 되기를 비교하기 · 숫자만 입력해 봐",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Machine B starts with 1 coin and doubles every turn. How many coins does it have after 5 turns?",
+            "answers": [
+              "32"
+            ],
+            "hint": "1, 2, 4, …처럼 다섯 번 두 배로 해 봐.",
+            "wrongHints": {
+              "10": "두 배는 2를 곱하는 거야. 2를 더하는 게 아니야.",
+              "16": "16은 4번째 턴 뒤야. 한 번 더 두 배로 해 봐."
+            }
+          },
+          {
+            "id": "q2",
+            "prompt": "Machine A starts with 30 coins and adds 10 every turn. How many coins does it have after 5 turns?",
+            "answers": [
+              "80"
+            ],
+            "hint": "30에서 시작해서 10을 다섯 번 더해 봐.",
+            "wrongHints": {
+              "50": "처음 30에서 시작해야 해."
+            }
+          },
+          {
+            "id": "q3",
+            "prompt": "After 6 turns, A has 90 coins and B has 64 coins. How many more coins does A have?",
+            "answers": [
+              "26"
+            ],
+            "hint": "큰 수에서 작은 수를 빼 봐."
+          },
+          {
+            "id": "q4",
+            "prompt": "After 7 turns, A has 100 coins and B has 128 coins. How many more coins does B have?",
+            "answers": [
+              "28"
+            ],
+            "hint": "128에서 100을 빼 봐."
+          },
+          {
+            "id": "q5",
+            "prompt": "On which turn does Machine B first have more coins than Machine A?",
+            "answers": [
+              "7"
+            ],
+            "hint": "3번과 4번 문제를 비교해 봐.",
+            "wrongHints": {
+              "6": "6번째 턴에는 B가 64, A가 90이야. 아직 A가 앞서."
+            }
+          }
+        ],
+        "coach": "1번에서 10을 쓰면 '두 배'를 '2 더하기'로 생각한 거예요. 화면이 알려 줘요."
+      },
+      {
+        "n": 3,
+        "type": "concept",
+        "title": "Add the Same Amount",
+        "goal": "+=로 꾸준히 더하기",
+        "explain": "a += 10 adds 10 to a. Do it again, and a grows by 10 again.",
+        "example": "a = 30\na += 10\nprint(a)",
+        "predicts": [
+          {
+            "code": "a = 30\na += 10\na += 10\nprint(a)",
+            "inputs": [],
+            "expected": "50"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "반복으로 세 번 더하면?",
+          "code": "a = 30\nfor i in range(3):\n    a += 10\nprint(a)",
+          "inputs": [],
+          "expected": "60",
+          "hints": [
+            "30에 10을 세 번 더해.",
+            "40, 50, 60이야."
+          ],
+          "solution": "60"
+        },
+        "coach": "Unit 5의 +=를 다시 써요. 기계 A가 하는 일이에요."
+      },
+      {
+        "n": 4,
+        "type": "concept",
+        "title": "Double It",
+        "goal": "곱하기 2로 두 배 만들기",
+        "explain": "b = b * 2 makes b twice as big. Doing it again and again makes b grow very fast.",
+        "example": "b = 2\nb = b * 2\nprint(b)",
+        "predicts": [
+          {
+            "code": "b = 1\nfor i in range(3):\n    b = b * 2\nprint(b)",
+            "inputs": [],
+            "expected": "8"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "다섯 번 두 배로 하면? 수학 1번과 비교해 봐.",
+          "code": "b = 1\nfor i in range(5):\n    b = b * 2\nprint(b)",
+          "inputs": [],
+          "expected": "32",
+          "hints": [
+            "1, 2, 4, 8, … 다음은?",
+            "다섯 번 하면 32야."
+          ],
+          "solution": "32"
+        },
+        "coach": "기계 B가 하는 일이에요. 더하기와 달리 커지는 양이 점점 커져요."
+      },
+      {
+        "n": 5,
+        "type": "concept",
+        "title": "Who Is Ahead?",
+        "goal": "두 기계의 동전 비교하기 · True나 False로 답해",
+        "explain": "Use > or < to compare the two machines. The answer is True or False.",
+        "example": "a = 60\nb = 8\nprint(b > a)",
+        "predicts": [
+          {
+            "code": "a = 100\nb = 128\nprint(b > a)",
+            "inputs": [],
+            "expected": "True"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "4번째 턴 뒤야. 무엇이 나올까?",
+          "code": "a = 70\nb = 16\nprint(b < a)",
+          "inputs": [],
+          "expected": "True",
+          "hints": [
+            "16과 70 중 어느 쪽이 클까?",
+            "B가 A보다 작으니 True야."
+          ],
+          "solution": "True"
+        },
+        "coach": "3번째 턴 뒤(A 60, B 8)와 7번째 턴 뒤(A 100, B 128)를 비교해요. 역전되면 b > a가 True가 돼요."
+      },
+      {
+        "n": 6,
+        "type": "concept",
+        "title": "Double to a Goal",
+        "goal": "목표를 넘을 때까지 두 배로 키우기",
+        "explain": "while b < 16 keeps doubling until b is 16 or more.",
+        "example": "b = 1\nwhile b < 16:\n    b = b * 2\nprint(b)",
+        "predicts": [
+          {
+            "code": "b = 1\nwhile b < 20:\n    b = b * 2\nprint(b)",
+            "inputs": [],
+            "expected": "32"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "3에서 시작하면 어디서 멈출까?",
+          "code": "b = 3\nwhile b < 20:\n    b = b * 2\nprint(b)",
+          "inputs": [],
+          "expected": "24",
+          "hints": [
+            "3, 6, 12, … 다음은?",
+            "24가 되면 24 < 20이 False라서 멈춰."
+          ],
+          "solution": "24"
+        },
+        "coach": "예측에서 20에 딱 멈추지 않고 32가 되는 걸 확인해요. Unit 18의 목표 넘기와 같아요."
+      },
+      {
+        "n": 7,
+        "type": "concept",
+        "title": "Between Two Rules",
+        "goal": "and로 두 규칙 사이의 값만 고르기",
+        "explain": "Use and to keep only the values that follow both rules.",
+        "example": "for b in [2, 4, 8, 16]:\n    if b > 5 and b < 10:\n        print(b)",
+        "predicts": [
+          {
+            "code": "for b in [4, 8, 16, 32]:\n    if b > 10 and b < 20:\n        print(b)",
+            "inputs": [],
+            "expected": "16"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "이번에는 or야. 무엇이 나올까?",
+          "code": "for b in [1, 2, 4, 8]:\n    if b < 2 or b > 5:\n        print(b)",
+          "inputs": [],
+          "expected": "1\n8",
+          "hints": [
+            "1, 2, 4, 8을 하나씩 확인해 봐.",
+            "1은 앞 규칙, 8은 뒤 규칙에 맞아."
+          ],
+          "solution": "1\n8"
+        },
+        "coach": "두 배씩 커지는 수들 중에서 and로 구간 안의 수만 골라요. L9에서는 이 and를 while에 써요."
+      },
+      {
+        "n": 8,
+        "type": "combo",
+        "title": "The Comeback",
+        "goal": "두 배가 꾸준한 더하기를 따라잡는 순간 찾기",
+        "intro": "a는 1씩, b는 두 배씩 커져. b가 a보다 작은 동안 반복해. 비교 상자에는 True나 False를 써 줘.",
+        "code": "a = 5\nb = 2\nwhile b < a:\n    a += 1\n    b = b * 2\nprint(b)",
+        "inputs": [],
+        "expected": "8",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "a": "5"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "a": "5",
+              "b": "2"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "a": "5",
+              "b": "2"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "a": "6",
+              "b": "2"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 5,
+            "vars": {
+              "a": "6",
+              "b": "4"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "a": "6",
+              "b": "4"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "a": "7",
+              "b": "4"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 5,
+            "vars": {
+              "a": "7",
+              "b": "8"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "a": "7",
+              "b": "8",
+              "8 < 7": "False"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 6,
+            "vars": {
+              "a": "7",
+              "b": "8"
+            },
+            "output": "8",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "a = 10, b = 1이면 b는 몇에서 멈출까?",
+          "code": "a = 10\nb = 1\nwhile b < a:\n    a += 1\n    b = b * 2\nprint(b)",
+          "inputs": [],
+          "expected": "16",
+          "hints": [
+            "a는 11, 12, 13, …, b는 2, 4, 8, …로 커져.",
+            "b가 16일 때 a는 14야."
+          ],
+          "solution": "16"
+        },
+        "coach": "L4의 두 배와 L6의 while을 합쳤어요. 8 < 7이 False가 되어 멈추는 순간이 역전이에요."
+      },
+      {
+        "n": 9,
+        "type": "combo",
+        "title": "Three Times a Day",
+        "goal": "and로 두 규칙을 지키며 세 배로 키우기",
+        "intro": "동전이 10보다 작고, 날짜도 2일보다 적은 동안만 반복해. 두 규칙 중 하나라도 False면 멈춰.",
+        "code": "coins = 1\ndays = 0\nwhile coins < 10 and days < 2:\n    coins = coins * 3\n    days += 1\nprint(coins)",
+        "inputs": [],
+        "expected": "9",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "coins": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "coins": "1",
+              "days": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "coins": "1",
+              "days": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "coins": "3",
+              "days": "0"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 5,
+            "vars": {
+              "coins": "3",
+              "days": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "coins": "3",
+              "days": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "coins": "9",
+              "days": "1"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 5,
+            "vars": {
+              "coins": "9",
+              "days": "2"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "coins": "9",
+              "days": "2"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 6,
+            "vars": {
+              "coins": "9",
+              "days": "2"
+            },
+            "output": "9",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "3일까지 하면 coins는?",
+          "code": "coins = 1\ndays = 0\nwhile coins < 10 and days < 3:\n    coins = coins * 3\n    days += 1\nprint(coins)",
+          "inputs": [],
+          "expected": "27",
+          "hints": [
+            "1, 3, 9, … 다음은?",
+            "9 < 10이고 2 < 3이라서 한 번 더 세 배를 해."
+          ],
+          "solution": "27"
+        },
+        "coach": "L7의 and를 while에 썼어요. 9에서 멈추는 이유가 동전이 아니라 날짜 규칙이라는 걸 짚어 주세요."
+      },
+      {
+        "n": 10,
+        "type": "mission",
+        "title": "Mission: The Growth Race",
+        "goal": "두 배 규칙을 고치고, 역전될 때까지 반복하는 while 한 줄 쓰기",
+        "parts": [
+          {
+            "id": "a",
+            "kind": "bug",
+            "title": "Not Doubling",
+            "guide": "B는 매 턴 두 배가 되어야 하는데 6턴 뒤에도 False가 나와. 에러는 없어. B의 줄을 확인해 봐.",
+            "code": "a = 20\nb = 2\nfor i in range(6):\n    a += 5\n    b += 2\nprint(b > a)",
+            "inputs": [],
+            "expected": "True",
+            "hints": [
+              "두 배는 더하기일까, 곱하기일까?",
+              "b += 2를 b = b * 2로 고쳐."
+            ],
+            "solution": "a = 20\nb = 2\nfor i in range(6):\n    a += 5\n    b = b * 2\nprint(b > a)"
+          },
+          {
+            "id": "b",
+            "kind": "blank",
+            "title": "When Does B Win?",
+            "guide": "A는 30에서 10씩, B는 1에서 두 배씩 커져. 빈칸(___) 줄에 'B가 A보다 적은 동안 반복'하는 while 한 줄을 써 봐. 빈칸 줄을 먼저 쓰고 실행해 봐.",
+            "code": "a = 30\nb = 1\nturns = 0\n___\n    a += 10\n    b = b * 2\n    turns += 1\nprint(turns)",
+            "inputs": [],
+            "expected": "7",
+            "hints": [
+              "B가 A를 넘을 때까지 계속해야 해. L8의 while을 떠올려 봐.",
+              "while ___ < ___: 모양이야. 끝의 쌍점도 잊지 마."
+            ],
+            "solution": "a = 30\nb = 1\nturns = 0\nwhile b < a:\n    a += 10\n    b = b * 2\n    turns += 1\nprint(turns)"
+          }
+        ],
+        "celebrate": "역전 성공! 7턴 만에 B가 128개로 A의 100개를 넘었어. 두 배의 힘이야.",
+        "coach": "a는 에러 없이 결과만 틀린 버그예요. b의 정답 7은 수학 5번의 답과 같아요."
+      }
+    ]
+  },
+  {
+    "id": "unit24",
+    "number": 24,
+    "title": "Coin Streak Lab",
+    "titleKo": "동전 연속 앞면 실험",
+    "subject": "Chance & Math",
+    "concepts": [
+      "heads is 1",
+      "a streak goes back to 0",
+      "keeping the best",
+      "random coin flips",
+      "counting heads"
+    ],
+    "theme": {
+      "main": "#3a2c05",
+      "accent": "#ffd75e",
+      "soft": "#574310"
+    },
+    "words": {
+      "buy": [
+        "to get something with money",
+        "사다"
+      ],
+      "candy": [
+        "a sweet food",
+        "사탕"
+      ],
+      "coin": [
+        "a small round piece of money",
+        "동전"
+      ],
+      "coins": [
+        "small round pieces of money",
+        "동전들"
+      ],
+      "colon": [
+        "the mark : that ends an if or for line",
+        "쌍점(:)"
+      ],
+      "flip": [
+        "to throw a coin so it turns over",
+        "(동전을) 던지다, 뒤집다"
+      ],
+      "flips": [
+        "throws of a coin",
+        "동전 던지기(여러 번)"
+      ],
+      "heads": [
+        "the side of a coin with a face",
+        "(동전의) 앞면"
+      ],
+      "seen": [
+        "looked at, watched",
+        "본"
+      ],
+      "surprise": [
+        "something you did not expect",
+        "놀라운 일"
+      ],
+      "tails": [
+        "the other side of a coin",
+        "(동전의) 뒷면"
+      ],
+      "things": [
+        "objects or events",
+        "것들, 일들"
+      ]
+    },
+    "levels": [
+      {
+        "n": 0,
+        "type": "warmup",
+        "title": "Warm-up: Double, Biggest, Seed",
+        "goal": "두 배 키우기, 가장 큰 값 찾기, 주사위 준비 순서",
+        "items": [
+          {
+            "kind": "predict",
+            "from": "unit23",
+            "code": "b = 1\nb = b * 2\nb = b * 2\nprint(b)",
+            "inputs": [],
+            "expected": "4"
+          },
+          {
+            "kind": "predict",
+            "from": "unit10",
+            "code": "print(max([2, 5, 3]))",
+            "inputs": [],
+            "expected": "5"
+          },
+          {
+            "kind": "order",
+            "from": "unit8",
+            "prompt": "주사위를 굴리기 전에 준비하는 줄부터 순서대로 놓아 봐. 모두 왼쪽에 맞춰 줘.",
+            "lines": [
+              {
+                "text": "import random",
+                "indent": 0
+              },
+              {
+                "text": "random.seed(1)",
+                "indent": 0
+              },
+              {
+                "text": "print(random.randint(1, 6))",
+                "indent": 0
+              }
+            ],
+            "inputs": [],
+            "expected": "2"
+          }
+        ],
+        "coach": "두 번째 문제의 max가 오늘 최고 기록을 찾을 때 다시 나와요."
+      },
+      {
+        "n": 1,
+        "type": "reading",
+        "title": "Read: Heads in a Row",
+        "goal": "연속 기록이 언제 늘고 언제 0으로 돌아가는지 찾기",
+        "paragraphs": [
+          "Flip a coin and it lands on heads or tails. In this lab, heads is 1 and tails is 0. Each flip is a surprise, but some things happen again and again. Have you ever seen heads three times in a row? That is called a streak of 3.",
+          "To count a streak, add 1 every time you get heads. But when tails comes, the streak breaks. Then the streak goes back to 0, and you start counting again from the next heads. You also keep a best score, the longest streak so far.",
+          "If you flip a coin 50 times, how long do you think the best streak will be? Many people guess 2 or 3. Let Python flip the coins for you. It can count every streak and remember the best one."
+        ],
+        "predict": {
+          "question": "What will you learn about in this story?",
+          "choices": [
+            "How to make a coin",
+            "How to count heads in a row",
+            "How to buy candy with coins"
+          ],
+          "answer": 1
+        },
+        "numberNotes": [
+          {
+            "number": "3",
+            "note": "앞면이 세 번 이어진 연속 기록"
+          },
+          null,
+          {
+            "number": "50",
+            "note": "동전을 던지는 횟수"
+          }
+        ],
+        "keySentences": [
+          "That is called a streak of 3.",
+          "Then the streak goes back to 0, and you start counting again from the next heads.",
+          "It can count every streak and remember the best one."
+        ],
+        "keyReasons": [
+          "연속 기록이 무엇인지 알려 줘.",
+          "뒷면이 나오면 연속 기록을 0으로 되돌려. 미션의 빈칸이 바로 이 줄이야.",
+          "연속 기록과 최고 기록, 두 가지를 기억해야 해."
+        ],
+        "coach": "앞면 1, 뒷면 0으로 정한 실험이에요. Unit 14 테니스 연속 성공과 같은 생각이에요."
+      },
+      {
+        "n": 2,
+        "type": "math",
+        "title": "Think: Read the Flips",
+        "goal": "동전 기록에서 앞면 수와 가장 긴 연속 찾기 · 숫자만 입력해 봐",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Look at these flips: 1, 1, 0, 1, 1, 1, 0. How many heads are there?",
+            "answers": [
+              "5"
+            ],
+            "hint": "1이 몇 개인지 세어 봐.",
+            "wrongHints": {
+              "7": "7은 던진 횟수야. 앞면(1)만 세어 봐."
+            }
+          },
+          {
+            "id": "q2",
+            "prompt": "In the same flips, what is the longest streak of heads?",
+            "answers": [
+              "3"
+            ],
+            "hint": "0 없이 이어진 1을 묶어 봐.",
+            "wrongHints": {
+              "5": "5는 앞면 전체 개수야. 0 없이 이어진 1만 세어 봐.",
+              "2": "2는 첫 번째 묶음이야. 뒤쪽 묶음도 확인해 봐."
+            }
+          },
+          {
+            "id": "q3",
+            "prompt": "In the same flips, how many tails are there?",
+            "answers": [
+              "2"
+            ],
+            "hint": "0이 몇 개인지 세어 봐."
+          },
+          {
+            "id": "q4",
+            "prompt": "You flip a coin 50 times and get 27 heads. How many tails do you get?",
+            "answers": [
+              "23"
+            ],
+            "hint": "모두 50번이야. 앞면을 빼 봐."
+          },
+          {
+            "id": "q5",
+            "prompt": "Your streak is 4. Then you get tails. What is your streak now?",
+            "answers": [
+              "0"
+            ],
+            "hint": "뒷면이 나오면 연속 기록이 어떻게 되지? 글 2문단을 봐.",
+            "wrongHints": {
+              "3": "뒷면이 나오면 1을 빼는 게 아니라 처음부터 다시 세."
+            }
+          }
+        ],
+        "coach": "2번의 3이 미션 b의 정답과 같아요. 5번에서 3을 쓰면 '하나 빼기'로 생각한 거예요."
+      },
+      {
+        "n": 3,
+        "type": "concept",
+        "title": "Is It Heads?",
+        "goal": "앞면(1)인지 확인하기 · True나 False로 답해",
+        "explain": "coin == 1 asks if the coin is heads. The answer is True or False.",
+        "example": "coin = 1\nprint(coin == 1)",
+        "predicts": [
+          {
+            "code": "coin = 0\nprint(coin == 1)",
+            "inputs": [],
+            "expected": "False"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "리스트의 1번 칸은 앞면일까?",
+          "code": "flips = [1, 0, 1]\nprint(flips[1] == 1)",
+          "inputs": [],
+          "expected": "False",
+          "hints": [
+            "리스트는 0번부터 세. 1번 칸은 무엇이지?",
+            "1번 칸은 0이야."
+          ],
+          "solution": "False"
+        },
+        "coach": "Unit 7의 리스트 번호를 다시 써요. 1번 칸은 두 번째 값이에요."
+      },
+      {
+        "n": 4,
+        "type": "concept",
+        "title": "Back to Zero",
+        "goal": "연속 기록을 0으로 되돌리기",
+        "explain": "streak += 1 adds one more heads. streak = 0 starts the count again.",
+        "example": "streak = 2\nstreak = 0\nprint(streak)",
+        "predicts": [
+          {
+            "code": "streak = 0\nstreak += 1\nstreak += 1\nprint(streak)",
+            "inputs": [],
+            "expected": "2"
+          }
+        ],
+        "challenge": {
+          "kind": "write",
+          "prompt": "앞면 두 번 뒤에 뒷면이 나왔어. 가운데 줄만 고쳐서 0이 나오게 해 봐.",
+          "code": "streak = 2\nstreak += 1\nprint(streak)",
+          "inputs": [],
+          "expected": "0",
+          "hints": [
+            "뒷면이 나오면 연속 기록은 처음부터야.",
+            "streak = 0으로 바꿔."
+          ],
+          "solution": "streak = 2\nstreak = 0\nprint(streak)"
+        },
+        "coach": "+= 1은 하나 더하기, = 0은 새로 시작하기예요. 이 차이가 오늘의 핵심이에요."
+      },
+      {
+        "n": 5,
+        "type": "concept",
+        "title": "Keep the Best",
+        "goal": "더 큰 기록이 나오면 최고 기록 바꾸기",
+        "explain": "If the new number is bigger than best, put it in best. max does the same job in one line.",
+        "example": "best = 2\nif 3 > best:\n    best = 3\nprint(best)",
+        "predicts": [
+          {
+            "code": "best = 4\nif 3 > best:\n    best = 3\nprint(best)",
+            "inputs": [],
+            "expected": "4"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "max로 해 봐. 무엇이 나올까?",
+          "code": "best = 2\nbest = max(best, 5)\nprint(best)",
+          "inputs": [],
+          "expected": "5",
+          "hints": [
+            "max는 둘 중 큰 값을 골라.",
+            "2와 5 중 큰 값이야."
+          ],
+          "solution": "5"
+        },
+        "coach": "Unit 7의 '가장 큰 값 기억하기'와 같아요. 도전의 max(best, 5)는 미션 b에서 그대로 써요."
+      },
+      {
+        "n": 6,
+        "type": "concept",
+        "title": "Flip Random Coins",
+        "goal": "seed로 같은 동전 던지기 다시 보기 · 예제 결과를 보고 예측해",
+        "explain": "random.randint(0, 1) gives 0 or 1. With the same seed, you get the same flips again.",
+        "example": "import random\nrandom.seed(1)\nfor i in range(3):\n    print(random.randint(0, 1))",
+        "predicts": [
+          {
+            "code": "import random\nrandom.seed(1)\nprint(random.randint(0, 1))",
+            "inputs": [],
+            "expected": "0"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "처음 두 번의 동전을 더하면?",
+          "code": "import random\nrandom.seed(1)\nflips = [random.randint(0, 1), random.randint(0, 1)]\nprint(sum(flips))",
+          "inputs": [],
+          "expected": "0",
+          "hints": [
+            "예제의 첫 두 결과를 봐.",
+            "0과 0을 더해."
+          ],
+          "solution": "0"
+        },
+        "coach": "Unit 8의 seed처럼 같은 seed면 같은 결과(0, 0, 1)가 나와요. 예제 결과를 보고 예측하는 레벨이에요."
+      },
+      {
+        "n": 7,
+        "type": "concept",
+        "title": "Count the Heads",
+        "goal": "앞면 수를 더해서 세기",
+        "explain": "Heads is 1 and tails is 0, so adding all the flips counts the heads.",
+        "example": "heads = 0\nfor c in [1, 0, 1]:\n    heads += c\nprint(heads)",
+        "predicts": [
+          {
+            "code": "print(sum([1, 1, 0, 1]))",
+            "inputs": [],
+            "expected": "3"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "다섯 번 던졌어. heads는?",
+          "code": "heads = 0\nfor c in [1, 1, 0, 1, 1]:\n    heads += c\nprint(heads)",
+          "inputs": [],
+          "expected": "4",
+          "hints": [
+            "0을 더해도 그대로야.",
+            "1이 네 개야."
+          ],
+          "solution": "4"
+        },
+        "coach": "앞면을 1로 정했기 때문에 더하기만 해도 앞면 수가 돼요. sum과 같은 일이에요."
+      },
+      {
+        "n": 8,
+        "type": "combo",
+        "title": "Streak Tracker",
+        "goal": "앞면이면 1 더하고 뒷면이면 0으로 되돌리기",
+        "intro": "c가 1이면 streak에 1을 더하고, 0이면 streak = 0으로 돌아가. streak이 어떻게 바뀌는지 따라가 봐.",
+        "code": "streak = 0\nfor c in [1, 0, 1]:\n    if c == 1:\n        streak += 1\n    else:\n        streak = 0\nprint(streak)",
+        "inputs": [],
+        "expected": "1",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "streak": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "streak": "0",
+              "c": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "streak": "0",
+              "c": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "streak": "1",
+              "c": "1"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 2,
+            "vars": {
+              "streak": "1",
+              "c": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "streak": "1",
+              "c": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 6,
+            "vars": {
+              "streak": "0",
+              "c": "0"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 2,
+            "vars": {
+              "streak": "0",
+              "c": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "streak": "0",
+              "c": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "streak": "1",
+              "c": "1"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 7,
+            "vars": {
+              "streak": "1",
+              "c": "1"
+            },
+            "output": "1",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "이번에는 1, 1, 0, 1, 1이야. 마지막 streak은?",
+          "code": "streak = 0\nfor c in [1, 1, 0, 1, 1]:\n    if c == 1:\n        streak += 1\n    else:\n        streak = 0\nprint(streak)",
+          "inputs": [],
+          "expected": "2",
+          "hints": [
+            "0에서 한 번 0으로 돌아가.",
+            "그 뒤로 1이 두 번 나와."
+          ],
+          "solution": "2"
+        },
+        "coach": "L4의 두 가지 줄(+= 1과 = 0)을 if/else로 나눠 썼어요. 뒷면에서 0으로 떨어지는 순간을 물어요."
+      },
+      {
+        "n": 9,
+        "type": "combo",
+        "title": "Best So Far",
+        "goal": "더 긴 기록이 나올 때만 최고 기록 바꾸기",
+        "intro": "streak이 best보다 클 때만 best를 바꿔. best가 언제 바뀌는지 따라가 봐.",
+        "code": "best = 1\nfor streak in [2, 1, 3]:\n    if streak > best:\n        best = streak\nprint(best)",
+        "inputs": [],
+        "expected": "3",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "best": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "best": "1",
+              "streak": "2"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "best": "1",
+              "streak": "2"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "best": "2",
+              "streak": "2"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 2,
+            "vars": {
+              "best": "2",
+              "streak": "1"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "best": "2",
+              "streak": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "best": "2",
+              "streak": "3"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "best": "2",
+              "streak": "3"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "best": "3",
+              "streak": "3"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 5,
+            "vars": {
+              "best": "3",
+              "streak": "3"
+            },
+            "output": "3",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "기록이 3, 5, 4로 나왔어. best는?",
+          "code": "best = 1\nfor streak in [3, 5, 4]:\n    if streak > best:\n        best = streak\nprint(best)",
+          "inputs": [],
+          "expected": "5",
+          "hints": [
+            "4는 5보다 크지 않아.",
+            "가장 큰 기록이 남아."
+          ],
+          "solution": "5"
+        },
+        "coach": "L5의 최고 기록 갱신을 반복했어요. 1이 나왔을 때 best가 그대로인 순간을 봐 주세요."
+      },
+      {
+        "n": 10,
+        "type": "mission",
+        "title": "Mission: The Coin Lab",
+        "goal": "빠진 쌍점을 고치고, 연속 기록을 0으로 되돌리는 한 줄 쓰기",
+        "parts": [
+          {
+            "id": "a",
+            "kind": "bug",
+            "title": "Missing Colon",
+            "guide": "연속 앞면을 세는데 SyntaxError가 나. 에러가 가리키는 줄을 L8과 비교해 봐.",
+            "code": "streak = 0\nfor c in [1, 1, 0, 1]:\n    if c == 1\n        streak += 1\n    else:\n        streak = 0\nprint(streak)",
+            "inputs": [],
+            "expected": "1",
+            "hints": [
+              "if 줄 끝에는 무엇이 있어야 하지?",
+              "if c == 1 끝에 :를 붙여."
+            ],
+            "solution": "streak = 0\nfor c in [1, 1, 0, 1]:\n    if c == 1:\n        streak += 1\n    else:\n        streak = 0\nprint(streak)"
+          },
+          {
+            "id": "b",
+            "kind": "blank",
+            "title": "Reset the Streak",
+            "guide": "일곱 번 던진 기록에서 최고 연속 앞면을 찾아. 빈칸(___) 줄에 뒷면일 때 연속 기록을 되돌리는 한 줄을 써 봐. 빈칸 줄을 먼저 쓰고 실행해 봐.",
+            "code": "streak = 0\nbest = 0\nfor c in [1, 1, 0, 1, 1, 1, 0]:\n    if c == 1:\n        streak += 1\n        best = max(best, streak)\n    else:\n        ___\nprint(best)",
+            "inputs": [],
+            "expected": "3",
+            "hints": [
+              "뒷면이 나오면 연속 기록이 어떻게 돼야 하지? L4를 떠올려 봐.",
+              "streak = ___ 모양이야."
+            ],
+            "solution": "streak = 0\nbest = 0\nfor c in [1, 1, 0, 1, 1, 1, 0]:\n    if c == 1:\n        streak += 1\n        best = max(best, streak)\n    else:\n        streak = 0\nprint(best)"
+          }
+        ],
+        "celebrate": "실험 성공! 1, 1, 0, 1, 1, 1, 0에서 최고 연속 앞면은 3이야. 수학 2번의 답과 같지?",
+        "coach": "a는 실제로 SyntaxError가 나요. b는 짧은 한 줄(streak = 0)만 쓰면 돼요. 빈칸을 비우면 최고 기록이 3이 아니게 나와요."
+      }
+    ]
+  },
+  {
+    "id": "unit25",
+    "number": 25,
+    "title": "Two-Dice Race",
+    "titleKo": "주사위 2개 필승법",
+    "subject": "Chance & Math",
+    "concepts": [
+      "adding two dice",
+      "every pair of dice",
+      "three rules with or",
+      "rolling two dice",
+      "comparing counts"
+    ],
+    "theme": {
+      "main": "#2a1446",
+      "accent": "#c9a2ff",
+      "soft": "#3f2166"
+    },
+    "words": {
+      "bet": [
+        "to guess which one will happen",
+        "내기하다, 걸다"
+      ],
+      "possible": [
+        "able to happen",
+        "가능한"
+      ],
+      "tally": [
+        "to count by keeping marks",
+        "세어 기록하다"
+      ],
+      "versus": [
+        "against",
+        "대(對), ~와 맞서는"
+      ],
+      "wins": [
+        "is the best, comes first",
+        "이기다"
+      ]
+    },
+    "levels": [
+      {
+        "n": 0,
+        "type": "warmup",
+        "title": "Warm-up: Best, Count, Grid",
+        "goal": "최고 기록, 딕셔너리 개수, 격자 순서",
+        "items": [
+          {
+            "kind": "predict",
+            "from": "unit24",
+            "code": "best = 3\nbest = max(best, 2)\nprint(best)",
+            "inputs": [],
+            "expected": "3"
+          },
+          {
+            "kind": "predict",
+            "from": "unit19",
+            "code": "counts = {1: 0, 2: 0}\ncounts[2] += 1\nprint(counts)",
+            "inputs": [],
+            "expected": "{1: 0, 2: 1}"
+          },
+          {
+            "kind": "order",
+            "from": "unit17",
+            "prompt": "줄마다 칸을 하나씩 보여 주게 놓아 봐. 안쪽으로 들어갈수록 → 를 더 눌러 줘.",
+            "lines": [
+              {
+                "text": "grid = [[1, 2], [3, 4]]",
+                "indent": 0
+              },
+              {
+                "text": "for row in grid:",
+                "indent": 0
+              },
+              {
+                "text": "for x in row:",
+                "indent": 1
+              },
+              {
+                "text": "print(x)",
+                "indent": 2
+              }
+            ],
+            "inputs": [],
+            "expected": "1\n2\n3\n4"
+          }
+        ],
+        "coach": "세 번째 문제의 반복 안 반복으로 오늘 주사위 두 개의 모든 짝을 만들어요."
+      },
+      {
+        "n": 1,
+        "type": "reading",
+        "title": "Read: Which Total Wins?",
+        "goal": "주사위 두 개의 합 중 7이 가장 자주 나오는 이유 찾기",
+        "paragraphs": [
+          "Roll two dice and add the numbers. The smallest total is 2, and the biggest is 12. So there are 11 possible totals. If you had to bet on one total, which would you pick? Many people think every total is just as likely.",
+          "Let's count the ways. A total of 2 happens only one way: 1 and 1. But a total of 7 can happen six ways: 1 and 6, 2 and 5, 3 and 4, 4 and 3, 5 and 2, and 6 and 1. Seven has the most ways of all.",
+          "Counting ways is one way to check. Another way is to test it. Python can roll two dice 600 times, add them, and count how often each total shows up. If seven really has the most ways, it should show up the most."
+        ],
+        "predict": {
+          "question": "What will you learn about in this story?",
+          "choices": [
+            "Why some dice totals come up more",
+            "How to make dice",
+            "How to play cards"
+          ],
+          "answer": 0
+        },
+        "numberNotes": [
+          {
+            "number": "11",
+            "note": "두 주사위 합으로 나올 수 있는 값의 개수"
+          },
+          {
+            "number": "7",
+            "note": "만드는 방법이 가장 많은 합"
+          },
+          {
+            "number": "600",
+            "note": "실험에서 주사위 두 개를 던지는 횟수"
+          }
+        ],
+        "keySentences": [
+          "Many people think every total is just as likely.",
+          "Seven has the most ways of all.",
+          "If seven really has the most ways, it should show up the most."
+        ],
+        "keyReasons": [
+          "많은 사람이 하는 착각이야. 오늘 실험으로 확인해.",
+          "합 7을 만드는 방법이 6가지로 가장 많아.",
+          "방법 수로 예상한 것을 실험으로 확인하는 거야. 미션에서 직접 해 봐."
+        ],
+        "coach": "3과 4, 4와 3은 다른 방법으로 세요. 주사위 두 개를 다른 색이라고 생각하면 이해가 쉬워요."
+      },
+      {
+        "n": 2,
+        "type": "math",
+        "title": "Think: Count the Ways",
+        "goal": "두 주사위로 합을 만드는 방법 세기 · 숫자만 입력해 봐",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "How many ways can two dice make a total of 2?",
+            "answers": [
+              "1"
+            ],
+            "hint": "두 주사위가 모두 몇이어야 할까?"
+          },
+          {
+            "id": "q2",
+            "prompt": "How many ways can two dice make a total of 7?",
+            "answers": [
+              "6"
+            ],
+            "hint": "글 2문단에 나온 방법을 세어 봐.",
+            "wrongHints": {
+              "3": "3과 4, 4와 3처럼 순서가 다르면 다른 방법으로 세."
+            }
+          },
+          {
+            "id": "q3",
+            "prompt": "A total of 7 has how many times as many ways as a total of 2?",
+            "answers": [
+              "6"
+            ],
+            "hint": "7의 방법 수를 2의 방법 수로 나눠 봐."
+          },
+          {
+            "id": "q4",
+            "prompt": "Each die has 6 sides. How many pairs can two dice make?",
+            "answers": [
+              "36"
+            ],
+            "hint": "첫 주사위 6가지마다 둘째 주사위가 6가지야.",
+            "wrongHints": {
+              "12": "6 + 6이 아니라 6 × 6이야."
+            }
+          },
+          {
+            "id": "q5",
+            "prompt": "How many ways can two dice make a total of 12?",
+            "answers": [
+              "1"
+            ],
+            "hint": "두 주사위가 모두 몇이어야 할까?"
+          }
+        ],
+        "coach": "4번에서 12를 쓰면 더하기로 생각한 거예요. 화면이 6 × 6이라고 알려 줘요."
+      },
+      {
+        "n": 3,
+        "type": "concept",
+        "title": "Add Two Dice",
+        "goal": "두 주사위 눈을 더하기",
+        "explain": "Add the two numbers to get the total.",
+        "example": "d1 = 3\nd2 = 4\nprint(d1 + d2)",
+        "predicts": [
+          {
+            "code": "d1 = 6\nd2 = 6\nprint(d1 + d2)",
+            "inputs": [],
+            "expected": "12"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "이 합은 7일까? True나 False로 답해.",
+          "code": "d1 = 1\nd2 = 1\nprint(d1 + d2 == 7)",
+          "inputs": [],
+          "expected": "False",
+          "hints": [
+            "먼저 1 + 1을 구해 봐.",
+            "2는 7이 아니라서 False야."
+          ],
+          "solution": "False"
+        },
+        "coach": "가장 큰 합 12와 가장 작은 합 2를 확인해요."
+      },
+      {
+        "n": 4,
+        "type": "concept",
+        "title": "Every Pair",
+        "goal": "반복 안 반복으로 모든 짝의 합 보기",
+        "explain": "The outside loop picks the first die, and the inside loop picks the second die.",
+        "example": "for d1 in [1, 2]:\n    for d2 in [1, 2]:\n        print(d1 + d2)",
+        "predicts": [
+          {
+            "code": "for d1 in [1, 2]:\n    for d2 in [5, 6]:\n        print(d1 + d2)",
+            "inputs": [],
+            "expected": "6\n7\n7\n8"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "합이 7인지 하나씩 물어봐. 무엇이 나올까?",
+          "code": "for d1 in [3, 4]:\n    for d2 in [3, 4]:\n        print(d1 + d2 == 7)",
+          "inputs": [],
+          "expected": "False\nTrue\nTrue\nFalse",
+          "hints": [
+            "3+3, 3+4, 4+3, 4+4 순서야.",
+            "7인 것은 가운데 두 개야."
+          ],
+          "solution": "False\nTrue\nTrue\nFalse"
+        },
+        "coach": "Unit 13과 Unit 17의 반복 안 반복이에요. 예제에서 합 3이 두 번 나오는 게 '3과 4, 4와 3'을 따로 세는 이유예요."
+      },
+      {
+        "n": 5,
+        "type": "concept",
+        "title": "Three Rules with or",
+        "goal": "or를 두 번 써서 세 가지 중 하나인지 확인하기",
+        "explain": "You can use or more than once. The answer is True if any rule is True.",
+        "example": "s = 7\nprint(s == 6 or s == 7 or s == 8)",
+        "predicts": [
+          {
+            "code": "s = 2\nprint(s == 6 or s == 7 or s == 8)",
+            "inputs": [],
+            "expected": "False"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "양 끝의 합일까? 무엇이 나올까?",
+          "code": "s = 12\nprint(s == 2 or s == 12)",
+          "inputs": [],
+          "expected": "True",
+          "hints": [
+            "12 == 12는 True일까?",
+            "하나가 True라서 True야."
+          ],
+          "solution": "True"
+        },
+        "coach": "Unit 21의 or를 세 개로 늘렸어요. 6, 7, 8은 자주 나오는 가운데 합이에요."
+      },
+      {
+        "n": 6,
+        "type": "concept",
+        "title": "Roll Two Dice",
+        "goal": "seed로 주사위 두 개 굴리기 · 예제 결과를 보고 예측해",
+        "explain": "Call random.randint(1, 6) two times to roll two dice, then add them.",
+        "example": "import random\nrandom.seed(1)\nprint(random.randint(1, 6) + random.randint(1, 6))",
+        "predicts": [
+          {
+            "code": "import random\nrandom.seed(1)\nprint(random.randint(1, 6))",
+            "inputs": [],
+            "expected": "2"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "첫 주사위에 둘째 주사위를 더하면 7일까?",
+          "code": "import random\nrandom.seed(1)\nd1 = random.randint(1, 6)\nprint(d1 + random.randint(1, 6) == 7)",
+          "inputs": [],
+          "expected": "True",
+          "hints": [
+            "seed(1)이면 예제와 같은 합이 나와.",
+            "예제의 합이 7이었지?"
+          ],
+          "solution": "True"
+        },
+        "coach": "seed(1)이면 첫 주사위는 2, 둘째는 5예요. 예측은 첫 주사위만 굴리는 거예요."
+      },
+      {
+        "n": 7,
+        "type": "concept",
+        "title": "Compare the Counts",
+        "goal": "딕셔너리에 센 개수를 비교하기",
+        "explain": "Keep a count for each total in a dictionary. Then compare the counts.",
+        "example": "counts = {2: 0, 7: 0}\ncounts[7] += 1\nprint(counts[7] > counts[2])",
+        "predicts": [
+          {
+            "code": "counts = {2: 0, 7: 0}\ncounts[2] += 1\nprint(counts)",
+            "inputs": [],
+            "expected": "{2: 1, 7: 0}"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "7이 2보다 몇 번 더 나왔을까?",
+          "code": "counts = {2: 1, 7: 3}\nprint(counts[7] - counts[2])",
+          "inputs": [],
+          "expected": "2",
+          "hints": [
+            "7은 3번, 2는 1번이야.",
+            "3 - 1이야."
+          ],
+          "solution": "2"
+        },
+        "coach": "Unit 19의 딕셔너리 개수 세기예요. 숫자를 이름표로 쓸 수 있어요."
+      },
+      {
+        "n": 8,
+        "type": "combo",
+        "title": "Count the Sevens",
+        "goal": "짝마다 합이 7인지 세기",
+        "intro": "pair는 주사위 두 개의 짝이야. pair[0] + pair[1]이 7이면 sevens가 1 늘어.",
+        "code": "sevens = 0\nfor pair in [[1, 6], [2, 3], [4, 3]]:\n    if pair[0] + pair[1] == 7:\n        sevens += 1\nprint(sevens)",
+        "inputs": [],
+        "expected": "2",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "sevens": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "sevens": "0",
+              "pair": "[1, 6]"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "sevens": "0",
+              "pair": "[1, 6]"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "sevens": "1",
+              "pair": "[1, 6]"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 2,
+            "vars": {
+              "sevens": "1",
+              "pair": "[2, 3]"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "sevens": "1",
+              "pair": "[2, 3]"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "sevens": "1",
+              "pair": "[4, 3]"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "sevens": "1",
+              "pair": "[4, 3]"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "sevens": "2",
+              "pair": "[4, 3]"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 5,
+            "vars": {
+              "sevens": "2",
+              "pair": "[4, 3]"
+            },
+            "output": "2",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "새 짝 세 개야. sevens는?",
+          "code": "sevens = 0\nfor pair in [[3, 4], [5, 2], [6, 6]]:\n    if pair[0] + pair[1] == 7:\n        sevens += 1\nprint(sevens)",
+          "inputs": [],
+          "expected": "2",
+          "hints": [
+            "3+4, 5+2, 6+6을 구해 봐.",
+            "7인 짝이 두 개야."
+          ],
+          "solution": "2"
+        },
+        "coach": "Unit 17의 [ ][ ] 꺼내기와 Unit 9의 개수 세기를 합쳤어요. 2+3은 7이 아니라서 그대로인 순간을 봐 주세요."
+      },
+      {
+        "n": 9,
+        "type": "combo",
+        "title": "Tally the Totals",
+        "goal": "딕셔너리로 합마다 개수 세기",
+        "intro": "s가 나올 때마다 counts[s]가 1씩 늘어. 마지막에 7의 개수를 ans에 담아.",
+        "code": "counts = {6: 0, 7: 0}\nfor s in [7, 6, 7]:\n    counts[s] += 1\nans = counts[7]\nprint(ans)",
+        "inputs": [],
+        "expected": "2",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "counts": "{6: 0, 7: 0}"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "counts": "{6: 0, 7: 0}",
+              "s": "7"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "counts": "{6: 0, 7: 1}",
+              "s": "7"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "counts": "{6: 0, 7: 1}",
+              "s": "6"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "counts": "{6: 1, 7: 1}",
+              "s": "6"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "counts": "{6: 1, 7: 1}",
+              "s": "7"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "counts": "{6: 1, 7: 2}",
+              "s": "7"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "counts": "{6: 1, 7: 2}",
+              "s": "7",
+              "ans": "2"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 5,
+            "vars": {
+              "counts": "{6: 1, 7: 2}",
+              "s": "7",
+              "ans": "2"
+            },
+            "output": "2",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "이번에는 7, 7, 6, 7이야. ans는?",
+          "code": "counts = {6: 0, 7: 0}\nfor s in [7, 7, 6, 7]:\n    counts[s] += 1\nans = counts[7]\nprint(ans)",
+          "inputs": [],
+          "expected": "3",
+          "hints": [
+            "7이 몇 번 나왔지?",
+            "7이 세 번이야."
+          ],
+          "solution": "3"
+        },
+        "coach": "Unit 19의 딕셔너리 세기와 같아요. 딕셔너리가 바뀌는 줄은 화면에서 지켜보기만 하고, s와 ans를 예측해요."
+      },
+      {
+        "n": 10,
+        "type": "mission",
+        "title": "Mission: The 600-Roll Test",
+        "goal": "주사위 굴리는 줄을 고치고, 둘째 주사위를 직접 채우기",
+        "parts": [
+          {
+            "id": "a",
+            "kind": "bug",
+            "title": "One Big Die",
+            "guide": "주사위 두 개의 합을 600번 굴려 7을 세려는데 51이 나와. 에러는 없어. 주사위를 굴리는 줄을 확인해 봐.",
+            "code": "import random\nrandom.seed(1)\nsevens = 0\nfor i in range(600):\n    s = random.randint(2, 12)\n    if s == 7:\n        sevens += 1\nprint(sevens)",
+            "inputs": [],
+            "expected": "93",
+            "hints": [
+              "randint(2, 12)는 주사위 두 개를 더한 것과 같을까?",
+              "s = random.randint(1, 6) + ___ 모양으로 고쳐."
+            ],
+            "solution": "import random\nrandom.seed(1)\nsevens = 0\nfor i in range(600):\n    s = random.randint(1, 6) + random.randint(1, 6)\n    if s == 7:\n        sevens += 1\nprint(sevens)"
+          },
+          {
+            "id": "b",
+            "kind": "blank",
+            "title": "Two Versus Seven",
+            "guide": "합 2와 합 7이 각각 몇 번 나오는지 세어 봐. 빈칸(___)에 둘째 주사위를 굴리는 코드를 써. 같은 줄 앞부분을 보고 따라 써도 돼. 빈칸을 먼저 채우고 실행해.",
+            "code": "import random\nrandom.seed(1)\ncounts = {2: 0, 7: 0}\nfor i in range(600):\n    s = random.randint(1, 6) + ___\n    if s in counts:\n        counts[s] += 1\nprint(counts[7], counts[2])",
+            "inputs": [],
+            "expected": "93 14",
+            "hints": [
+              "둘째 주사위도 첫째와 똑같이 굴려.",
+              "random.randint(1, ___)를 하나 더 써."
+            ],
+            "solution": "import random\nrandom.seed(1)\ncounts = {2: 0, 7: 0}\nfor i in range(600):\n    s = random.randint(1, 6) + random.randint(1, 6)\n    if s in counts:\n        counts[s] += 1\nprint(counts[7], counts[2])"
+          }
+        ],
+        "celebrate": "실험 성공! 600번 중 7은 93번, 2는 14번 나왔어. 방법 수는 6배인데, 실험에서도 7이 훨씬 많이 나왔지?",
+        "coach": "a의 randint(2, 12)는 모든 합이 똑같이 잘 나오는 가짜 주사위예요. 그래서 7이 51번밖에 안 나와요. b의 93과 14는 랜덤이라 정확히 6배는 아니지만 차이가 크다는 게 핵심이에요."
+      }
+    ]
   }
 ];
