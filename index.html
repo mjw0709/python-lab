@@ -1614,6 +1614,8 @@
       let plTimer = null;
       let plSending = false;
       let plSendingSince = 0;
+      let plSeq = 0;          // 바뀔 때마다 1씩 늘어남: 보내는 동안 또 바뀌면 "보냈음"으로 지우지 않으려고
+      let plDirtySince = 0;   // 안 보낸 변경이 처음 생긴 때
 
       function plWhere() {
         const m = String(window.location.hash || '').match(/^#([A-Za-z0-9_]+)-(\d+)$/);
@@ -1665,6 +1667,14 @@
       }
       function plSchedule(ms) {
         plWrite(PL_DIRTY_KEY, true);
+        plSeq++;
+        if (!plDirtySince) plDirtySince = Date.now();
+        // 계속 무언가를 눌러도 30초 넘게 미루지 않음 (예전엔 누를 때마다 다시 기다려서 한참 안 보내질 수 있었음)
+        if (Date.now() - plDirtySince > 30000) ms = Math.min(ms, 500);
+        if (plTimer) clearTimeout(plTimer);
+        plTimer = setTimeout(plSend, ms);
+      }
+      function plRetryLater(ms) {
         if (plTimer) clearTimeout(plTimer);
         plTimer = setTimeout(plSend, ms);
       }
@@ -1676,32 +1686,39 @@
         return JSON.stringify({ device: plDevice, label: label, sentAt: Date.now(), store: store, retry: retryQueue, log: plLogArr, activity: plAct });
       }
       function plSend(useBeacon) {
-        plTimer = null;
+        if (plTimer) { clearTimeout(plTimer); plTimer = null; }
         if (!plRead(PL_DIRTY_KEY, false) || !plHasData()) return;
         if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
+        const seq = plSeq;
         const body = plPayload();
         if (useBeacon === true && navigator.sendBeacon) {
-          try { if (navigator.sendBeacon(PL_SYNC_URL, new Blob([body], { type: 'application/json' }))) plWrite(PL_DIRTY_KEY, false); } catch (e) { /* ignore */ }
+          // 창을 닫거나 숨길 때: 보내 두기만 하고 "안 보냄" 표시는 남겨 둠 (실제로 도착했는지 알 수 없어서, 다음에 다시 보냄)
+          try { navigator.sendBeacon(PL_SYNC_URL, new Blob([body], { type: 'application/json' })); } catch (e) { /* ignore */ }
           return;
         }
         // 전송이 응답 없이 멈춰 있으면(20초 넘게) 멈춘 것으로 보고 새로 보냄
-        if (plSending && Date.now() - plSendingSince < 20000) { plSchedule(3000); return; }
+        if (plSending && Date.now() - plSendingSince < 20000) { plRetryLater(3000); return; }
         plSending = true;
         plSendingSince = Date.now();
         const myTurn = plSendingSince;
         let ctrl = null;
         try { ctrl = new AbortController(); } catch (e) { ctrl = null; }
         const killer = setTimeout(function () { try { if (ctrl) ctrl.abort(); } catch (e) {} }, 15000);
-        const opts = { method: 'POST', headers: { 'content-type': 'application/json' }, body: body, keepalive: body.length < 60000 };
+        // keepalive는 쓰지 않음: 크롬은 keepalive 요청 합계를 64KB로 막아서, 기록이 커지면 전송이 실패할 수 있음
+        const opts = { method: 'POST', headers: { 'content-type': 'application/json' }, body: body };
         if (ctrl) opts.signal = ctrl.signal;
         fetch(PL_SYNC_URL, opts)
-          .then(function (res) { if (res.ok) plWrite(PL_DIRTY_KEY, false); else plSchedule(30000); })
-          .catch(function () { plSchedule(30000); })
+          .then(function (res) {
+            if (!res.ok) { plRetryLater(30000); return; }
+            if (plSeq === seq) { plWrite(PL_DIRTY_KEY, false); plDirtySince = 0; }
+            else plRetryLater(3000);   // 보내는 동안 또 바뀜: 바뀐 것도 곧 보냄
+          })
+          .catch(function () { plRetryLater(30000); })
           .then(function () { clearTimeout(killer); if (plSendingSince === myTurn) plSending = false; });
       }
       window.addEventListener('online', function () { plSchedule(1500); });
       window.addEventListener('pagehide', function () { if (plRead(PL_DIRTY_KEY, false)) plSend(true); });
-      setInterval(function () { if (plRead(PL_DIRTY_KEY, false) && !plTimer) plSend(); }, 120000);
+      setInterval(function () { if (plRead(PL_DIRTY_KEY, false) && !plSending) plSend(); }, 30000);
       document.addEventListener('visibilitychange', function () {
         if (document.visibilityState === 'hidden' && plRead(PL_DIRTY_KEY, false)) plSend(true);
       });
@@ -3570,7 +3587,12 @@
             } else {
               lp.mathAttempts[q.id] = (lp.mathAttempts[q.id] || 0) + 1;
               plLog('mathWrong', { q: q.id, answer: String(rawVal).slice(0, 40) });
-              const msg = lp.mathAttempts[q.id] === 1
+              // 자주 나오는 오답이면 그 오답에 맞는 안내 (예: 쌍의 합을 묻는데 쌍의 개수를 씀)
+              const wh = q.wrongHints && typeof q.wrongHints === 'object' ? q.wrongHints : {};
+              let whMsg = '';
+              Object.keys(wh).forEach(function (k) { if (!whMsg && normalizeMath(k) === normVal) whMsg = wh[k]; });
+              const msg = whMsg ? ('🔎 ' + whMsg)
+                : lp.mathAttempts[q.id] === 1
                 ? ('💡 ' + (q.hint || '다시 생각해 봐.'))
                 : '📖 Level 1 글을 다시 읽어 봐';
               fb.innerHTML = '<div class="feedback warn">' + esc(msg) + '</div>';
@@ -4279,6 +4301,7 @@
                   return;
                 }
                 let allMatch = true;
+                let boolMiss = false;
                 changedKeys.forEach(function (k) {
                   const pKey = stepIdx + '_' + k;
                   const inp = document.getElementById('cvar_' + pKey);
@@ -4286,11 +4309,16 @@
                   lp.comboVarPreds[pKey] = typed;
                   if (!sameBoxValue(typed, curVars[k])) {
                     allMatch = false;
+                    // 비교하는 상자(답이 True/False)에 숫자 같은 걸 썼을 때
+                    const isBool = /^(True|False)$/.test(String(curVars[k]).trim());
+                    if (isBool && !/^(true|false)$/i.test(typed)) boolMiss = true;
                   }
                 });
                 lp._lastComboFb = allMatch
                   ? { ok: true, msg: '정확해! 예측과 딱 맞았어!' }
-                  : { ok: false, msg: '어디가 달랐는지 찾아봐' };
+                  : { ok: false, msg: boolMiss
+                      ? '이 상자는 질문이야. 계산한 값이 아니라 맞으면 True, 틀리면 False로 답해.'
+                      : '어디가 달랐는지 찾아봐' };
                 if (!allMatch && unit) {
                   recordWrongPrediction(unit, level.n, level.code || '', level.inputs || [], level.expected || '');
                 }
