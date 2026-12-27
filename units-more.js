@@ -13515,5 +13515,6182 @@ window.PL_UNITS_MORE = [
         "coach": "a의 randint(2, 12)는 모든 합이 똑같이 잘 나오는 가짜 주사위예요. 그래서 7이 51번밖에 안 나와요. b의 93과 14는 랜덤이라 정확히 6배는 아니지만 차이가 크다는 게 핵심이에요."
       }
     ]
+  },
+  {
+    "id": "unit26",
+    "number": 26,
+    "title": "Grid Walker",
+    "titleKo": "로봇 청소기 경로",
+    "subject": "Robots & Maps",
+    "concepts": [
+      "starting square",
+      "moving right: c += 1",
+      "moving down: r += 1",
+      "a string of commands",
+      "stopping at the edge"
+    ],
+    "theme": {
+      "main": "#14324a",
+      "accent": "#8fd3ff",
+      "soft": "#1f4866"
+    },
+    "words": {
+      "bread": [
+        "a food made from flour and baked",
+        "빵"
+      ],
+      "clean": [
+        "to make something not dirty",
+        "청소하다, 깨끗한"
+      ],
+      "cleaner": [
+        "a machine that cleans",
+        "청소기"
+      ],
+      "cleans": [
+        "makes something not dirty",
+        "청소하다"
+      ],
+      "collector": [
+        "someone who gathers things",
+        "모으는 사람(것)"
+      ],
+      "command": [
+        "an order that tells what to do",
+        "명령"
+      ],
+      "commands": [
+        "orders that tell what to do",
+        "명령들"
+      ],
+      "drive": [
+        "to move along like a car",
+        "(차처럼) 움직이다, 달리다"
+      ],
+      "edge": [
+        "the end or side of something",
+        "가장자리, 끝"
+      ],
+      "floor": [
+        "the part of a room you walk on",
+        "바닥"
+      ],
+      "paint": [
+        "to put color on something",
+        "칠하다"
+      ],
+      "rd": [
+        "the commands right and down",
+        "오른쪽·아래 명령(RD)"
+      ],
+      "robot": [
+        "a machine that can move and do jobs",
+        "로봇"
+      ],
+      "robot's": [
+        "belonging to the robot",
+        "로봇의"
+      ],
+      "wall": [
+        "the side of a room",
+        "벽"
+      ]
+    },
+    "levels": [
+      {
+        "n": 0,
+        "type": "warmup",
+        "title": "Warm-up: Squares and Rules",
+        "goal": "격자 칸 읽기, and 규칙, for 순서",
+        "items": [
+          {
+            "kind": "predict",
+            "from": "unit17",
+            "code": "grid = [[3, 9], [7, 2]]\nprint(grid[1][0])",
+            "inputs": [],
+            "expected": "7"
+          },
+          {
+            "kind": "predict",
+            "from": "unit21",
+            "code": "n = 12\nprint(n >= 6 and n <= 25)",
+            "inputs": [],
+            "expected": "True"
+          },
+          {
+            "kind": "order",
+            "from": "unit4",
+            "prompt": "1부터 3까지 보여 주게 놓아 봐. 보여 주는 줄만 → 한 번 눌러 줘.",
+            "lines": [
+              {
+                "text": "for i in range(1, 4):",
+                "indent": 0
+              },
+              {
+                "text": "print(i)",
+                "indent": 1
+              }
+            ],
+            "inputs": [],
+            "expected": "1\n2\n3"
+          }
+        ],
+        "coach": "첫 문제처럼 줄 번호를 먼저, 칸 번호를 나중에 써요. 오늘은 그 번호를 바꿔 가며 로봇을 움직여요."
+      },
+      {
+        "n": 1,
+        "type": "reading",
+        "title": "Read: The Robot Cleaner",
+        "goal": "로봇이 R과 D 명령에 따라 줄 번호와 칸 번호 중 무엇을 바꾸는지 찾기",
+        "paragraphs": [
+          "A small robot cleans a room that is drawn as a grid. It always starts in the top left square. That square is row 0, column 0. Some squares have coins on the floor, and the robot picks them up as it moves.",
+          "The robot only knows two commands. R means move one square to the right, so the column number grows by 1. D means move one square down, so the row number grows by 1. A list of commands like RD tells the robot where to go.",
+          "The robot must not drive into the wall. The room has only a few columns, so the robot checks the column number before it moves right. If the next square is outside the room, it stays where it is."
+        ],
+        "predict": {
+          "question": "What will you learn about in this story?",
+          "choices": [
+            "How a robot follows moving commands",
+            "How to bake bread",
+            "How to paint a wall"
+          ],
+          "answer": 0
+        },
+        "numberNotes": [
+          {
+            "number": "0",
+            "note": "로봇이 출발하는 줄 번호와 칸 번호"
+          },
+          {
+            "number": "1",
+            "note": "명령 하나에 바뀌는 번호의 크기"
+          },
+          null
+        ],
+        "keySentences": [
+          "It always starts in the top left square.",
+          "R means move one square to the right, so the column number grows by 1.",
+          "The robot must not drive into the wall."
+        ],
+        "keyReasons": [
+          "출발 칸은 늘 (0번 줄, 0번 칸)이야.",
+          "R은 칸 번호 c를, D는 줄 번호 r을 1씩 키워.",
+          "방을 벗어나지 않게 번호를 먼저 확인해야 해."
+        ],
+        "coach": "로봇 청소기는 가상 설정이에요. 오른쪽과 아래로만 움직여서 번호가 늘 0 이상이에요."
+      },
+      {
+        "n": 2,
+        "type": "math",
+        "title": "Think: Where Is the Robot?",
+        "goal": "명령을 따라 줄 번호와 칸 번호 구하기 · 숫자만 입력해 봐",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "The robot starts at row 0, column 0. It follows R, R, D. What is its column number now?",
+            "answers": [
+              "2"
+            ],
+            "hint": "R만 칸 번호를 바꿔. R이 몇 번이지?",
+            "wrongHints": {
+              "3": "D는 칸 번호가 아니라 줄 번호를 바꿔. R만 세어 봐."
+            }
+          },
+          {
+            "id": "q2",
+            "prompt": "After R, R, D, what is its row number?",
+            "answers": [
+              "1"
+            ],
+            "hint": "D만 줄 번호를 바꿔.",
+            "wrongHints": {
+              "2": "줄(r)은 아래(D)로 갈 때만 커져. R은 칸(c)이야."
+            }
+          },
+          {
+            "id": "q3",
+            "prompt": "A row has 3 squares: columns 0, 1 and 2. The robot starts at column 0. How many times can it move right?",
+            "answers": [
+              "2"
+            ],
+            "hint": "0번에서 2번까지 가려면 몇 칸 움직여야 할까?",
+            "wrongHints": {
+              "3": "0번 칸에서 출발하니까 2번만 움직이면 끝이야."
+            }
+          },
+          {
+            "id": "q4",
+            "prompt": "The coins on the robot's path are 4, 6 and 5. How many coins does it pick up?",
+            "answers": [
+              "15"
+            ],
+            "hint": "세 수를 더해 봐."
+          },
+          {
+            "id": "q5",
+            "prompt": "A room has 3 rows and 4 columns. How many squares does it have?",
+            "answers": [
+              "12"
+            ],
+            "hint": "줄 수와 칸 수를 곱해 봐.",
+            "wrongHints": {
+              "7": "더하는 게 아니라 3 × 4야."
+            }
+          }
+        ],
+        "coach": "1번과 2번은 R과 D가 각각 어떤 번호를 바꾸는지 구별하는 문제예요."
+      },
+      {
+        "n": 3,
+        "type": "concept",
+        "title": "The Start Square",
+        "goal": "r과 c로 칸 하나 꺼내기",
+        "explain": "r is the row number and c is the column number. grid[r][c] is the square where the robot is.",
+        "example": "grid = [[5, 2], [3, 8]]\nr = 0\nc = 0\nprint(grid[r][c])",
+        "predicts": [
+          {
+            "code": "grid = [[5, 2], [3, 8]]\nr = 1\nc = 0\nprint(grid[r][c])",
+            "inputs": [],
+            "expected": "3"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "이번에는 1번 줄 1번 칸이야. 무엇이 나올까?",
+          "code": "grid = [[5, 2], [3, 8]]\nr = 1\nc = 1\nprint(grid[r][c])",
+          "inputs": [],
+          "expected": "8",
+          "hints": [
+            "1번 줄은 [3, 8]이야.",
+            "그 줄의 1번 칸은 8이야."
+          ],
+          "solution": "8"
+        },
+        "coach": "Unit 17의 grid[줄][칸]에 숫자 대신 r, c 상자를 넣었어요."
+      },
+      {
+        "n": 4,
+        "type": "concept",
+        "title": "Move Right",
+        "goal": "c += 1로 오른쪽 칸으로 가기",
+        "explain": "Moving right adds 1 to the column number c.",
+        "example": "grid = [[5, 2], [3, 8]]\nc = 0\nc += 1\nprint(grid[0][c])",
+        "predicts": [
+          {
+            "code": "grid = [[5, 2], [3, 8]]\nc = 0\nc += 1\nprint(grid[1][c])",
+            "inputs": [],
+            "expected": "8"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "오른쪽으로 두 번 가면 c는?",
+          "code": "c = 0\nc += 1\nc += 1\nprint(c)",
+          "inputs": [],
+          "expected": "2",
+          "hints": [
+            "한 번에 1씩 커져.",
+            "0, 1, 2야."
+          ],
+          "solution": "2"
+        },
+        "coach": "줄 번호는 그대로이고 칸 번호만 커져요."
+      },
+      {
+        "n": 5,
+        "type": "concept",
+        "title": "Move Down",
+        "goal": "r += 1로 아래 칸으로 가기",
+        "explain": "Moving down adds 1 to the row number r.",
+        "example": "grid = [[5, 2], [3, 8]]\nr = 0\nr += 1\nprint(grid[r][0])",
+        "predicts": [
+          {
+            "code": "grid = [[5, 2], [3, 8]]\nr = 0\nr += 1\nprint(grid[r][1])",
+            "inputs": [],
+            "expected": "8"
+          }
+        ],
+        "challenge": {
+          "kind": "write",
+          "prompt": "로봇이 아래로 내려가야 하는데 오른쪽으로 갔어. 한 글자만 고쳐서 3이 나오게 해 봐.",
+          "code": "grid = [[5, 2], [3, 8]]\nr = 0\nc = 0\nc += 1\nprint(grid[r][c])",
+          "inputs": [],
+          "expected": "3",
+          "hints": [
+            "아래로 가면 어떤 번호가 바뀌지?",
+            "c += 1을 r += 1로 바꿔."
+          ],
+          "solution": "grid = [[5, 2], [3, 8]]\nr = 0\nc = 0\nr += 1\nprint(grid[r][c])"
+        },
+        "coach": "도전은 r과 c를 헷갈리지 않는 연습이에요."
+      },
+      {
+        "n": 6,
+        "type": "concept",
+        "title": "A List of Commands",
+        "goal": "명령 문자열을 한 글자씩 읽기",
+        "explain": "A for loop over a string gives you one letter at a time, so the robot reads one command at a time.",
+        "example": "for m in \"RD\":\n    print(m)",
+        "predicts": [
+          {
+            "code": "for m in \"DRR\":\n    print(m)",
+            "inputs": [],
+            "expected": "D\nR\nR"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "명령이 몇 개일까?",
+          "code": "print(len(\"RDRD\"))",
+          "inputs": [],
+          "expected": "4",
+          "hints": [
+            "글자 하나가 명령 하나야.",
+            "R, D, R, D 네 개야."
+          ],
+          "solution": "4"
+        },
+        "coach": "Unit 6에서 글자를 하나씩 꺼낸 것과 같아요. 명령 문자열의 길이가 곧 명령 개수예요."
+      },
+      {
+        "n": 7,
+        "type": "concept",
+        "title": "Stop at the Edge",
+        "goal": "벽 앞에서는 움직이지 않기",
+        "explain": "Before moving right, check the column number. Move only if the robot is still inside the room.",
+        "example": "c = 1\nif c < 2:\n    c += 1\nprint(c)",
+        "predicts": [
+          {
+            "code": "c = 2\nif c < 2:\n    c += 1\nprint(c)",
+            "inputs": [],
+            "expected": "2"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "세 번 오른쪽으로 가라고 했어. c는 어디서 멈출까?",
+          "code": "c = 0\nfor m in \"RRR\":\n    if c < 2:\n        c += 1\nprint(c)",
+          "inputs": [],
+          "expected": "2",
+          "hints": [
+            "c가 2가 되면 c < 2는 False야.",
+            "세 번째 R은 무시돼."
+          ],
+          "solution": "2"
+        },
+        "coach": "칸이 0, 1, 2 세 개인 방이에요. c가 2면 더 갈 곳이 없어서 그대로예요."
+      },
+      {
+        "n": 8,
+        "type": "combo",
+        "title": "Follow RD",
+        "goal": "R과 D 명령으로 줄과 칸 번호 따라가기",
+        "intro": "m이 R이면 c를, 아니면 r을 1 늘려. r과 c가 언제 바뀌는지 따라가 봐.",
+        "code": "r = 0\nc = 0\nfor m in \"RD\":\n    if m == \"R\":\n        c += 1\n    else:\n        r += 1\nprint(r, c)",
+        "inputs": [],
+        "expected": "1 1",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "r": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "r": "0",
+              "c": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "r": "0",
+              "c": "0",
+              "m": "R"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "r": "0",
+              "c": "0",
+              "m": "R"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 5,
+            "vars": {
+              "r": "0",
+              "c": "1",
+              "m": "R"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "r": "0",
+              "c": "1",
+              "m": "D"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "r": "0",
+              "c": "1",
+              "m": "D"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 7,
+            "vars": {
+              "r": "1",
+              "c": "1",
+              "m": "D"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 8,
+            "vars": {
+              "r": "1",
+              "c": "1",
+              "m": "D"
+            },
+            "output": "1 1",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "명령이 DDR이면?",
+          "code": "r = 0\nc = 0\nfor m in \"DDR\":\n    if m == \"R\":\n        c += 1\n    else:\n        r += 1\nprint(r, c)",
+          "inputs": [],
+          "expected": "2 1",
+          "hints": [
+            "D가 두 번, R이 한 번이야.",
+            "r은 2, c는 1이야."
+          ],
+          "solution": "2 1"
+        },
+        "coach": "L4, L5의 이동과 Unit 3의 if/else를 합쳤어요. 출력 1 1은 줄 번호와 칸 번호예요."
+      },
+      {
+        "n": 9,
+        "type": "combo",
+        "title": "Coin Collector",
+        "goal": "칸을 하나씩 지나며 코인 모으기",
+        "intro": "c가 0, 1, 2로 바뀌면서 그 칸의 코인을 coins에 더해.",
+        "code": "grid = [[4, 6, 5]]\ncoins = 0\nfor c in [0, 1, 2]:\n    coins += grid[0][c]\nprint(coins)",
+        "inputs": [],
+        "expected": "15",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "grid": "[[4, 6, 5]]"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "grid": "[[4, 6, 5]]",
+              "coins": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "grid": "[[4, 6, 5]]",
+              "coins": "0",
+              "c": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "grid": "[[4, 6, 5]]",
+              "coins": "4",
+              "c": "0"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "grid": "[[4, 6, 5]]",
+              "coins": "4",
+              "c": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "grid": "[[4, 6, 5]]",
+              "coins": "10",
+              "c": "1"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "grid": "[[4, 6, 5]]",
+              "coins": "10",
+              "c": "2"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "grid": "[[4, 6, 5]]",
+              "coins": "15",
+              "c": "2"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 5,
+            "vars": {
+              "grid": "[[4, 6, 5]]",
+              "coins": "15",
+              "c": "2"
+            },
+            "output": "15",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "코인이 3, 7, 2면 coins는?",
+          "code": "grid = [[3, 7, 2]]\ncoins = 0\nfor c in [0, 1, 2]:\n    coins += grid[0][c]\nprint(coins)",
+          "inputs": [],
+          "expected": "12",
+          "hints": [
+            "세 칸을 모두 더해.",
+            "3 + 7 + 2야."
+          ],
+          "solution": "12"
+        },
+        "coach": "Unit 5의 누적에 grid[0][c]를 썼어요. c가 칸 번호라는 걸 짚어 주세요."
+      },
+      {
+        "n": 10,
+        "type": "mission",
+        "title": "Mission: Clean the Room",
+        "goal": "벽을 넘는 에러를 고치고, 아래로 가는 한 줄 쓰기",
+        "parts": [
+          {
+            "id": "a",
+            "kind": "bug",
+            "title": "Into the Wall",
+            "guide": "로봇이 오른쪽으로 가며 코인을 줍는데 IndexError가 나. 칸은 0, 1, 2번까지만 있어. 어떤 조건이 로봇을 벽 밖으로 보냈을까?",
+            "code": "row = [1, 1, 1]\nc = 0\ntotal = row[c]\nfor m in \"RRR\":\n    if c <= 2:\n        c += 1\n        total += row[c]\nprint(total)",
+            "inputs": [],
+            "expected": "3",
+            "hints": [
+              "c가 2일 때도 움직이면 c는 몇이 될까?",
+              "c <= 2를 c < ___로 고쳐."
+            ],
+            "solution": "row = [1, 1, 1]\nc = 0\ntotal = row[c]\nfor m in \"RRR\":\n    if c < 2:\n        c += 1\n        total += row[c]\nprint(total)"
+          },
+          {
+            "id": "b",
+            "kind": "blank",
+            "title": "Go Down",
+            "guide": "명령 DDR을 따라 로봇을 움직여. 빈칸(___) 줄에 아래로 한 칸 가는 한 줄을 써 봐. 빈칸 줄을 먼저 쓰고 실행해 봐.",
+            "code": "grid = [[2, 5, 1], [4, 6, 3], [1, 8, 9]]\nr = 0\nc = 0\nfor m in \"DDR\":\n    if m == \"R\":\n        c += 1\n    else:\n        ___\nprint(grid[r][c])",
+            "inputs": [],
+            "expected": "8",
+            "hints": [
+              "D일 때는 아래 줄로 내려가야 해. 어떤 번호가 커지지?",
+              "r += ___ 모양이야."
+            ],
+            "solution": "grid = [[2, 5, 1], [4, 6, 3], [1, 8, 9]]\nr = 0\nc = 0\nfor m in \"DDR\":\n    if m == \"R\":\n        c += 1\n    else:\n        r += 1\nprint(grid[r][c])"
+          }
+        ],
+        "celebrate": "청소 완료! DDR을 따라가면 2번 줄 1번 칸에 도착하고, 거기엔 8이 있어.",
+        "coach": "a는 IndexError(리스트 번호가 너무 큼)가 나는 버그예요. Unit 16의 KeyError와 비슷한 '없는 칸' 에러예요."
+      }
+    ]
+  },
+  {
+    "id": "unit27",
+    "number": 27,
+    "title": "Hotspot Finder",
+    "titleKo": "보물 레이더",
+    "subject": "Maps & Math",
+    "concepts": [
+      "the sum of a row",
+      "is it bigger?",
+      "keeping the best with max",
+      "a sum for every row",
+      "a row by its number"
+    ],
+    "theme": {
+      "main": "#3b1f0a",
+      "accent": "#ffb86b",
+      "soft": "#5a3214"
+    },
+    "words": {
+      "hotspot": [
+        "the place with the most of something",
+        "가장 많이 모인 곳"
+      ],
+      "radar": [
+        "a machine that finds things far away",
+        "레이더, 탐지기"
+      ],
+      "scans": [
+        "looks over every part",
+        "살펴보다, 훑다"
+      ],
+      "ship": [
+        "a big boat",
+        "배"
+      ]
+    },
+    "levels": [
+      {
+        "n": 0,
+        "type": "warmup",
+        "title": "Warm-up: Move, Best, Row",
+        "goal": "격자 이동, 최고 기록, 줄 합계 순서",
+        "items": [
+          {
+            "kind": "predict",
+            "from": "unit26",
+            "code": "r = 0\nc = 0\nc += 1\nr += 1\nprint(r, c)",
+            "inputs": [],
+            "expected": "1 1"
+          },
+          {
+            "kind": "predict",
+            "from": "unit24",
+            "code": "best = 2\nbest = max(best, 5)\nprint(best)",
+            "inputs": [],
+            "expected": "5"
+          },
+          {
+            "kind": "order",
+            "from": "unit17",
+            "prompt": "줄마다 합계를 보여 주게 놓아 봐. 보여 주는 줄만 → 한 번 눌러 줘.",
+            "lines": [
+              {
+                "text": "grid = [[1, 2], [3, 4]]",
+                "indent": 0
+              },
+              {
+                "text": "for row in grid:",
+                "indent": 0
+              },
+              {
+                "text": "print(sum(row))",
+                "indent": 1
+              }
+            ],
+            "inputs": [],
+            "expected": "3\n7"
+          }
+        ],
+        "coach": "세 번째 문제의 줄 합계와 두 번째 문제의 최고 기록을 오늘 합쳐요."
+      },
+      {
+        "n": 1,
+        "type": "reading",
+        "title": "Read: The Treasure Radar",
+        "goal": "줄 합계를 비교해서 보물이 가장 많은 줄 번호를 찾는 방법 알기",
+        "paragraphs": [
+          "A treasure radar scans an island map. The map is a grid, and each square shows how many gems are hidden there. The pirates do not want to dig every square. They only want to dig the row with the most gems.",
+          "First, the radar adds up the gems in each row. Then it compares each sum with the best sum so far. If the new sum is bigger, it becomes the new best. This is just like keeping your best streak.",
+          "But the pirates need more than the biggest sum. They need to know which row to dig! So the radar also remembers the row number of the best sum. Remember that the first row is row 0."
+        ],
+        "predict": {
+          "question": "What will you learn about in this story?",
+          "choices": [
+            "How to find the row with the most gems",
+            "How to sail a ship",
+            "How to draw a map"
+          ],
+          "answer": 0
+        },
+        "numberNotes": [
+          null,
+          null,
+          {
+            "number": "0",
+            "note": "첫 번째 줄의 번호"
+          }
+        ],
+        "keySentences": [
+          "They only want to dig the row with the most gems.",
+          "If the new sum is bigger, it becomes the new best.",
+          "So the radar also remembers the row number of the best sum."
+        ],
+        "keyReasons": [
+          "모든 칸을 파지 않고 가장 좋은 줄 하나만 고르는 게 목표야.",
+          "Unit 24의 최고 기록과 같은 방법이야.",
+          "합계만이 아니라 그 줄의 번호도 기억해야 해."
+        ],
+        "coach": "보물섬은 가상 설정이에요. 합계(얼마나 많은지)와 줄 번호(어디인지)를 구별하는 게 핵심이에요."
+      },
+      {
+        "n": 2,
+        "type": "math",
+        "title": "Think: Which Row?",
+        "goal": "줄 합계와 가장 좋은 줄 번호 구하기 · 숫자만 입력해 봐",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "A row has 3, 2 and 4 gems. What is the sum of the row?",
+            "answers": [
+              "9"
+            ],
+            "hint": "세 수를 더해 봐."
+          },
+          {
+            "id": "q2",
+            "prompt": "The next row has 7, 5 and 2 gems. What is its sum?",
+            "answers": [
+              "14"
+            ],
+            "hint": "세 수를 더해 봐."
+          },
+          {
+            "id": "q3",
+            "prompt": "The last row has 1, 6 and 3 gems. Which row has the most gems: row 0, row 1 or row 2? Type the row number.",
+            "answers": [
+              "1"
+            ],
+            "hint": "세 줄의 합은 9, 14, 10이야.",
+            "wrongHints": {
+              "2": "파이썬 줄 번호는 0번부터 시작해. 두 번째 줄은 1번이야.",
+              "14": "합계가 아니라 줄 번호를 묻고 있어."
+            }
+          },
+          {
+            "id": "q4",
+            "prompt": "What is the difference between the biggest sum, 14, and the smallest sum, 9?",
+            "answers": [
+              "5"
+            ],
+            "hint": "큰 수에서 작은 수를 빼 봐."
+          },
+          {
+            "id": "q5",
+            "prompt": "An island has 3 rows with 3 squares each. How many squares are on the island?",
+            "answers": [
+              "9"
+            ],
+            "hint": "3 × 3이야.",
+            "wrongHints": {
+              "6": "3 + 3이 아니라 3 × 3이야."
+            }
+          }
+        ],
+        "coach": "3번은 합계(14)가 아니라 줄 번호(1)를 묻는 문제예요. 화면이 둘을 구별하게 도와줘요."
+      },
+      {
+        "n": 3,
+        "type": "concept",
+        "title": "Sum of a Row",
+        "goal": "한 줄의 보석 합계 구하기",
+        "explain": "sum adds up all the numbers in a list. A row of a grid is a list too.",
+        "example": "row = [3, 5, 2]\nprint(sum(row))",
+        "predicts": [
+          {
+            "code": "row = [7, 5, 2]\nprint(sum(row))",
+            "inputs": [],
+            "expected": "14"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "격자에서 0번 줄의 합은?",
+          "code": "grid = [[2, 4], [5, 3]]\nprint(sum(grid[0]))",
+          "inputs": [],
+          "expected": "6",
+          "hints": [
+            "grid[0]은 [2, 4]야.",
+            "2 + 4야."
+          ],
+          "solution": "6"
+        },
+        "coach": "Unit 10의 sum과 Unit 17의 줄 꺼내기를 합쳤어요."
+      },
+      {
+        "n": 4,
+        "type": "concept",
+        "title": "Is It Bigger?",
+        "goal": "새 합계가 최고 기록보다 큰지 확인하기 · True나 False로 답해",
+        "explain": "Compare the new sum with the best so far. The answer is True or False.",
+        "example": "best = 8\ns = 12\nprint(s > best)",
+        "predicts": [
+          {
+            "code": "best = 14\ns = 10\nprint(s > best)",
+            "inputs": [],
+            "expected": "False"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "같으면 어떻게 될까?",
+          "code": "best = 9\ns = 9\nprint(s > best)",
+          "inputs": [],
+          "expected": "False",
+          "hints": [
+            "9는 9보다 클까?",
+            "같으면 크지 않아서 False야."
+          ],
+          "solution": "False"
+        },
+        "coach": "도전은 같은 값은 '더 크지 않다'는 걸 확인해요. 그래서 최고 기록이 바뀌지 않아요."
+      },
+      {
+        "n": 5,
+        "type": "concept",
+        "title": "Keep the Best",
+        "goal": "max로 최고 기록 바꾸기",
+        "explain": "max picks the bigger number, so best = max(best, s) keeps the best sum.",
+        "example": "best = 8\nbest = max(best, 12)\nprint(best)",
+        "predicts": [
+          {
+            "code": "best = 14\nbest = max(best, 10)\nprint(best)",
+            "inputs": [],
+            "expected": "14"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "두 번 비교하면?",
+          "code": "best = 0\nbest = max(best, 9)\nbest = max(best, 14)\nprint(best)",
+          "inputs": [],
+          "expected": "14",
+          "hints": [
+            "0과 9 중 큰 것, 그다음 그것과 14 중 큰 것.",
+            "14가 남아."
+          ],
+          "solution": "14"
+        },
+        "coach": "Unit 24에서 쓴 max예요."
+      },
+      {
+        "n": 6,
+        "type": "concept",
+        "title": "Every Row",
+        "goal": "줄마다 합계 보여 주기",
+        "explain": "A for loop over a grid gives one row at a time, so you can find each row's sum.",
+        "example": "for row in [[2, 4], [5, 3]]:\n    print(sum(row))",
+        "predicts": [
+          {
+            "code": "for row in [[1, 1], [6, 2], [3, 3]]:\n    print(sum(row))",
+            "inputs": [],
+            "expected": "2\n8\n6"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "줄 합계가 10보다 큰 줄만 보여 줘. 무엇이 나올까?",
+          "code": "for row in [[3, 6], [7, 5]]:\n    if sum(row) > 10:\n        print(sum(row))",
+          "inputs": [],
+          "expected": "12",
+          "hints": [
+            "두 줄의 합은 9와 12야.",
+            "12만 10보다 커."
+          ],
+          "solution": "12"
+        },
+        "coach": "줄마다 sum을 구하는 반복이에요. L8에서 최고 기록과 합쳐요."
+      },
+      {
+        "n": 7,
+        "type": "concept",
+        "title": "A Row by Its Number",
+        "goal": "줄 번호 r로 줄 합계 구하기",
+        "explain": "grid[r] is the row with number r. sum(grid[r]) is that row's sum.",
+        "example": "grid = [[2, 4], [5, 3]]\nr = 1\nprint(sum(grid[r]))",
+        "predicts": [
+          {
+            "code": "grid = [[2, 4], [5, 3]]\nr = 0\nprint(sum(grid[r]))",
+            "inputs": [],
+            "expected": "6"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "r을 바꿔 가며 두 줄의 합을 보여 줘.",
+          "code": "grid = [[2, 4], [5, 3]]\nfor r in range(2):\n    print(r, sum(grid[r]))",
+          "inputs": [],
+          "expected": "0 6\n1 8",
+          "hints": [
+            "r은 0, 1이야.",
+            "줄 번호와 합계가 함께 나와."
+          ],
+          "solution": "0 6\n1 8"
+        },
+        "coach": "L6은 줄을 꺼냈고, L7은 줄 번호를 썼어요. 줄 번호를 알아야 어디를 팔지 말해 줄 수 있어요."
+      },
+      {
+        "n": 8,
+        "type": "combo",
+        "title": "The Biggest Sum",
+        "goal": "줄 합계 중 가장 큰 값 찾기",
+        "intro": "줄마다 합 s를 구하고, s가 best보다 크면 best를 바꿔.",
+        "code": "best = 0\nfor row in [[2, 5], [6, 4]]:\n    s = sum(row)\n    if s > best:\n        best = s\nprint(best)",
+        "inputs": [],
+        "expected": "10",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "best": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "best": "0",
+              "row": "[2, 5]"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "best": "0",
+              "row": "[2, 5]",
+              "s": "7"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 4,
+            "vars": {
+              "best": "0",
+              "row": "[2, 5]",
+              "s": "7"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 5,
+            "vars": {
+              "best": "7",
+              "row": "[2, 5]",
+              "s": "7"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 2,
+            "vars": {
+              "best": "7",
+              "row": "[6, 4]",
+              "s": "7"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "best": "7",
+              "row": "[6, 4]",
+              "s": "10"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 4,
+            "vars": {
+              "best": "7",
+              "row": "[6, 4]",
+              "s": "10"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 5,
+            "vars": {
+              "best": "10",
+              "row": "[6, 4]",
+              "s": "10"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 6,
+            "vars": {
+              "best": "10",
+              "row": "[6, 4]",
+              "s": "10"
+            },
+            "output": "10",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "줄이 [[5, 5], [3, 4]]이면 best는?",
+          "code": "best = 0\nfor row in [[5, 5], [3, 4]]:\n    s = sum(row)\n    if s > best:\n        best = s\nprint(best)",
+          "inputs": [],
+          "expected": "10",
+          "hints": [
+            "두 줄의 합은 10과 7이야.",
+            "7은 10보다 크지 않아."
+          ],
+          "solution": "10"
+        },
+        "coach": "L4의 비교와 L6의 줄 합계를 합쳤어요. Unit 24의 최고 기록과 같은 모양이에요."
+      },
+      {
+        "n": 9,
+        "type": "combo",
+        "title": "Which Row to Dig",
+        "goal": "가장 좋은 줄의 번호 기억하기",
+        "intro": "줄 합이 best보다 크면 best와 함께 그 줄 번호 best_r도 바꿔.",
+        "code": "grid = [[3, 1], [2, 8]]\nbest = 5\nbest_r = 0\nfor r in [0, 1]:\n    if sum(grid[r]) > best:\n        best = sum(grid[r])\n        best_r = r\nprint(best_r)",
+        "inputs": [],
+        "expected": "1",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "grid": "[[3, 1], [2, 8]]"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "grid": "[[3, 1], [2, 8]]",
+              "best": "5"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "grid": "[[3, 1], [2, 8]]",
+              "best": "5",
+              "best_r": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "grid": "[[3, 1], [2, 8]]",
+              "best": "5",
+              "best_r": "0",
+              "r": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 5,
+            "vars": {
+              "grid": "[[3, 1], [2, 8]]",
+              "best": "5",
+              "best_r": "0",
+              "r": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "grid": "[[3, 1], [2, 8]]",
+              "best": "5",
+              "best_r": "0",
+              "r": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 5,
+            "vars": {
+              "grid": "[[3, 1], [2, 8]]",
+              "best": "5",
+              "best_r": "0",
+              "r": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 6,
+            "vars": {
+              "grid": "[[3, 1], [2, 8]]",
+              "best": "10",
+              "best_r": "0",
+              "r": "1"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 7,
+            "vars": {
+              "grid": "[[3, 1], [2, 8]]",
+              "best": "10",
+              "best_r": "1",
+              "r": "1"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 8,
+            "vars": {
+              "grid": "[[3, 1], [2, 8]]",
+              "best": "10",
+              "best_r": "1",
+              "r": "1"
+            },
+            "output": "1",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "격자가 [[9, 1], [2, 3]]이면 best_r은?",
+          "code": "grid = [[9, 1], [2, 3]]\nbest = 5\nbest_r = 0\nfor r in [0, 1]:\n    if sum(grid[r]) > best:\n        best = sum(grid[r])\n        best_r = r\nprint(best_r)",
+          "inputs": [],
+          "expected": "0",
+          "hints": [
+            "0번 줄의 합 10이 best 5보다 커.",
+            "1번 줄의 합 5는 10보다 작아."
+          ],
+          "solution": "0"
+        },
+        "coach": "합계(best)와 줄 번호(best_r)를 함께 기억해요. 출력이 줄 번호라는 걸 짚어 주세요."
+      },
+      {
+        "n": 10,
+        "type": "mission",
+        "title": "Mission: Find the Hotspot",
+        "goal": "부등호 버그를 고치고, 줄 번호를 기억하는 한 줄 쓰기",
+        "parts": [
+          {
+            "id": "a",
+            "kind": "bug",
+            "title": "Never Bigger",
+            "guide": "가장 큰 줄 합계를 찾으려는데 0이 나와. 에러는 없어. 비교하는 줄을 확인해 봐.",
+            "code": "grid = [[4, 2, 1], [6, 5, 3], [2, 2, 1]]\nbest = 0\nfor row in grid:\n    s = sum(row)\n    if s < best:\n        best = s\nprint(best)",
+            "inputs": [],
+            "expected": "14",
+            "hints": [
+              "best는 0에서 시작해. 합계가 0보다 작을 수 있을까?",
+              "s < best의 부등호 방향을 바꿔."
+            ],
+            "solution": "grid = [[4, 2, 1], [6, 5, 3], [2, 2, 1]]\nbest = 0\nfor row in grid:\n    s = sum(row)\n    if s > best:\n        best = s\nprint(best)"
+          },
+          {
+            "id": "b",
+            "kind": "blank",
+            "title": "Remember the Row",
+            "guide": "보물이 가장 많은 줄의 번호를 찾아. 빈칸(___) 줄에 그때의 줄 번호를 best_r에 담는 한 줄을 써 봐. 빈칸 줄을 먼저 쓰고 실행해 봐.",
+            "code": "grid = [[3, 2, 4], [7, 5, 2], [1, 6, 3]]\nbest = 0\nbest_r = 0\nfor r in range(3):\n    s = sum(grid[r])\n    if s > best:\n        best = s\n        ___\nprint(best_r)",
+            "inputs": [],
+            "expected": "1",
+            "hints": [
+              "더 큰 합계를 찾았으니 그때의 줄 번호를 기억해야 해.",
+              "best_r = ___ 모양이야."
+            ],
+            "solution": "grid = [[3, 2, 4], [7, 5, 2], [1, 6, 3]]\nbest = 0\nbest_r = 0\nfor r in range(3):\n    s = sum(grid[r])\n    if s > best:\n        best = s\n        best_r = r\nprint(best_r)"
+          }
+        ],
+        "celebrate": "보물 레이더 완성! 1번 줄(합 14)을 파면 돼. 수학 3번의 답과 같지?",
+        "coach": "a는 에러 없이 0만 나오는 버그예요. b의 정답 1은 합계가 아니라 줄 번호예요."
+      }
+    ]
+  },
+  {
+    "id": "unit28",
+    "number": 28,
+    "title": "Bingo Judge",
+    "titleKo": "3×3 빙고 판정기",
+    "subject": "Games & Math",
+    "concepts": [
+      "a full row",
+      "a column sum",
+      "the down-right line",
+      "the down-left line",
+      "bingo with or"
+    ],
+    "theme": {
+      "main": "#0f3a2a",
+      "accent": "#7dffb8",
+      "soft": "#18553d"
+    },
+    "words": {
+      "bingo": [
+        "a win when your marks fill a line",
+        "빙고"
+      ],
+      "judge": [
+        "someone who decides who wins",
+        "심판, 판정하다"
+      ],
+      "simple": [
+        "easy, not hard",
+        "간단한"
+      ],
+      "stone": [
+        "a small piece used in a board game",
+        "돌, 말"
+      ],
+      "stones": [
+        "small pieces used in a board game",
+        "돌들"
+      ],
+      "trick": [
+        "a clever way to do something",
+        "요령, 비법"
+      ]
+    },
+    "levels": [
+      {
+        "n": 0,
+        "type": "warmup",
+        "title": "Warm-up: Rows and Rules",
+        "goal": "줄 합계, or 규칙, 격자 칸 순서",
+        "items": [
+          {
+            "kind": "predict",
+            "from": "unit27",
+            "code": "grid = [[2, 4], [5, 3]]\nprint(sum(grid[1]))",
+            "inputs": [],
+            "expected": "8"
+          },
+          {
+            "kind": "predict",
+            "from": "unit21",
+            "code": "n = 3\nprint(n == 1 or n == 3)",
+            "inputs": [],
+            "expected": "True"
+          },
+          {
+            "kind": "order",
+            "from": "unit17",
+            "prompt": "1번 줄 0번 칸을 보여 주게 놓아 봐. 모두 왼쪽에 맞춰 줘.",
+            "lines": [
+              {
+                "text": "grid = [[1, 2], [3, 4]]",
+                "indent": 0
+              },
+              {
+                "text": "print(grid[1][0])",
+                "indent": 0
+              }
+            ],
+            "inputs": [],
+            "expected": "3"
+          }
+        ],
+        "coach": "오늘은 줄 합계로 빙고를 판정해요."
+      },
+      {
+        "n": 1,
+        "type": "reading",
+        "title": "Read: The Bingo Judge",
+        "goal": "가로·세로·대각선 합이 3이면 빙고라는 규칙 알기",
+        "paragraphs": [
+          "Two friends play on a board with 3 rows and 3 columns. When you put a stone on a square, it becomes 1. An empty square is 0. You want three of your stones in a line. How can a computer judge who wins?",
+          "Here is a simple trick. Add up the three squares in a line. If the sum is 3, all three squares have your stones. That means bingo! A row, a column, or a diagonal can make a bingo.",
+          "There are 3 rows and 3 columns, and there are 2 diagonals. So the judge checks 8 lines in all. It uses or, because a win in any one line is enough."
+        ],
+        "predict": {
+          "question": "What will you learn about in this story?",
+          "choices": [
+            "How to check for bingo with sums",
+            "How to make a board game box",
+            "How to count stones in a bag"
+          ],
+          "answer": 0
+        },
+        "numberNotes": [
+          null,
+          {
+            "number": "3",
+            "note": "한 줄이 빙고가 되는 합"
+          },
+          {
+            "number": "8",
+            "note": "확인해야 하는 줄의 개수"
+          }
+        ],
+        "keySentences": [
+          "You want three of your stones in a line.",
+          "If the sum is 3, all three squares have your stones.",
+          "It uses or, because a win in any one line is enough."
+        ],
+        "keyReasons": [
+          "빙고는 같은 돌 세 개가 한 줄에 놓이는 거야.",
+          "1을 세 번 더하면 3이야. 그래서 합으로 확인할 수 있어.",
+          "한 줄만 빙고여도 이겨. 그래서 or를 써."
+        ],
+        "coach": "돌이 있으면 1, 없으면 0으로 정한 게 비법이에요. 더하기만으로 판정할 수 있어요."
+      },
+      {
+        "n": 2,
+        "type": "math",
+        "title": "Think: Count the Lines",
+        "goal": "빙고가 되는 줄과 합 구하기 · 숫자만 입력해 봐",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "How many lines can make a bingo on a 3 by 3 board?",
+            "answers": [
+              "8"
+            ],
+            "hint": "가로, 세로, 대각선을 모두 세어 봐.",
+            "wrongHints": {
+              "6": "가로 3줄, 세로 3줄 말고 대각선 2줄도 있어."
+            }
+          },
+          {
+            "id": "q2",
+            "prompt": "A row is 1, 0, 1. What is its sum?",
+            "answers": [
+              "2"
+            ],
+            "hint": "세 수를 더해 봐."
+          },
+          {
+            "id": "q3",
+            "prompt": "A row has a sum of 2. How many more stones do you need in that row for a bingo?",
+            "answers": [
+              "1"
+            ],
+            "hint": "합이 3이 되어야 빙고야.",
+            "wrongHints": {
+              "3": "이미 돌이 2개 있어. 3이 되려면 몇 개가 더 필요할까?"
+            }
+          },
+          {
+            "id": "q4",
+            "prompt": "A 3 by 3 board has how many squares?",
+            "answers": [
+              "9"
+            ],
+            "hint": "3 × 3이야."
+          },
+          {
+            "id": "q5",
+            "prompt": "You have 5 stones on a 3 by 3 board. How many squares are still empty?",
+            "answers": [
+              "4"
+            ],
+            "hint": "전체 칸 수에서 빼 봐.",
+            "wrongHints": {
+              "5": "5는 돌의 개수야. 빈칸은 9에서 빼 봐."
+            }
+          }
+        ],
+        "coach": "1번에서 6을 쓰면 대각선을 빠뜨린 거예요."
+      },
+      {
+        "n": 3,
+        "type": "concept",
+        "title": "A Full Row",
+        "goal": "한 줄의 합이 3인지 확인하기 · True나 False로 답해",
+        "explain": "If the sum of a row is 3, every square in that row has a stone.",
+        "example": "row = [1, 1, 1]\nprint(sum(row) == 3)",
+        "predicts": [
+          {
+            "code": "row = [1, 0, 1]\nprint(sum(row) == 3)",
+            "inputs": [],
+            "expected": "False"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "합만 보여 주면?",
+          "code": "row = [0, 1, 1]\nprint(sum(row))",
+          "inputs": [],
+          "expected": "2",
+          "hints": [
+            "== 3이 없으니 합이 그대로 나와.",
+            "0 + 1 + 1이야."
+          ],
+          "solution": "2"
+        },
+        "coach": "비교가 있으면 True/False, 없으면 숫자가 나와요. Unit 22에서 본 차이예요."
+      },
+      {
+        "n": 4,
+        "type": "concept",
+        "title": "A Column",
+        "goal": "세로 한 줄의 합 구하기",
+        "explain": "A column uses the same column number in every row.",
+        "example": "g = [[1, 0], [1, 0]]\nprint(g[0][0] + g[1][0])",
+        "predicts": [
+          {
+            "code": "g = [[0, 1], [1, 1]]\nprint(g[0][1] + g[1][1])",
+            "inputs": [],
+            "expected": "2"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "세 줄짜리 세로줄이야. 합은?",
+          "code": "g = [[1, 0], [0, 0], [1, 0]]\nprint(g[0][0] + g[1][0] + g[2][0])",
+          "inputs": [],
+          "expected": "2",
+          "hints": [
+            "칸 번호 0은 그대로, 줄 번호만 바뀌어.",
+            "1 + 0 + 1이야."
+          ],
+          "solution": "2"
+        },
+        "coach": "세로줄은 칸 번호가 같고 줄 번호만 바뀌어요. Unit 17 L8의 왼쪽 세로줄과 같아요."
+      },
+      {
+        "n": 5,
+        "type": "concept",
+        "title": "Down to the Right",
+        "goal": "왼쪽 위에서 오른쪽 아래로 가는 대각선",
+        "explain": "On this diagonal, the row number and the column number are the same.",
+        "example": "g = [[1, 0], [0, 1]]\nprint(g[0][0] + g[1][1])",
+        "predicts": [
+          {
+            "code": "g = [[1, 0], [1, 0]]\nprint(g[0][0] + g[1][1])",
+            "inputs": [],
+            "expected": "1"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "3×3 판의 대각선이야. 합은?",
+          "code": "g = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]\nprint(g[0][0] + g[1][1] + g[2][2])",
+          "inputs": [],
+          "expected": "3",
+          "hints": [
+            "[0][0], [1][1], [2][2]를 더해.",
+            "모두 1이야."
+          ],
+          "solution": "3"
+        },
+        "coach": "대각선 칸은 두 번호가 같아요: [0][0], [1][1], [2][2]."
+      },
+      {
+        "n": 6,
+        "type": "concept",
+        "title": "Down to the Left",
+        "goal": "오른쪽 위에서 왼쪽 아래로 가는 대각선",
+        "explain": "On the other diagonal, the row number goes up while the column number goes down.",
+        "example": "g = [[0, 1], [1, 0]]\nprint(g[0][1] + g[1][0])",
+        "predicts": [
+          {
+            "code": "g = [[1, 1], [0, 0]]\nprint(g[0][1] + g[1][0])",
+            "inputs": [],
+            "expected": "1"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "3×3 판의 반대 대각선이야. 합은?",
+          "code": "g = [[0, 0, 1], [0, 1, 0], [1, 0, 0]]\nprint(g[0][2] + g[1][1] + g[2][0])",
+          "inputs": [],
+          "expected": "3",
+          "hints": [
+            "[0][2], [1][1], [2][0]을 더해.",
+            "모두 1이야."
+          ],
+          "solution": "3"
+        },
+        "coach": "반대 대각선은 줄 번호가 커질 때 칸 번호가 작아져요: [0][2], [1][1], [2][0]."
+      },
+      {
+        "n": 7,
+        "type": "concept",
+        "title": "Bingo with or",
+        "goal": "줄 중 하나라도 빙고면 이기기",
+        "explain": "Use or to join the checks. One bingo is enough to win.",
+        "example": "row_win = False\ndiag_win = True\nprint(row_win or diag_win)",
+        "predicts": [
+          {
+            "code": "row_win = False\ndiag_win = False\nprint(row_win or diag_win)",
+            "inputs": [],
+            "expected": "False"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "합으로 바로 판정해 봐. 무엇이 나올까?",
+          "code": "d1 = 3\nd2 = 2\nprint(d1 == 3 or d2 == 3)",
+          "inputs": [],
+          "expected": "True",
+          "hints": [
+            "d1 == 3은 True일까?",
+            "하나가 True라서 True야."
+          ],
+          "solution": "True"
+        },
+        "coach": "Unit 21의 or예요. 두 대각선 중 하나만 빙고여도 이겨요."
+      },
+      {
+        "n": 8,
+        "type": "combo",
+        "title": "Count Full Rows",
+        "goal": "합이 3인 줄의 개수 세기",
+        "intro": "줄마다 합을 구해서 3이면 wins를 1 늘려.",
+        "code": "wins = 0\nfor row in [[1, 1, 1], [1, 0, 1], [1, 1, 1]]:\n    if sum(row) == 3:\n        wins += 1\nprint(wins)",
+        "inputs": [],
+        "expected": "2",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "wins": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "wins": "0",
+              "row": "[1, 1, 1]"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "wins": "0",
+              "row": "[1, 1, 1]"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "wins": "1",
+              "row": "[1, 1, 1]"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 2,
+            "vars": {
+              "wins": "1",
+              "row": "[1, 0, 1]"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "wins": "1",
+              "row": "[1, 0, 1]"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "wins": "1",
+              "row": "[1, 1, 1]"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "wins": "1",
+              "row": "[1, 1, 1]"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "wins": "2",
+              "row": "[1, 1, 1]"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 5,
+            "vars": {
+              "wins": "2",
+              "row": "[1, 1, 1]"
+            },
+            "output": "2",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "줄이 [[1, 1, 1], [0, 1, 1], [1, 0, 0]]이면 wins는?",
+          "code": "wins = 0\nfor row in [[1, 1, 1], [0, 1, 1], [1, 0, 0]]:\n    if sum(row) == 3:\n        wins += 1\nprint(wins)",
+          "inputs": [],
+          "expected": "1",
+          "hints": [
+            "합은 3, 2, 1이야.",
+            "3인 줄은 하나야."
+          ],
+          "solution": "1"
+        },
+        "coach": "L3의 줄 판정과 Unit 9의 개수 세기를 합쳤어요."
+      },
+      {
+        "n": 9,
+        "type": "combo",
+        "title": "A Column Sum",
+        "goal": "세로줄 하나의 합 구하기",
+        "intro": "r이 0, 1, 2로 바뀌면서 1번 칸(오른쪽 세로줄)을 더해.",
+        "code": "g = [[0, 1], [1, 1], [0, 1]]\ntotal = 0\nfor r in [0, 1, 2]:\n    total += g[r][1]\nprint(total)",
+        "inputs": [],
+        "expected": "3",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "g": "[[0, 1], [1, 1], [0, 1]]"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "g": "[[0, 1], [1, 1], [0, 1]]",
+              "total": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "g": "[[0, 1], [1, 1], [0, 1]]",
+              "total": "0",
+              "r": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "g": "[[0, 1], [1, 1], [0, 1]]",
+              "total": "1",
+              "r": "0"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "g": "[[0, 1], [1, 1], [0, 1]]",
+              "total": "1",
+              "r": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "g": "[[0, 1], [1, 1], [0, 1]]",
+              "total": "2",
+              "r": "1"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "g": "[[0, 1], [1, 1], [0, 1]]",
+              "total": "2",
+              "r": "2"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "g": "[[0, 1], [1, 1], [0, 1]]",
+              "total": "3",
+              "r": "2"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 5,
+            "vars": {
+              "g": "[[0, 1], [1, 1], [0, 1]]",
+              "total": "3",
+              "r": "2"
+            },
+            "output": "3",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "0번 칸(왼쪽 세로줄)을 더하면?",
+          "code": "g = [[0, 1], [1, 1], [0, 1]]\ntotal = 0\nfor r in [0, 1, 2]:\n    total += g[r][0]\nprint(total)",
+          "inputs": [],
+          "expected": "1",
+          "hints": [
+            "왼쪽 세로줄은 0, 1, 0이야.",
+            "합은 1이야."
+          ],
+          "solution": "1"
+        },
+        "coach": "L4의 세로줄을 반복으로 바꿨어요. 칸 번호 1은 그대로, 줄 번호 r만 바뀌어요."
+      },
+      {
+        "n": 10,
+        "type": "mission",
+        "title": "Mission: Judge the Game",
+        "goal": "== 오타를 고치고, 반대 대각선의 마지막 칸을 채우기",
+        "parts": [
+          {
+            "id": "a",
+            "kind": "bug",
+            "title": "Ask, Do Not Set",
+            "guide": "줄이 빙고인지 판정하는데 SyntaxError가 나. 에러가 가리키는 줄을 L3과 비교해 봐.",
+            "code": "row = [1, 1, 1]\nif sum(row) = 3:\n    print(\"BINGO\")\nelse:\n    print(\"NO\")",
+            "inputs": [],
+            "expected": "BINGO",
+            "hints": [
+              "= 하나는 상자에 넣는 기호야. 같은지 물을 때는 무엇을 쓰지?",
+              "sum(row) = 3을 sum(row) == 3으로 고쳐."
+            ],
+            "solution": "row = [1, 1, 1]\nif sum(row) == 3:\n    print(\"BINGO\")\nelse:\n    print(\"NO\")"
+          },
+          {
+            "id": "b",
+            "kind": "blank",
+            "title": "The Last Square",
+            "guide": "두 대각선 중 하나라도 빙고인지 판정해. d2는 오른쪽 위에서 왼쪽 아래로 가는 대각선이야. 빈칸(___)에 마지막 칸을 써 봐. 빈칸을 먼저 채우고 실행해.",
+            "code": "g = [[0, 1, 1], [0, 1, 0], [1, 0, 0]]\nd1 = g[0][0] + g[1][1] + g[2][2]\nd2 = g[0][2] + g[1][1] + ___\nif d1 == 3 or d2 == 3:\n    print(\"BINGO\")\nelse:\n    print(\"NO\")",
+            "inputs": [],
+            "expected": "BINGO",
+            "hints": [
+              "왼쪽 아래 모서리 칸이야. 몇 번 줄, 몇 번 칸일까?",
+              "g[___][___] 모양이야."
+            ],
+            "solution": "g = [[0, 1, 1], [0, 1, 0], [1, 0, 0]]\nd1 = g[0][0] + g[1][1] + g[2][2]\nd2 = g[0][2] + g[1][1] + g[2][0]\nif d1 == 3 or d2 == 3:\n    print(\"BINGO\")\nelse:\n    print(\"NO\")"
+          }
+        ],
+        "celebrate": "빙고 판정 성공! 반대 대각선 [0][2], [1][1], [2][0]이 모두 1이었어.",
+        "coach": "a는 실제로 SyntaxError가 나요. b는 L6의 반대 대각선 규칙을 쓰는 문제예요."
+      }
+    ]
+  },
+  {
+    "id": "unit29",
+    "number": 29,
+    "title": "KL Weather Log",
+    "titleKo": "쿠알라룸푸르 날씨 일기",
+    "subject": "Weather & Data",
+    "concepts": [
+      "highest and lowest",
+      "the average temperature",
+      "counting rainy days",
+      "the best sunny streak",
+      "hot and sunny with and"
+    ],
+    "theme": {
+      "main": "#0e2d40",
+      "accent": "#ffd166",
+      "soft": "#17435c"
+    },
+    "words": {
+      "diary": [
+        "a book where you write about each day",
+        "일기"
+      ],
+      "fly": [
+        "to move through the air",
+        "날다, 조종하다"
+      ],
+      "kuala": [
+        "part of the city name Kuala Lumpur",
+        "쿠알라(쿠알라룸푸르)"
+      ],
+      "lumpur": [
+        "part of the city name Kuala Lumpur",
+        "룸푸르(쿠알라룸푸르)"
+      ],
+      "plane": [
+        "a machine that flies in the sky",
+        "비행기"
+      ],
+      "rain": [
+        "water falling from clouds",
+        "비"
+      ],
+      "rainy": [
+        "with rain falling",
+        "비 오는"
+      ],
+      "sunny": [
+        "with lots of sunshine",
+        "맑은, 화창한"
+      ],
+      "umbrella": [
+        "a thing that keeps rain off you",
+        "우산"
+      ],
+      "wrong": [
+        "not right",
+        "틀린"
+      ]
+    },
+    "levels": [
+      {
+        "n": 0,
+        "type": "warmup",
+        "title": "Warm-up: Best, Rules, Biggest",
+        "goal": "최고 기록, and 규칙, max 순서",
+        "items": [
+          {
+            "kind": "predict",
+            "from": "unit24",
+            "code": "best = 1\nbest = max(best, 3)\nprint(best)",
+            "inputs": [],
+            "expected": "3"
+          },
+          {
+            "kind": "predict",
+            "from": "unit21",
+            "code": "t = 33\nprint(t >= 30 and t <= 35)",
+            "inputs": [],
+            "expected": "True"
+          },
+          {
+            "kind": "order",
+            "from": "unit10",
+            "prompt": "가장 높은 기온을 보여 주게 놓아 봐. 모두 왼쪽에 맞춰 줘.",
+            "lines": [
+              {
+                "text": "temps = [31, 34, 29]",
+                "indent": 0
+              },
+              {
+                "text": "print(max(temps))",
+                "indent": 0
+              }
+            ],
+            "inputs": [],
+            "expected": "34"
+          }
+        ],
+        "coach": "오늘은 캠프에서 쓸 날씨 일기를 분석해요."
+      },
+      {
+        "n": 1,
+        "type": "reading",
+        "title": "Read: A Weather Diary",
+        "goal": "날씨 기록으로 평균, 비 온 날, 연속 맑은 날을 구하는 방법 알기",
+        "paragraphs": [
+          "Kuala Lumpur is hot almost every day. A boy at a camp writes a weather diary. Each day, he writes the temperature and whether it was sunny or rainy. After a week, his diary is full of numbers and words.",
+          "What can a diary tell us? Python can find the highest and lowest temperatures with max and min. It can also find the average. Add all the temperatures, then divide by the number of days.",
+          "Python can also count the rainy days. It looks at each day and adds 1 when the day says rain. It can even find the longest run of sunny days in a row, just like a coin streak."
+        ],
+        "predict": {
+          "question": "What will you learn about in this story?",
+          "choices": [
+            "How to study a weather diary",
+            "How to fly a plane",
+            "How to make an umbrella"
+          ],
+          "answer": 0
+        },
+        "numberNotes": [
+          null,
+          null,
+          {
+            "number": "1",
+            "note": "비 온 날을 찾을 때마다 더하는 수"
+          }
+        ],
+        "keySentences": [
+          "Each day, he writes the temperature and whether it was sunny or rainy.",
+          "Add all the temperatures, then divide by the number of days.",
+          "It can even find the longest run of sunny days in a row, just like a coin streak."
+        ],
+        "keyReasons": [
+          "기온(숫자)과 날씨(글자) 두 가지를 기록해.",
+          "평균을 구하는 방법이야. 더한 다음 날짜 수로 나눠.",
+          "Unit 24의 연속 기록과 같은 방법이야."
+        ],
+        "coach": "캠프에서 예훈이가 직접 날씨를 적어 와서 숫자만 바꿔 넣어 봐도 좋아요. 평균은 // 로 구해서 정수만 나와요."
+      },
+      {
+        "n": 2,
+        "type": "math",
+        "title": "Think: Read the Diary",
+        "goal": "기온과 날씨 기록에서 차이·평균·개수 구하기 · 숫자만 입력해 봐",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "The temperatures are 30, 34, 28 and 32. What is the difference between the highest and the lowest?",
+            "answers": [
+              "6"
+            ],
+            "hint": "가장 높은 기온에서 가장 낮은 기온을 빼 봐.",
+            "wrongHints": {
+              "34": "최고 기온이 아니라 최고에서 최저를 뺀 차이야.",
+              "28": "가장 낮은 기온이 아니라 둘의 차이를 구해 봐."
+            }
+          },
+          {
+            "id": "q2",
+            "prompt": "What is the average of 30, 34, 28 and 32?",
+            "answers": [
+              "31"
+            ],
+            "hint": "모두 더한 뒤 4로 나눠 봐.",
+            "wrongHints": {
+              "124": "다 더한 뒤 날짜 수(4)로 나눠야 평균이야."
+            }
+          },
+          {
+            "id": "q3",
+            "prompt": "The weather was sun, rain, sun, rain, rain. How many rainy days were there?",
+            "answers": [
+              "3"
+            ],
+            "hint": "rain만 세어 봐.",
+            "wrongHints": {
+              "2": "맑은 날이 아니라 rain의 개수를 세야 해.",
+              "5": "전체 날짜가 아니라 비 온 날만 세어 봐."
+            }
+          },
+          {
+            "id": "q4",
+            "prompt": "The weather was sun, sun, rain, sun, sun, sun. What is the longest sunny streak?",
+            "answers": [
+              "3"
+            ],
+            "hint": "rain이 나오면 연속 기록이 끊겨.",
+            "wrongHints": {
+              "5": "비가 오면 연속 기록이 0으로 끊겨. 이어진 칸만 세야 해."
+            }
+          },
+          {
+            "id": "q5",
+            "prompt": "What is the sum of 30, 32, 34, 31 and 33?",
+            "answers": [
+              "160"
+            ],
+            "hint": "30 다섯 개에 끝자리를 더해 봐.",
+            "wrongHints": {
+              "32": "평균이 아니라 5일 기온을 모두 더한 합이야."
+            }
+          }
+        ],
+        "coach": "2번의 124는 더하기만 하고 나누지 않은 답이에요."
+      },
+      {
+        "n": 3,
+        "type": "concept",
+        "title": "Highest and Lowest",
+        "goal": "max와 min으로 가장 높고 낮은 기온 찾기",
+        "explain": "max gives the biggest number in a list, and min gives the smallest.",
+        "example": "temps = [31, 34, 29, 32]\nprint(max(temps))\nprint(min(temps))",
+        "predicts": [
+          {
+            "code": "temps = [28, 33, 30]\nprint(max(temps) - min(temps))",
+            "inputs": [],
+            "expected": "5"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "가장 높은 기온은 몇 번 칸에 있을까?",
+          "code": "temps = [31, 34, 29]\nprint(temps.index(max(temps)))",
+          "inputs": [],
+          "expected": "1",
+          "hints": [
+            "가장 높은 기온은 34야.",
+            "34는 1번 칸에 있어."
+          ],
+          "solution": "1"
+        },
+        "coach": "Unit 10의 max와 min, Unit 6의 .index를 다시 써요."
+      },
+      {
+        "n": 4,
+        "type": "concept",
+        "title": "The Average",
+        "goal": "평균 기온 구하기",
+        "explain": "Add all the temperatures, then divide by the number of days. // gives a whole number.",
+        "example": "temps = [30, 32, 34]\navg = sum(temps) // len(temps)\nprint(avg)",
+        "predicts": [
+          {
+            "code": "temps = [30, 34, 28, 32]\nprint(sum(temps) // len(temps))",
+            "inputs": [],
+            "expected": "31"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "합만 보여 주면?",
+          "code": "temps = [30, 32, 34]\nprint(sum(temps))",
+          "inputs": [],
+          "expected": "96",
+          "hints": [
+            "나누기가 없어.",
+            "30 + 32 + 34야."
+          ],
+          "solution": "96"
+        },
+        "coach": "Unit 10에서 평균을 구한 방법과 같아요. len은 날짜 수예요."
+      },
+      {
+        "n": 5,
+        "type": "concept",
+        "title": "Rainy Days",
+        "goal": "비 온 날만 찾기",
+        "explain": "Check each day. If the day says rain, do something.",
+        "example": "for w in [\"sun\", \"rain\", \"rain\"]:\n    if w == \"rain\":\n        print(\"rain\")",
+        "predicts": [
+          {
+            "code": "for w in [\"rain\", \"sun\", \"sun\"]:\n    if w == \"sun\":\n        print(w)",
+            "inputs": [],
+            "expected": "sun\nsun"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "몇 번째 날에 비가 왔을까?",
+          "code": "days = [\"sun\", \"rain\", \"sun\"]\nprint(days.index(\"rain\"))",
+          "inputs": [],
+          "expected": "1",
+          "hints": [
+            "0번부터 세.",
+            "rain은 1번 칸이야."
+          ],
+          "solution": "1"
+        },
+        "coach": "글자도 == 로 같은지 확인할 수 있어요."
+      },
+      {
+        "n": 6,
+        "type": "concept",
+        "title": "Best Streak",
+        "goal": "연속 기록과 최고 기록 중 큰 값 남기기",
+        "explain": "best = max(best, streak) keeps the longest sunny streak so far.",
+        "example": "best = 2\nstreak = 3\nbest = max(best, streak)\nprint(best)",
+        "predicts": [
+          {
+            "code": "best = 4\nstreak = 1\nbest = max(best, streak)\nprint(best)",
+            "inputs": [],
+            "expected": "4"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "비가 와서 streak이 0이 됐어. best는?",
+          "code": "best = 3\nstreak = 0\nbest = max(best, streak)\nprint(best)",
+          "inputs": [],
+          "expected": "3",
+          "hints": [
+            "최고 기록은 줄어들지 않아.",
+            "3과 0 중 큰 값이야."
+          ],
+          "solution": "3"
+        },
+        "coach": "Unit 24의 max(best, streak)와 같아요. 연속 기록이 끊겨도 최고 기록은 남아요."
+      },
+      {
+        "n": 7,
+        "type": "concept",
+        "title": "Hot and Sunny",
+        "goal": "and로 덥고 맑은 날 찾기",
+        "explain": "Use and when both rules must be true: hot and sunny.",
+        "example": "temp = 33\nw = \"sun\"\nif temp >= 32 and w == \"sun\":\n    print(\"hot\")",
+        "predicts": [
+          {
+            "code": "temp = 33\nw = \"rain\"\nif temp >= 32 and w == \"sun\":\n    print(\"hot\")\nprint(\"ok\")",
+            "inputs": [],
+            "expected": "ok"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "비가 오거나 아주 더우면 집에 있어. 무엇이 나올까?",
+          "code": "temp = 35\nw = \"sun\"\nif temp >= 35 or w == \"rain\":\n    print(\"stay in\")",
+          "inputs": [],
+          "expected": "stay in",
+          "hints": [
+            "두 규칙을 하나씩 확인해 봐.",
+            "35 >= 35가 True야."
+          ],
+          "solution": "stay in"
+        },
+        "coach": "Unit 21의 and, or를 날씨에 써요."
+      },
+      {
+        "n": 8,
+        "type": "combo",
+        "title": "Count the Rain",
+        "goal": "비 온 날 세기",
+        "intro": "날마다 w를 확인해서 rain이면 rain 상자에 1을 더해.",
+        "code": "rain = 0\nfor w in [\"rain\", \"sun\", \"rain\"]:\n    if w == \"rain\":\n        rain += 1\nprint(rain)",
+        "inputs": [],
+        "expected": "2",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "rain": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "rain": "0",
+              "w": "rain"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "rain": "0",
+              "w": "rain"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "rain": "1",
+              "w": "rain"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 2,
+            "vars": {
+              "rain": "1",
+              "w": "sun"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "rain": "1",
+              "w": "sun"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "rain": "1",
+              "w": "rain"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "rain": "1",
+              "w": "rain"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "rain": "2",
+              "w": "rain"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 5,
+            "vars": {
+              "rain": "2",
+              "w": "rain"
+            },
+            "output": "2",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "날씨가 sun, rain, rain, sun이면?",
+          "code": "rain = 0\nfor w in [\"sun\", \"rain\", \"rain\", \"sun\"]:\n    if w == \"rain\":\n        rain += 1\nprint(rain)",
+          "inputs": [],
+          "expected": "2",
+          "hints": [
+            "rain이 몇 번이지?",
+            "두 번이야."
+          ],
+          "solution": "2"
+        },
+        "coach": "L5와 Unit 9의 개수 세기를 합쳤어요."
+      },
+      {
+        "n": 9,
+        "type": "combo",
+        "title": "Sunny Streak",
+        "goal": "연속 맑은 날과 최고 기록 따라가기",
+        "intro": "맑으면 streak에 1을 더하고, 비가 오면 0으로 돌아가. 매일 best를 max로 확인해.",
+        "code": "streak = 0\nbest = 0\nfor w in [\"sun\", \"rain\"]:\n    if w == \"sun\":\n        streak += 1\n    else:\n        streak = 0\n    best = max(best, streak)\nprint(best)",
+        "inputs": [],
+        "expected": "1",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "streak": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "streak": "0",
+              "best": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "streak": "0",
+              "best": "0",
+              "w": "sun"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "streak": "0",
+              "best": "0",
+              "w": "sun"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 5,
+            "vars": {
+              "streak": "1",
+              "best": "0",
+              "w": "sun"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 8,
+            "vars": {
+              "streak": "1",
+              "best": "1",
+              "w": "sun"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "streak": "1",
+              "best": "1",
+              "w": "rain"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "streak": "1",
+              "best": "1",
+              "w": "rain"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 7,
+            "vars": {
+              "streak": "0",
+              "best": "1",
+              "w": "rain"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 8,
+            "vars": {
+              "streak": "0",
+              "best": "1",
+              "w": "rain"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 9,
+            "vars": {
+              "streak": "0",
+              "best": "1",
+              "w": "rain"
+            },
+            "output": "1",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "날씨가 sun, sun, rain이면 best는?",
+          "code": "streak = 0\nbest = 0\nfor w in [\"sun\", \"sun\", \"rain\"]:\n    if w == \"sun\":\n        streak += 1\n    else:\n        streak = 0\n    best = max(best, streak)\nprint(best)",
+          "inputs": [],
+          "expected": "2",
+          "hints": [
+            "두 번 연속 맑았어.",
+            "비가 와도 best는 2로 남아."
+          ],
+          "solution": "2"
+        },
+        "coach": "Unit 24 L8의 연속 기록에 L6의 max를 붙였어요."
+      },
+      {
+        "n": 10,
+        "type": "mission",
+        "title": "Mission: Fix the Diary",
+        "goal": "잘못 센 날씨를 고치고, 최고 기록을 남기는 빈칸 채우기",
+        "parts": [
+          {
+            "id": "a",
+            "kind": "bug",
+            "title": "Counting the Wrong Days",
+            "guide": "평균 기온과 비 온 날을 보여 주는데 31 3이 나와. 비 온 날은 2일이어야 해. 에러는 없어. 무엇을 세고 있을까?",
+            "code": "temps = [30, 34, 28, 32]\navg = sum(temps) // len(temps)\nrain = 0\nfor w in [\"sun\", \"rain\", \"sun\", \"rain\", \"sun\"]:\n    if w == \"sun\":\n        rain += 1\nprint(avg, rain)",
+            "inputs": [],
+            "expected": "31 2",
+            "hints": [
+              "지금은 어떤 날씨를 세고 있지?",
+              "\"sun\"을 \"rain\"으로 바꿔."
+            ],
+            "solution": "temps = [30, 34, 28, 32]\navg = sum(temps) // len(temps)\nrain = 0\nfor w in [\"sun\", \"rain\", \"sun\", \"rain\", \"sun\"]:\n    if w == \"rain\":\n        rain += 1\nprint(avg, rain)"
+          },
+          {
+            "id": "b",
+            "kind": "blank",
+            "title": "Keep the Best",
+            "guide": "여섯 날 중 가장 긴 연속 맑은 날을 찾아. 빈칸(___)에 지금 연속 기록과 최고 기록 중 큰 값을 넣어 봐. 빈칸을 먼저 채우고 실행해.",
+            "code": "streak = 0\nbest = 0\nfor w in [\"sun\", \"sun\", \"rain\", \"sun\", \"sun\", \"sun\"]:\n    if w == \"sun\":\n        streak += 1\n    else:\n        streak = 0\n    best = ___\nprint(best)",
+            "inputs": [],
+            "expected": "3",
+            "hints": [
+              "L6에서 큰 값을 남길 때 무엇을 썼지?",
+              "best = max(___, ___) 모양이야."
+            ],
+            "solution": "streak = 0\nbest = 0\nfor w in [\"sun\", \"sun\", \"rain\", \"sun\", \"sun\", \"sun\"]:\n    if w == \"sun\":\n        streak += 1\n    else:\n        streak = 0\n    best = max(best, streak)\nprint(best)"
+          }
+        ],
+        "celebrate": "날씨 일기 분석 완료! 비가 온 뒤 3일 연속 맑았어. 캠프에서 진짜 날씨를 적어 와서 리스트를 바꿔 봐!",
+        "coach": "a는 에러 없이 다른 날씨를 세는 버그예요. b는 Unit 24 미션과 같은 max 패턴이에요."
+      }
+    ]
+  },
+  {
+    "id": "unit30",
+    "number": 30,
+    "title": "Night Market Budget",
+    "titleKo": "야시장 예산",
+    "subject": "Money & Math",
+    "concepts": [
+      "a price list",
+      "adding up a basket",
+      "staying in the budget",
+      "money left over",
+      "the cheapest food"
+    ],
+    "theme": {
+      "main": "#40122e",
+      "accent": "#ff9ecf",
+      "soft": "#5c1c43"
+    },
+    "words": {
+      "basket": [
+        "a holder for things you buy",
+        "장바구니"
+      ],
+      "budget": [
+        "the money you can spend",
+        "예산"
+      ],
+      "cheapest": [
+        "costing the least money",
+        "가장 싼"
+      ],
+      "cost": [
+        "to need this much money to buy",
+        "값이 ~이다"
+      ],
+      "everything": [
+        "all things",
+        "모든 것"
+      ],
+      "fresh": [
+        "just made, new",
+        "신선한"
+      ],
+      "juice": [
+        "a drink made from fruit",
+        "주스"
+      ],
+      "kuala": [
+        "part of the city name Kuala Lumpur",
+        "쿠알라(쿠알라룸푸르)"
+      ],
+      "lumpur": [
+        "part of the city name Kuala Lumpur",
+        "룸푸르(쿠알라룸푸르)"
+      ],
+      "mango": [
+        "a sweet yellow fruit",
+        "망고"
+      ],
+      "market": [
+        "a place where people buy and sell",
+        "시장"
+      ],
+      "minus": [
+        "take away, subtract",
+        "빼기"
+      ],
+      "money": [
+        "what you use to buy things",
+        "돈"
+      ],
+      "pay": [
+        "to give money for something",
+        "돈을 내다"
+      ],
+      "price": [
+        "how much something costs",
+        "가격"
+      ],
+      "prices": [
+        "how much things cost",
+        "가격들"
+      ],
+      "ringgit": [
+        "the money used in Malaysia",
+        "링깃(말레이시아 돈)"
+      ],
+      "roti": [
+        "a flat bread from Malaysia",
+        "로티(말레이시아 빵)"
+      ],
+      "rotis": [
+        "flat breads from Malaysia",
+        "로티들"
+      ],
+      "satay": [
+        "meat on a stick, cooked over fire",
+        "사테(꼬치구이)"
+      ],
+      "satays": [
+        "sticks of grilled meat",
+        "사테들"
+      ],
+      "shopping": [
+        "buying things",
+        "쇼핑, 장보기"
+      ],
+      "spend": [
+        "to use money",
+        "쓰다(돈을)"
+      ],
+      "stall": [
+        "a small shop at a market",
+        "노점, 가판대"
+      ],
+      "stalls": [
+        "small shops at a market",
+        "노점들"
+      ],
+      "street": [
+        "a road in a town",
+        "거리"
+      ],
+      "typo": [
+        "a mistake in typing",
+        "오타"
+      ]
+    },
+    "levels": [
+      {
+        "n": 0,
+        "type": "warmup",
+        "title": "Warm-up: Labels and Sums",
+        "goal": "딕셔너리 값 꺼내기, 합계, 누적 순서",
+        "items": [
+          {
+            "kind": "predict",
+            "from": "unit16",
+            "code": "speed = {\"cat\": 30, \"dog\": 25}\nprint(speed[\"cat\"])",
+            "inputs": [],
+            "expected": "30"
+          },
+          {
+            "kind": "predict",
+            "from": "unit29",
+            "code": "temps = [8, 5, 4]\nprint(min(temps), sum(temps))",
+            "inputs": [],
+            "expected": "4 17"
+          },
+          {
+            "kind": "order",
+            "from": "unit5",
+            "prompt": "5를 두 번 더해서 10이 나오게 해 봐. 모두 왼쪽에 맞춰 줘.",
+            "lines": [
+              {
+                "text": "total = 0",
+                "indent": 0
+              },
+              {
+                "text": "total += 5",
+                "indent": 0
+              },
+              {
+                "text": "total += 5",
+                "indent": 0
+              },
+              {
+                "text": "print(total)",
+                "indent": 0
+              }
+            ],
+            "inputs": [],
+            "expected": "10"
+          }
+        ],
+        "coach": "오늘은 딕셔너리를 가격표로 써요."
+      },
+      {
+        "n": 1,
+        "type": "reading",
+        "title": "Read: Shopping at the Night Market",
+        "goal": "가격표로 합계와 남은 돈을 계산하는 방법 알기",
+        "paragraphs": [
+          "At night, a street in Kuala Lumpur turns into a busy market. There are stalls with satay, fresh juice, roti and mango. You have 20 ringgit to spend. What can you buy without running out of money?",
+          "A price list works like a dictionary. The name of the food is the label, and the price is the value. To add up your basket, look up the price of each food and add it to the total.",
+          "Before you pay, check the total. If the total is less than or equal to your budget, you can buy everything. Then you can find how much money is left. Budget minus total gives the change."
+        ],
+        "predict": {
+          "question": "What will you learn about in this story?",
+          "choices": [
+            "How to plan shopping with a budget",
+            "How to cook satay",
+            "How to build a market stall"
+          ],
+          "answer": 0
+        },
+        "numberNotes": [
+          {
+            "number": "20",
+            "note": "야시장에서 쓸 수 있는 돈(링깃)"
+          },
+          null,
+          null
+        ],
+        "keySentences": [
+          "You have 20 ringgit to spend.",
+          "The name of the food is the label, and the price is the value.",
+          "Budget minus total gives the change."
+        ],
+        "keyReasons": [
+          "쓸 수 있는 돈, 즉 예산이야.",
+          "Unit 16의 딕셔너리와 같아. 이름표는 음식, 값은 가격이야.",
+          "남은 돈을 구하는 방법이야."
+        ],
+        "coach": "가격은 수업용으로 정한 가상 가격이에요(사테 8, 주스 5, 로티 4, 망고 7링깃)."
+      },
+      {
+        "n": 2,
+        "type": "math",
+        "title": "Think: Plan Your Basket",
+        "goal": "가격 합계와 남은 돈 구하기 · 숫자만 입력해 봐 (사테 8, 주스 5, 로티 4, 망고 7)",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Satay is 8, juice is 5 and roti is 4. How much do all three cost?",
+            "answers": [
+              "17"
+            ],
+            "hint": "세 가격을 더해 봐.",
+            "wrongHints": {
+              "13": "로티 가격 4도 함께 더해야 해."
+            }
+          },
+          {
+            "id": "q2",
+            "prompt": "You have 20 ringgit and spend 17. How much is left?",
+            "answers": [
+              "3"
+            ],
+            "hint": "20에서 17을 빼 봐.",
+            "wrongHints": {
+              "17": "쓴 돈이 아니라 예산에서 빼고 남은 돈이야.",
+              "37": "더하는 게 아니라 20에서 17을 빼야 해."
+            }
+          },
+          {
+            "id": "q3",
+            "prompt": "Two satays and one mango cost 23. Your budget is 20. How much more money do you need?",
+            "answers": [
+              "3"
+            ],
+            "hint": "23에서 20을 빼 봐.",
+            "wrongHints": {
+              "23": "총 가격이 아니라 모자란 돈이야. 23에서 20을 빼 봐."
+            }
+          },
+          {
+            "id": "q4",
+            "prompt": "The prices are 8, 5, 4 and 7. What is the cheapest price?",
+            "answers": [
+              "4"
+            ],
+            "hint": "가장 작은 수를 찾아.",
+            "wrongHints": {
+              "8": "가장 비싼 게 아니라 가장 싼 가격이야."
+            }
+          },
+          {
+            "id": "q5",
+            "prompt": "Roti is 4 ringgit. How many rotis can you buy with 20 ringgit?",
+            "answers": [
+              "5"
+            ],
+            "hint": "20을 4로 나눠 봐.",
+            "wrongHints": {
+              "16": "남은 돈이 아니라 살 수 있는 개수야. 20을 4로 나눠 봐."
+            }
+          }
+        ],
+        "coach": "2번과 3번은 '남은 돈'과 '모자란 돈'을 구별하는 문제예요. 둘 다 빼기예요."
+      },
+      {
+        "n": 3,
+        "type": "concept",
+        "title": "Read the Price List",
+        "goal": "가격표 딕셔너리에서 가격 꺼내기",
+        "explain": "Put the name of the food in brackets to get its price.",
+        "example": "menu = {\"satay\": 8, \"juice\": 5}\nprint(menu[\"satay\"])",
+        "predicts": [
+          {
+            "code": "menu = {\"satay\": 8, \"juice\": 5}\nprint(menu[\"juice\"])",
+            "inputs": [],
+            "expected": "5"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "새 음식을 추가하고 꺼내 봐.",
+          "code": "menu = {\"satay\": 8}\nmenu[\"mango\"] = 7\nprint(menu[\"mango\"])",
+          "inputs": [],
+          "expected": "7",
+          "hints": [
+            "Unit 16에서 이름표를 추가한 방법이야.",
+            "mango의 값은 7이야."
+          ],
+          "solution": "7"
+        },
+        "coach": "Unit 16의 딕셔너리를 가격표로 써요."
+      },
+      {
+        "n": 4,
+        "type": "concept",
+        "title": "Two Foods",
+        "goal": "두 음식의 가격 더하기",
+        "explain": "Look up each price, then add them.",
+        "example": "menu = {\"satay\": 8, \"juice\": 5}\ntotal = menu[\"satay\"] + menu[\"juice\"]\nprint(total)",
+        "predicts": [
+          {
+            "code": "menu = {\"roti\": 4, \"mango\": 7}\nprint(menu[\"roti\"] + menu[\"mango\"])",
+            "inputs": [],
+            "expected": "11"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "사테를 두 개 사면?",
+          "code": "menu = {\"satay\": 8}\nprint(menu[\"satay\"] * 2)",
+          "inputs": [],
+          "expected": "16",
+          "hints": [
+            "한 개에 8이야.",
+            "8 × 2야."
+          ],
+          "solution": "16"
+        },
+        "coach": "가격을 꺼낸 다음에는 보통 숫자처럼 더하고 곱할 수 있어요."
+      },
+      {
+        "n": 5,
+        "type": "concept",
+        "title": "In the Budget?",
+        "goal": "합계가 예산 안에 드는지 확인하기",
+        "explain": "<= means less than or equal to. If the total is not more than the budget, you can buy it.",
+        "example": "budget = 20\ntotal = 16\nif total <= budget:\n    print(\"ok\")",
+        "predicts": [
+          {
+            "code": "budget = 20\ntotal = 23\nif total <= budget:\n    print(\"ok\")\nprint(\"check\")",
+            "inputs": [],
+            "expected": "check"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "딱 20이면?",
+          "code": "budget = 20\ntotal = 20\nprint(total <= budget)",
+          "inputs": [],
+          "expected": "True",
+          "hints": [
+            "20 <= 20은 True일까?",
+            "같아도 괜찮아서 True야."
+          ],
+          "solution": "True"
+        },
+        "coach": "<= 는 '작거나 같다'예요. 예산과 딱 같아도 살 수 있어요."
+      },
+      {
+        "n": 6,
+        "type": "concept",
+        "title": "Money Left",
+        "goal": "예산에서 합계를 빼서 남은 돈 구하기",
+        "explain": "Budget minus total is the money you have left.",
+        "example": "budget = 20\ntotal = 14\nleft = budget - total\nprint(left)",
+        "predicts": [
+          {
+            "code": "budget = 20\ntotal = 17\nprint(budget - total)",
+            "inputs": [],
+            "expected": "3"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "로티 하나를 더 사면 남은 돈은?",
+          "code": "left = 6\nleft -= 4\nprint(left)",
+          "inputs": [],
+          "expected": "2",
+          "hints": [
+            "로티는 4링깃이야.",
+            "6 - 4야."
+          ],
+          "solution": "2"
+        },
+        "coach": "남은 돈은 늘 0 이상이 되도록 숫자를 맞췄어요."
+      },
+      {
+        "n": 7,
+        "type": "concept",
+        "title": "The Cheapest",
+        "goal": "min으로 가장 싼 가격 찾기",
+        "explain": "min gives the smallest number in a list.",
+        "example": "prices = [8, 5, 4]\nprint(min(prices))",
+        "predicts": [
+          {
+            "code": "prices = [12, 6, 9]\nprint(min(prices))",
+            "inputs": [],
+            "expected": "6"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "가장 싼 것은 몇 번 칸에 있을까?",
+          "code": "prices = [8, 5, 4, 7]\nprint(prices.index(min(prices)))",
+          "inputs": [],
+          "expected": "2",
+          "hints": [
+            "가장 싼 가격은 4야.",
+            "4는 2번 칸에 있어."
+          ],
+          "solution": "2"
+        },
+        "coach": "Unit 10의 min이에요. 도전은 Unit 29 L3처럼 .index와 함께 써요."
+      },
+      {
+        "n": 8,
+        "type": "combo",
+        "title": "Fill the Basket",
+        "goal": "장바구니의 음식 가격 더하기",
+        "intro": "item이 바뀔 때마다 그 가격을 total에 더해.",
+        "code": "menu = {\"satay\": 8, \"juice\": 5}\ntotal = 0\nfor item in [\"satay\", \"juice\", \"satay\"]:\n    total += menu[item]\nprint(total)",
+        "inputs": [],
+        "expected": "21",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "menu": "{'satay': 8, 'juice': 5}"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "menu": "{'satay': 8, 'juice': 5}",
+              "total": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "menu": "{'satay': 8, 'juice': 5}",
+              "total": "0",
+              "item": "satay"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "menu": "{'satay': 8, 'juice': 5}",
+              "total": "8",
+              "item": "satay"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "menu": "{'satay': 8, 'juice': 5}",
+              "total": "8",
+              "item": "juice"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "menu": "{'satay': 8, 'juice': 5}",
+              "total": "13",
+              "item": "juice"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "menu": "{'satay': 8, 'juice': 5}",
+              "total": "13",
+              "item": "satay"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "menu": "{'satay': 8, 'juice': 5}",
+              "total": "21",
+              "item": "satay"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 5,
+            "vars": {
+              "menu": "{'satay': 8, 'juice': 5}",
+              "total": "21",
+              "item": "satay"
+            },
+            "output": "21",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "주스, 주스, 사테를 사면?",
+          "code": "menu = {\"satay\": 8, \"juice\": 5}\ntotal = 0\nfor item in [\"juice\", \"juice\", \"satay\"]:\n    total += menu[item]\nprint(total)",
+          "inputs": [],
+          "expected": "18",
+          "hints": [
+            "5 + 5 + 8이야.",
+            "18이야."
+          ],
+          "solution": "18"
+        },
+        "coach": "Unit 5의 누적에 딕셔너리 가격표를 썼어요. item이 이름표 역할을 해요."
+      },
+      {
+        "n": 9,
+        "type": "combo",
+        "title": "Can I Buy It?",
+        "goal": "예산 안이면 남은 돈 구하기",
+        "intro": "합계가 예산보다 작거나 같으면 남은 돈을 구하고, 넘으면 0으로 해.",
+        "code": "menu = {\"satay\": 8, \"roti\": 4}\nbudget = 15\ntotal = menu[\"satay\"] + menu[\"roti\"]\nif total <= budget:\n    left = budget - total\nelse:\n    left = 0\nprint(left)",
+        "inputs": [],
+        "expected": "3",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "menu": "{'satay': 8, 'roti': 4}"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "menu": "{'satay': 8, 'roti': 4}",
+              "budget": "15"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "menu": "{'satay': 8, 'roti': 4}",
+              "budget": "15",
+              "total": "12"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 4,
+            "vars": {
+              "menu": "{'satay': 8, 'roti': 4}",
+              "budget": "15",
+              "total": "12"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 5,
+            "vars": {
+              "menu": "{'satay': 8, 'roti': 4}",
+              "budget": "15",
+              "total": "12",
+              "left": "3"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 8,
+            "vars": {
+              "menu": "{'satay': 8, 'roti': 4}",
+              "budget": "15",
+              "total": "12",
+              "left": "3"
+            },
+            "output": "3",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "예산이 10이면 left는?",
+          "code": "menu = {\"satay\": 8, \"roti\": 4}\nbudget = 10\ntotal = menu[\"satay\"] + menu[\"roti\"]\nif total <= budget:\n    left = budget - total\nelse:\n    left = 0\nprint(left)",
+          "inputs": [],
+          "expected": "0",
+          "hints": [
+            "합계 12는 10보다 커.",
+            "else로 가서 0이 돼."
+          ],
+          "solution": "0"
+        },
+        "coach": "L5의 <= 와 L6의 빼기를 if/else로 합쳤어요."
+      },
+      {
+        "n": 10,
+        "type": "mission",
+        "title": "Mission: Market Night",
+        "goal": "이름표 오타를 고치고, 남은 돈을 출력하는 빈칸 채우기",
+        "parts": [
+          {
+            "id": "a",
+            "kind": "bug",
+            "title": "A Typo in the Basket",
+            "guide": "세 가지를 사서 합계를 구하는데 KeyError가 나. 에러 메시지에 나온 이름표를 가격표와 비교해 봐.",
+            "code": "menu = {\"satay\": 8, \"juice\": 5, \"roti\": 4}\ntotal = 0\nfor item in [\"satay\", \"juic\", \"roti\"]:\n    total += menu[item]\nprint(total)",
+            "inputs": [],
+            "expected": "17",
+            "hints": [
+              "가격표에 있는 이름표와 글자 하나까지 같아야 해.",
+              "\"juic\"에 빠진 글자를 넣어."
+            ],
+            "solution": "menu = {\"satay\": 8, \"juice\": 5, \"roti\": 4}\ntotal = 0\nfor item in [\"satay\", \"juice\", \"roti\"]:\n    total += menu[item]\nprint(total)"
+          },
+          {
+            "id": "b",
+            "kind": "blank",
+            "title": "What Is Left?",
+            "guide": "사테, 로티, 주스를 사. 예산 안에 들면 남은 돈을 보여 줘. 빈칸(___)에 남은 돈을 구하는 식을 써 봐. 빈칸을 먼저 채우고 실행해.",
+            "code": "menu = {\"satay\": 8, \"juice\": 5, \"roti\": 4}\nbudget = 20\ntotal = 0\nfor item in [\"satay\", \"roti\", \"juice\"]:\n    total += menu[item]\nif total <= budget:\n    print(___)\nelse:\n    print(\"over\")",
+            "inputs": [],
+            "expected": "3",
+            "hints": [
+              "남은 돈은 무엇에서 무엇을 빼야 할까?",
+              "print(___ - ___) 모양이야."
+            ],
+            "solution": "menu = {\"satay\": 8, \"juice\": 5, \"roti\": 4}\nbudget = 20\ntotal = 0\nfor item in [\"satay\", \"roti\", \"juice\"]:\n    total += menu[item]\nif total <= budget:\n    print(budget - total)\nelse:\n    print(\"over\")"
+          }
+        ],
+        "celebrate": "야시장 성공! 17링깃을 쓰고 3링깃이 남았어.",
+        "coach": "a는 실제로 KeyError가 나요. Unit 16 미션과 같은 이름표 오타예요."
+      }
+    ]
+  },
+  {
+    "id": "unit31",
+    "number": 31,
+    "title": "Piano Keys Pattern",
+    "titleKo": "피아노 건반 규칙",
+    "subject": "Music & Math",
+    "concepts": [
+      "remainder by 7",
+      "back to 0 every 7",
+      "a list of notes",
+      "finding a note with %",
+      "the same note"
+    ],
+    "theme": {
+      "main": "#1c1c3a",
+      "accent": "#e0e0ff",
+      "soft": "#2b2b55"
+    },
+    "words": {
+      "fa": [
+        "the fourth note: do re mi fa",
+        "파(음 이름)"
+      ],
+      "guitar": [
+        "a music instrument with strings",
+        "기타"
+      ],
+      "key": [
+        "a part of a piano you press",
+        "건반"
+      ],
+      "keys": [
+        "parts of a piano you press",
+        "건반들"
+      ],
+      "la": [
+        "the sixth note",
+        "라(음 이름)"
+      ],
+      "mi": [
+        "the third note",
+        "미(음 이름)"
+      ],
+      "piano": [
+        "a music instrument with black and white keys",
+        "피아노"
+      ],
+      "re": [
+        "the second note",
+        "레(음 이름)"
+      ],
+      "si": [
+        "the seventh note",
+        "시(음 이름)"
+      ],
+      "sol": [
+        "the fifth note",
+        "솔(음 이름)"
+      ],
+      "tune": [
+        "to make an instrument sound right",
+        "조율하다"
+      ],
+      "white": [
+        "the color of snow",
+        "흰색의"
+      ],
+      "wrong": [
+        "not right",
+        "틀린"
+      ]
+    },
+    "levels": [
+      {
+        "n": 0,
+        "type": "warmup",
+        "title": "Warm-up: Remainders and Lists",
+        "goal": "나머지, 리스트 번호, for 순서",
+        "items": [
+          {
+            "kind": "predict",
+            "from": "unit20",
+            "code": "print(9 % 2)",
+            "inputs": [],
+            "expected": "1"
+          },
+          {
+            "kind": "predict",
+            "from": "unit7",
+            "code": "notes = [\"do\", \"re\", \"mi\"]\nprint(notes[2])",
+            "inputs": [],
+            "expected": "mi"
+          },
+          {
+            "kind": "order",
+            "from": "unit4",
+            "prompt": "0부터 2까지 보여 주게 놓아 봐. 보여 주는 줄만 → 한 번 눌러 줘.",
+            "lines": [
+              {
+                "text": "for n in range(3):",
+                "indent": 0
+              },
+              {
+                "text": "print(n)",
+                "indent": 1
+              }
+            ],
+            "inputs": [],
+            "expected": "0\n1\n2"
+          }
+        ],
+        "coach": "첫 문제의 % 가 오늘의 주인공이에요."
+      },
+      {
+        "n": 1,
+        "type": "reading",
+        "title": "Read: Seven Notes Again and Again",
+        "goal": "건반 번호를 7로 나눈 나머지로 음 이름을 찾는 방법 알기",
+        "paragraphs": [
+          "Look at the white keys on a piano. The notes go do, re, mi, fa, sol, la, si. Then the next key is do again! The same 7 notes repeat again and again, from the left end of the piano to the right end.",
+          "Let's number the white keys from 0. Key 0 is do, key 1 is re, and key 6 is si. Key 7 is do again, because the pattern starts over. Key 8 is re, and key 9 is mi.",
+          "How can Python find the note of any key? Divide the key number by 7 and keep the remainder. The remainder is always from 0 to 6, so it picks one of the 7 notes in the list."
+        ],
+        "predict": {
+          "question": "What will you learn about in this story?",
+          "choices": [
+            "How piano notes repeat",
+            "How to tune a guitar",
+            "How to build a piano"
+          ],
+          "answer": 0
+        },
+        "numberNotes": [
+          {
+            "number": "7",
+            "note": "반복되는 음의 개수"
+          },
+          {
+            "number": "9",
+            "note": "미(mi)가 되는 건반 번호"
+          },
+          null
+        ],
+        "keySentences": [
+          "The same 7 notes repeat again and again, from the left end of the piano to the right end.",
+          "Key 7 is do again, because the pattern starts over.",
+          "Divide the key number by 7 and keep the remainder."
+        ],
+        "keyReasons": [
+          "7개 음이 계속 반복돼. 그래서 % 7을 써.",
+          "7번 건반에서 처음으로 돌아가.",
+          "나머지가 음 리스트의 번호가 돼."
+        ],
+        "coach": "피아노 흰 건반 7개만 다뤄요. Unit 6의 암호 원판처럼 끝에서 처음으로 돌아가는 규칙이에요."
+      },
+      {
+        "n": 2,
+        "type": "math",
+        "title": "Think: Remainders by 7",
+        "goal": "7로 나눈 나머지와 건반 번호 구하기 · 숫자만 입력해 봐 (0=도, 1=레, 2=미 …)",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "What is 10 % 7?",
+            "answers": [
+              "3"
+            ],
+            "hint": "10에서 7을 한 번 빼 봐.",
+            "wrongHints": {
+              "1": "몫이 아니라 7로 나누고 남은 나머지야."
+            }
+          },
+          {
+            "id": "q2",
+            "prompt": "What is 14 % 7?",
+            "answers": [
+              "0"
+            ],
+            "hint": "14는 7로 나누어떨어져.",
+            "wrongHints": {
+              "2": "14 ÷ 7의 몫은 2지만 나머지는 딱 떨어져서 0이야."
+            }
+          },
+          {
+            "id": "q3",
+            "prompt": "What is 23 % 7?",
+            "answers": [
+              "2"
+            ],
+            "hint": "7 × 3 = 21이야.",
+            "wrongHints": {
+              "3": "3은 몫이야. 23에서 21을 뺀 나머지를 구해 봐."
+            }
+          },
+          {
+            "id": "q4",
+            "prompt": "From key 0 to key 14, how many keys are do?",
+            "answers": [
+              "3"
+            ],
+            "hint": "나머지가 0인 건반을 찾아 봐.",
+            "wrongHints": {
+              "2": "0번 건반도 도야. 0, 7, 14를 다 세어 봐.",
+              "15": "전체 건반 수가 아니라 도만 세야 해."
+            }
+          },
+          {
+            "id": "q5",
+            "prompt": "Key 2 is mi. Two groups of 7 keys higher, which key is mi again?",
+            "answers": [
+              "16"
+            ],
+            "hint": "7을 두 번 더해 봐.",
+            "wrongHints": {
+              "9": "7을 한 번만 더했어. 한 번 더 더해 봐."
+            }
+          }
+        ],
+        "coach": "1번과 3번은 몫과 나머지를 구별하는 문제예요."
+      },
+      {
+        "n": 3,
+        "type": "concept",
+        "title": "Remainder by 7",
+        "goal": "7로 나눈 나머지 구하기",
+        "explain": "n % 7 is what is left after taking away as many 7s as you can.",
+        "example": "print(10 % 7)",
+        "predicts": [
+          {
+            "code": "print(15 % 7)",
+            "inputs": [],
+            "expected": "1"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "몫과 나머지를 함께 보여 줘.",
+          "code": "print(10 // 7, 10 % 7)",
+          "inputs": [],
+          "expected": "1 3",
+          "hints": [
+            "// 는 몫, % 는 나머지야.",
+            "10은 7이 한 번 들어가고 3이 남아."
+          ],
+          "solution": "1 3"
+        },
+        "coach": "Unit 1의 //, % 를 다시 써요."
+      },
+      {
+        "n": 4,
+        "type": "concept",
+        "title": "Back to 0",
+        "goal": "7마다 나머지가 0으로 돌아오기",
+        "explain": "The remainder grows to 6, then goes back to 0 at 7.",
+        "example": "for n in [6, 7, 8]:\n    print(n % 7)",
+        "predicts": [
+          {
+            "code": "for n in [13, 14, 15]:\n    print(n % 7)",
+            "inputs": [],
+            "expected": "6\n0\n1"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "0부터 7까지 나머지를 모두 보여 줘. 마지막 수는?",
+          "code": "for n in range(8):\n    last = n % 7\nprint(last)",
+          "inputs": [],
+          "expected": "0",
+          "hints": [
+            "n이 7일 때 나머지는?",
+            "7 % 7은 0이야."
+          ],
+          "solution": "0"
+        },
+        "coach": "나머지는 0에서 6 사이만 나와요. 그래서 음 7개 중 하나를 고를 수 있어요."
+      },
+      {
+        "n": 5,
+        "type": "concept",
+        "title": "A List of Notes",
+        "goal": "음 이름 리스트에서 꺼내기",
+        "explain": "Put the seven notes in a list. Number 0 is do and number 6 is si.",
+        "example": "notes = [\"do\", \"re\", \"mi\", \"fa\", \"sol\", \"la\", \"si\"]\nprint(notes[2])",
+        "predicts": [
+          {
+            "code": "notes = [\"do\", \"re\", \"mi\", \"fa\", \"sol\", \"la\", \"si\"]\nprint(notes[6])",
+            "inputs": [],
+            "expected": "si"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "음이 몇 개일까?",
+          "code": "notes = [\"do\", \"re\", \"mi\", \"fa\", \"sol\", \"la\", \"si\"]\nprint(len(notes))",
+          "inputs": [],
+          "expected": "7",
+          "hints": [
+            "리스트에 이름이 몇 개 있지?",
+            "도부터 시까지 7개야."
+          ],
+          "solution": "7"
+        },
+        "coach": "Unit 7의 리스트 번호예요. 번호가 0부터 시작해요."
+      },
+      {
+        "n": 6,
+        "type": "concept",
+        "title": "Find the Note",
+        "goal": "나머지로 음 이름 찾기",
+        "explain": "First find n % 7, then use it as the number in the notes list.",
+        "example": "notes = [\"do\", \"re\", \"mi\", \"fa\", \"sol\", \"la\", \"si\"]\nidx = 9 % 7\nprint(notes[idx])",
+        "predicts": [
+          {
+            "code": "notes = [\"do\", \"re\", \"mi\", \"fa\", \"sol\", \"la\", \"si\"]\nidx = 13 % 7\nprint(notes[idx])",
+            "inputs": [],
+            "expected": "si"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "21번 건반은 무슨 음일까?",
+          "code": "notes = [\"do\", \"re\", \"mi\", \"fa\", \"sol\", \"la\", \"si\"]\nprint(notes[21 % 7])",
+          "inputs": [],
+          "expected": "do",
+          "hints": [
+            "21 % 7부터 구해 봐.",
+            "나머지 0은 do야."
+          ],
+          "solution": "do"
+        },
+        "coach": "두 단계예요: 나머지 구하기 → 그 번호의 음 꺼내기."
+      },
+      {
+        "n": 7,
+        "type": "concept",
+        "title": "The Same Note",
+        "goal": "두 건반이 같은 음인지 확인하기 · True나 False로 답해",
+        "explain": "Two keys play the same note when their remainders by 7 are the same.",
+        "example": "print(1 % 7 == 8 % 7)",
+        "predicts": [
+          {
+            "code": "print(2 % 7 == 10 % 7)",
+            "inputs": [],
+            "expected": "False"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "3번과 17번 건반은 같은 음일까?",
+          "code": "print(3 % 7 == 17 % 7)",
+          "inputs": [],
+          "expected": "True",
+          "hints": [
+            "17 % 7은 3이야.",
+            "둘 다 3이라서 True야."
+          ],
+          "solution": "True"
+        },
+        "coach": "나머지가 같으면 같은 음이에요. 옥타브만 달라요."
+      },
+      {
+        "n": 8,
+        "type": "combo",
+        "title": "Play Two Keys",
+        "goal": "건반 번호를 음 이름으로 바꾸기",
+        "intro": "n마다 나머지 idx를 구하고, 그 번호의 음을 보여 줘.",
+        "code": "notes = [\"do\", \"re\", \"mi\", \"fa\", \"sol\", \"la\", \"si\"]\nfor n in [7, 9]:\n    idx = n % 7\n    print(notes[idx])",
+        "inputs": [],
+        "expected": "do\nmi",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "notes": "['do', 're', 'mi', 'fa', 'sol', 'la', 'si']"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "notes": "['do', 're', 'mi', 'fa', 'sol', 'la', 'si']",
+              "n": "7"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "notes": "['do', 're', 'mi', 'fa', 'sol', 'la', 'si']",
+              "n": "7",
+              "idx": "0"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 4,
+            "vars": {
+              "notes": "['do', 're', 'mi', 'fa', 'sol', 'la', 'si']",
+              "n": "7",
+              "idx": "0"
+            },
+            "output": "do",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "notes": "['do', 're', 'mi', 'fa', 'sol', 'la', 'si']",
+              "n": "9",
+              "idx": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "notes": "['do', 're', 'mi', 'fa', 'sol', 'la', 'si']",
+              "n": "9",
+              "idx": "2"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 4,
+            "vars": {
+              "notes": "['do', 're', 'mi', 'fa', 'sol', 'la', 'si']",
+              "n": "9",
+              "idx": "2"
+            },
+            "output": "mi",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "건반 11과 14는?",
+          "code": "notes = [\"do\", \"re\", \"mi\", \"fa\", \"sol\", \"la\", \"si\"]\nfor n in [11, 14]:\n    idx = n % 7\n    print(notes[idx])",
+          "inputs": [],
+          "expected": "sol\ndo",
+          "hints": [
+            "11 % 7은 4, 14 % 7은 0이야.",
+            "4번은 sol, 0번은 do야."
+          ],
+          "solution": "sol\ndo"
+        },
+        "coach": "L6의 두 단계를 반복에 넣었어요."
+      },
+      {
+        "n": 9,
+        "type": "combo",
+        "title": "Count the Do Keys",
+        "goal": "나머지가 0인 건반(도) 세기",
+        "intro": "n % 7이 0이면 도야. count를 1 늘려.",
+        "code": "count = 0\nfor n in [0, 5, 7]:\n    if n % 7 == 0:\n        count += 1\nprint(count)",
+        "inputs": [],
+        "expected": "2",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "count": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "count": "0",
+              "n": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "count": "0",
+              "n": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "count": "1",
+              "n": "0"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 2,
+            "vars": {
+              "count": "1",
+              "n": "5"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "count": "1",
+              "n": "5"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "count": "1",
+              "n": "7"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "count": "1",
+              "n": "7"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "count": "2",
+              "n": "7"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 5,
+            "vars": {
+              "count": "2",
+              "n": "7"
+            },
+            "output": "2",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "건반 7, 8, 14, 20이면?",
+          "code": "count = 0\nfor n in [7, 8, 14, 20]:\n    if n % 7 == 0:\n        count += 1\nprint(count)",
+          "inputs": [],
+          "expected": "2",
+          "hints": [
+            "나머지가 0인 수를 찾아.",
+            "7과 14야."
+          ],
+          "solution": "2"
+        },
+        "coach": "Unit 20의 짝수 확인(% 2 == 0)과 같은 모양이에요."
+      },
+      {
+        "n": 10,
+        "type": "mission",
+        "title": "Mission: The Piano Machine",
+        "goal": "나누는 수를 고치고, 나머지를 구하는 한 줄 쓰기",
+        "parts": [
+          {
+            "id": "a",
+            "kind": "bug",
+            "title": "Wrong Number",
+            "guide": "7번과 14번 건반은 둘 다 do여야 하는데 re와 mi가 나와. 에러는 없어. 몇으로 나누고 있을까?",
+            "code": "notes = [\"do\", \"re\", \"mi\", \"fa\", \"sol\", \"la\", \"si\"]\nfor n in [7, 14]:\n    idx = n % 6\n    print(notes[idx])",
+            "inputs": [],
+            "expected": "do\ndo",
+            "hints": [
+              "음은 몇 개마다 반복되지?",
+              "% 6을 % ___로 고쳐."
+            ],
+            "solution": "notes = [\"do\", \"re\", \"mi\", \"fa\", \"sol\", \"la\", \"si\"]\nfor n in [7, 14]:\n    idx = n % 7\n    print(notes[idx])"
+          },
+          {
+            "id": "b",
+            "kind": "blank",
+            "title": "Count Every Do",
+            "guide": "0번부터 14번까지 건반 중 do가 몇 개인지 세어 봐. 빈칸(___) 줄에 건반 번호의 나머지를 idx에 담는 한 줄을 써 봐. 빈칸 줄을 먼저 쓰고 실행해 봐.",
+            "code": "notes = [\"do\", \"re\", \"mi\", \"fa\", \"sol\", \"la\", \"si\"]\ncount = 0\nfor n in range(15):\n    ___\n    if notes[idx] == \"do\":\n        count += 1\nprint(count)",
+            "inputs": [],
+            "expected": "3",
+            "hints": [
+              "건반 번호 n을 7로 나눈 나머지가 필요해.",
+              "idx = ___ % ___ 모양이야."
+            ],
+            "solution": "notes = [\"do\", \"re\", \"mi\", \"fa\", \"sol\", \"la\", \"si\"]\ncount = 0\nfor n in range(15):\n    idx = n % 7\n    if notes[idx] == \"do\":\n        count += 1\nprint(count)"
+          }
+        ],
+        "celebrate": "피아노 기계 완성! 0, 7, 14번 건반이 모두 do야. 수학 4번과 같지?",
+        "coach": "a는 에러 없이 음이 밀리는 버그예요. 피아노 레슨 때 건반 번호를 붙여 보면 더 재미있어요."
+      }
+    ]
+  },
+  {
+    "id": "unit32",
+    "number": 32,
+    "title": "Sports Day Scoreboard",
+    "titleKo": "운동회 점수판",
+    "subject": "Sports & Math",
+    "concepts": [
+      "adding to a team",
+      "adding after every game",
+      "who is winning?",
+      "a new team",
+      "a tie"
+    ],
+    "theme": {
+      "main": "#3a0f0f",
+      "accent": "#ffd36b",
+      "soft": "#561a1a"
+    },
+    "words": {
+      "green": [
+        "the color of grass",
+        "초록색"
+      ],
+      "mistake": [
+        "something done wrong",
+        "실수"
+      ],
+      "paint": [
+        "to put color on something",
+        "칠하다"
+      ],
+      "prices": [
+        "how much things cost",
+        "가격들"
+      ],
+      "relay": [
+        "a race where team members take turns",
+        "이어달리기"
+      ],
+      "slow": [
+        "not fast",
+        "느린"
+      ],
+      "sports": [
+        "games like running and ball games",
+        "운동, 스포츠"
+      ],
+      "tie": [
+        "the same score",
+        "동점"
+      ],
+      "tug": [
+        "a strong pull",
+        "잡아당기기"
+      ],
+      "war": [
+        "a big fight",
+        "전쟁(줄다리기: tug of war)"
+      ],
+      "winners": [
+        "people or teams who win",
+        "이긴 사람들(팀들)"
+      ]
+    },
+    "levels": [
+      {
+        "n": 0,
+        "type": "warmup",
+        "title": "Warm-up: Counts and Prices",
+        "goal": "딕셔너리 세기, 가격 꺼내기, in 순서",
+        "items": [
+          {
+            "kind": "predict",
+            "from": "unit19",
+            "code": "counts = {\"red\": 0}\ncounts[\"red\"] += 1\ncounts[\"red\"] += 1\nprint(counts[\"red\"])",
+            "inputs": [],
+            "expected": "2"
+          },
+          {
+            "kind": "predict",
+            "from": "unit30",
+            "code": "menu = {\"satay\": 8, \"roti\": 4}\nprint(menu[\"roti\"])",
+            "inputs": [],
+            "expected": "4"
+          },
+          {
+            "kind": "order",
+            "from": "unit19",
+            "prompt": "점수판에 red가 있으면 1을 더하게 놓아 봐. 더하는 줄만 → 한 번 눌러 줘.",
+            "lines": [
+              {
+                "text": "scores = {\"red\": 2}",
+                "indent": 0
+              },
+              {
+                "text": "if \"red\" in scores:",
+                "indent": 0
+              },
+              {
+                "text": "scores[\"red\"] += 1",
+                "indent": 1
+              },
+              {
+                "text": "print(scores[\"red\"])",
+                "indent": 0
+              }
+            ],
+            "inputs": [],
+            "expected": "3"
+          }
+        ],
+        "coach": "Unit 19의 개수 세기를 오늘은 점수 더하기로 써요."
+      },
+      {
+        "n": 1,
+        "type": "reading",
+        "title": "Read: The Sports Day Scoreboard",
+        "goal": "경기마다 팀 점수를 딕셔너리에 더하는 방법 알기",
+        "paragraphs": [
+          "It is sports day at school. The red team, the blue team and the green team play many games, like relay races and tug of war. The winner of each game gets 10 points. Who will win the whole day?",
+          "Writing every score on paper is slow, and it is easy to make a mistake. A dictionary can be the scoreboard. The team name is the label, and the score is the value. After each game, add 10 to the winning team.",
+          "Sometimes a team wins for the first time, and it is not on the board yet. Then Python must add the team first. At the end of the day, compare the scores to find the winner, or a tie."
+        ],
+        "predict": {
+          "question": "What will you learn about in this story?",
+          "choices": [
+            "How to keep score for teams",
+            "How to run faster",
+            "How to paint a flag"
+          ],
+          "answer": 0
+        },
+        "numberNotes": [
+          {
+            "number": "10",
+            "note": "경기 하나를 이기면 받는 점수"
+          },
+          null,
+          null
+        ],
+        "keySentences": [
+          "The winner of each game gets 10 points.",
+          "The team name is the label, and the score is the value.",
+          "Then Python must add the team first."
+        ],
+        "keyReasons": [
+          "경기마다 이긴 팀이 10점을 받아.",
+          "Unit 16의 딕셔너리를 점수판으로 써.",
+          "없는 팀에 더하면 KeyError가 나. 먼저 등록해야 해."
+        ],
+        "coach": "운동회 점수는 가상 설정이에요. Unit 19의 '없으면 새로 만들고, 있으면 더하기'를 다시 써요."
+      },
+      {
+        "n": 2,
+        "type": "math",
+        "title": "Think: Team Points",
+        "goal": "팀 점수 합과 차이 구하기 · 숫자만 입력해 봐",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "The red team gets 15, 20 and 10 points. How many points does it have?",
+            "answers": [
+              "45"
+            ],
+            "hint": "세 점수를 더해 봐.",
+            "wrongHints": {
+              "35": "마지막 10점도 빼먹지 말고 더해 봐."
+            }
+          },
+          {
+            "id": "q2",
+            "prompt": "Red has 45 points and blue has 38 points. What is the difference?",
+            "answers": [
+              "7"
+            ],
+            "hint": "45에서 38을 빼 봐.",
+            "wrongHints": {
+              "83": "두 팀 합계가 아니라 몇 점 차이인지 빼야 해."
+            }
+          },
+          {
+            "id": "q3",
+            "prompt": "Red has 45, blue has 38 and green has 27. How many points in all?",
+            "answers": [
+              "110"
+            ],
+            "hint": "두 팀씩 차례로 더해 봐.",
+            "wrongHints": {
+              "83": "초록 팀 27점도 함께 더해 봐."
+            }
+          },
+          {
+            "id": "q4",
+            "prompt": "Blue has 38 and red has 45. How many more points does blue need for a tie?",
+            "answers": [
+              "7"
+            ],
+            "hint": "같아지려면 차이만큼 필요해.",
+            "wrongHints": {
+              "8": "8점을 더하면 역전이야. 딱 동점이 되는 점수만 구해 봐."
+            }
+          },
+          {
+            "id": "q5",
+            "prompt": "Three teams have 30, 45 and 15 points. What is the average?",
+            "answers": [
+              "30"
+            ],
+            "hint": "모두 더한 뒤 3으로 나눠 봐.",
+            "wrongHints": {
+              "90": "다 더한 뒤 팀 수(3)로 나눠야 평균이야."
+            }
+          }
+        ],
+        "coach": "4번은 '동점'과 '역전'을 구별하는 문제예요."
+      },
+      {
+        "n": 3,
+        "type": "concept",
+        "title": "Add to a Team",
+        "goal": "팀 점수에 더하기",
+        "explain": "scores[\"red\"] += 5 adds 5 to the red team's score.",
+        "example": "scores = {\"red\": 10, \"blue\": 8}\nscores[\"red\"] += 5\nprint(scores[\"red\"])",
+        "predicts": [
+          {
+            "code": "scores = {\"red\": 10, \"blue\": 8}\nscores[\"blue\"] += 10\nprint(scores[\"blue\"])",
+            "inputs": [],
+            "expected": "18"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "두 번 더하면?",
+          "code": "scores = {\"red\": 0}\nscores[\"red\"] += 10\nscores[\"red\"] += 10\nprint(scores[\"red\"])",
+          "inputs": [],
+          "expected": "20",
+          "hints": [
+            "0에 10을 두 번 더해.",
+            "20이야."
+          ],
+          "solution": "20"
+        },
+        "coach": "Unit 19의 counts[x] += 1과 같은 모양이에요. 1 대신 점수를 더해요."
+      },
+      {
+        "n": 4,
+        "type": "concept",
+        "title": "After Every Game",
+        "goal": "경기 결과 목록으로 점수 더하기",
+        "explain": "Loop over the list of winners. Add 10 to each winner's score.",
+        "example": "scores = {\"red\": 0, \"blue\": 0}\nfor t in [\"red\", \"blue\", \"red\"]:\n    scores[t] += 10\nprint(scores[\"red\"])",
+        "predicts": [
+          {
+            "code": "scores = {\"red\": 0, \"blue\": 0}\nfor t in [\"blue\", \"blue\", \"red\"]:\n    scores[t] += 10\nprint(scores[\"blue\"])",
+            "inputs": [],
+            "expected": "20"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "red의 점수를 모두 보여 주면?",
+          "code": "scores = {\"red\": 0, \"blue\": 0}\nfor t in [\"red\", \"red\", \"red\"]:\n    scores[t] += 10\nprint(scores[\"red\"], scores[\"blue\"])",
+          "inputs": [],
+          "expected": "30 0",
+          "hints": [
+            "red가 세 번 이겼어.",
+            "blue는 0 그대로야."
+          ],
+          "solution": "30 0"
+        },
+        "coach": "t가 팀 이름표 역할을 해요."
+      },
+      {
+        "n": 5,
+        "type": "concept",
+        "title": "Who Is Winning?",
+        "goal": "두 팀 점수 비교하기 · True나 False로 답해",
+        "explain": "Compare two scores with > or <.",
+        "example": "scores = {\"red\": 30, \"blue\": 25}\nprint(scores[\"red\"] > scores[\"blue\"])",
+        "predicts": [
+          {
+            "code": "scores = {\"red\": 20, \"blue\": 35}\nprint(scores[\"red\"] > scores[\"blue\"])",
+            "inputs": [],
+            "expected": "False"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "점수 차이는?",
+          "code": "scores = {\"red\": 30, \"blue\": 25}\nprint(scores[\"red\"] - scores[\"blue\"])",
+          "inputs": [],
+          "expected": "5",
+          "hints": [
+            "30에서 25를 빼.",
+            "5야."
+          ],
+          "solution": "5"
+        },
+        "coach": "값을 꺼낸 다음에는 숫자처럼 비교하고 뺄 수 있어요."
+      },
+      {
+        "n": 6,
+        "type": "concept",
+        "title": "A New Team",
+        "goal": "점수판에 새 팀 등록하기",
+        "explain": "To add a new team, give the new label a value with =.",
+        "example": "scores = {\"red\": 10}\nt = \"blue\"\nscores[t] = 5\nprint(scores[\"blue\"])",
+        "predicts": [
+          {
+            "code": "scores = {\"red\": 10}\nscores[\"green\"] = 10\nprint(len(scores))",
+            "inputs": [],
+            "expected": "2"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "green이 점수판에 있을까?",
+          "code": "scores = {\"red\": 10}\nprint(\"green\" in scores)",
+          "inputs": [],
+          "expected": "False",
+          "hints": [
+            "점수판에는 red만 있어.",
+            "그래서 False야."
+          ],
+          "solution": "False"
+        },
+        "coach": "Unit 16에서 이름표를 추가한 방법이에요. 등록하기 전에 += 를 쓰면 KeyError가 나요."
+      },
+      {
+        "n": 7,
+        "type": "concept",
+        "title": "A Tie",
+        "goal": "두 팀이 동점인지 확인하기",
+        "explain": "If two scores are equal, it is a tie.",
+        "example": "scores = {\"red\": 20, \"blue\": 20}\nif scores[\"red\"] == scores[\"blue\"]:\n    print(\"tie\")",
+        "predicts": [
+          {
+            "code": "scores = {\"red\": 20, \"blue\": 30}\nif scores[\"red\"] == scores[\"blue\"]:\n    print(\"tie\")\nprint(\"end\")",
+            "inputs": [],
+            "expected": "end"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "!= 로 물어보면?",
+          "code": "scores = {\"red\": 20, \"blue\": 30}\nprint(scores[\"red\"] != scores[\"blue\"])",
+          "inputs": [],
+          "expected": "True",
+          "hints": [
+            "!= 는 '다르다'야.",
+            "20과 30은 달라서 True야."
+          ],
+          "solution": "True"
+        },
+        "coach": "Unit 15의 != 를 다시 써요."
+      },
+      {
+        "n": 8,
+        "type": "combo",
+        "title": "Game After Game",
+        "goal": "경기마다 팀 점수 더하기",
+        "intro": "t가 이긴 팀이야. scores[t]에 5를 더하고, 마지막에 red의 점수를 ans에 담아.",
+        "code": "scores = {\"red\": 0, \"blue\": 0}\nfor t in [\"red\", \"blue\", \"red\"]:\n    scores[t] += 5\nans = scores[\"red\"]\nprint(ans)",
+        "inputs": [],
+        "expected": "10",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "scores": "{'red': 0, 'blue': 0}"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "scores": "{'red': 0, 'blue': 0}",
+              "t": "red"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "scores": "{'red': 5, 'blue': 0}",
+              "t": "red"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "scores": "{'red': 5, 'blue': 0}",
+              "t": "blue"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "scores": "{'red': 5, 'blue': 5}",
+              "t": "blue"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "scores": "{'red': 5, 'blue': 5}",
+              "t": "red"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "scores": "{'red': 10, 'blue': 5}",
+              "t": "red"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "scores": "{'red': 10, 'blue': 5}",
+              "t": "red",
+              "ans": "10"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 5,
+            "vars": {
+              "scores": "{'red': 10, 'blue': 5}",
+              "t": "red",
+              "ans": "10"
+            },
+            "output": "10",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "결과가 blue, blue, red면 ans는?",
+          "code": "scores = {\"red\": 0, \"blue\": 0}\nfor t in [\"blue\", \"blue\", \"red\"]:\n    scores[t] += 5\nans = scores[\"red\"]\nprint(ans)",
+          "inputs": [],
+          "expected": "5",
+          "hints": [
+            "red는 한 번 이겼어.",
+            "5야."
+          ],
+          "solution": "5"
+        },
+        "coach": "점수판(딕셔너리)이 바뀌는 줄은 지켜보기만 하고, t와 ans를 예측해요."
+      },
+      {
+        "n": 9,
+        "type": "combo",
+        "title": "The Winner",
+        "goal": "마지막 경기 뒤 이긴 팀 정하기",
+        "intro": "red가 10점을 더 받아. red가 blue보다 크면 win은 1, 아니면 2야.",
+        "code": "scores = {\"red\": 10, \"blue\": 15}\nscores[\"red\"] += 10\nred = scores[\"red\"]\nif red > scores[\"blue\"]:\n    win = 1\nelse:\n    win = 2\nprint(win)",
+        "inputs": [],
+        "expected": "1",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "scores": "{'red': 10, 'blue': 15}"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "scores": "{'red': 20, 'blue': 15}"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "scores": "{'red': 20, 'blue': 15}",
+              "red": "20"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 4,
+            "vars": {
+              "scores": "{'red': 20, 'blue': 15}",
+              "red": "20"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 5,
+            "vars": {
+              "scores": "{'red': 20, 'blue': 15}",
+              "red": "20",
+              "win": "1"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 8,
+            "vars": {
+              "scores": "{'red': 20, 'blue': 15}",
+              "red": "20",
+              "win": "1"
+            },
+            "output": "1",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "red가 5점만 더 받으면 win은?",
+          "code": "scores = {\"red\": 10, \"blue\": 15}\nscores[\"red\"] += 5\nred = scores[\"red\"]\nif red > scores[\"blue\"]:\n    win = 1\nelse:\n    win = 2\nprint(win)",
+          "inputs": [],
+          "expected": "2",
+          "hints": [
+            "red는 15, blue는 15야.",
+            "같으면 크지 않아서 else로 가."
+          ],
+          "solution": "2"
+        },
+        "coach": "L5의 비교를 if/else로 썼어요. 1은 red, 2는 blue를 뜻해요."
+      },
+      {
+        "n": 10,
+        "type": "mission",
+        "title": "Mission: Sports Day",
+        "goal": "이름 오타를 고치고, 이미 있는 팀에 점수를 더하는 한 줄 쓰기",
+        "parts": [
+          {
+            "id": "a",
+            "kind": "bug",
+            "title": "Which Board?",
+            "guide": "경기 결과로 점수를 더하는데 NameError가 나. 에러 메시지에 나온 이름을 첫 줄의 이름과 비교해 봐.",
+            "code": "scores = {\"red\": 0, \"blue\": 0}\nfor t in [\"red\", \"blue\", \"red\"]:\n    score[t] += 10\nprint(scores[\"red\"])",
+            "inputs": [],
+            "expected": "20",
+            "hints": [
+              "점수판의 이름은 무엇이지? 글자 하나까지 같아야 해.",
+              "score에 빠진 글자를 넣어."
+            ],
+            "solution": "scores = {\"red\": 0, \"blue\": 0}\nfor t in [\"red\", \"blue\", \"red\"]:\n    scores[t] += 10\nprint(scores[\"red\"])"
+          },
+          {
+            "id": "b",
+            "kind": "blank",
+            "title": "Add or Make",
+            "guide": "빈 점수판에서 시작해. 이미 있는 팀이면 10점을 더하고, 처음 나온 팀이면 10점으로 등록해. 빈칸(___) 줄에 더하는 한 줄을 써 봐. 빈칸 줄을 먼저 쓰고 실행해 봐.",
+            "code": "scores = {}\nfor t in [\"red\", \"blue\", \"red\", \"green\", \"red\"]:\n    if t in scores:\n        ___\n    else:\n        scores[t] = 10\nprint(scores[\"red\"])",
+            "inputs": [],
+            "expected": "30",
+            "hints": [
+              "이미 점수판에 있는 팀이니까 기존 점수에 더하면 돼.",
+              "scores[___] += ___ 모양이야."
+            ],
+            "solution": "scores = {}\nfor t in [\"red\", \"blue\", \"red\", \"green\", \"red\"]:\n    if t in scores:\n        scores[t] += 10\n    else:\n        scores[t] = 10\nprint(scores[\"red\"])"
+          }
+        ],
+        "celebrate": "운동회 점수판 완성! red가 세 번 이겨서 30점이야.",
+        "coach": "a는 실제로 NameError(없는 이름)가 나요. b는 Unit 19 미션과 같은 '있으면 더하고 없으면 만들기'예요."
+      }
+    ]
+  },
+  {
+    "id": "unit33",
+    "number": 33,
+    "title": "What Day Is It?",
+    "titleKo": "무슨 요일일까",
+    "subject": "Calendars & Math",
+    "concepts": [
+      "a list of days",
+      "days later with % 7",
+      "into the next week",
+      "the name of the day",
+      "is it the weekend?"
+    ],
+    "theme": {
+      "main": "#10303a",
+      "accent": "#9effe8",
+      "soft": "#1a4752"
+    },
+    "words": {
+      "brings": [
+        "takes something to a place",
+        "가져오다, 되돌리다"
+      ],
+      "calendar": [
+        "a chart of days and months",
+        "달력"
+      ],
+      "clock": [
+        "a thing that shows the time",
+        "시계"
+      ],
+      "dates": [
+        "days of the month",
+        "날짜들"
+      ],
+      "monday": [
+        "the day after Sunday",
+        "월요일"
+      ],
+      "party": [
+        "a time when people have fun together",
+        "파티"
+      ],
+      "piano": [
+        "a music instrument with black and white keys",
+        "피아노"
+      ],
+      "saturday": [
+        "the day after Friday",
+        "토요일"
+      ],
+      "sunday": [
+        "the day after Saturday",
+        "일요일"
+      ],
+      "thursday": [
+        "the day after Wednesday",
+        "목요일"
+      ],
+      "trick": [
+        "a clever way to do something",
+        "요령, 비법"
+      ],
+      "tuesday": [
+        "the day after Monday",
+        "화요일"
+      ],
+      "wednesday": [
+        "the day after Tuesday",
+        "수요일"
+      ],
+      "weekend": [
+        "Saturday and Sunday",
+        "주말"
+      ],
+      "weekends": [
+        "Saturdays and Sundays",
+        "주말들"
+      ]
+    },
+    "levels": [
+      {
+        "n": 0,
+        "type": "warmup",
+        "title": "Warm-up: Remainders and Rules",
+        "goal": "% 7 순환, or 규칙, 리스트 번호",
+        "items": [
+          {
+            "kind": "predict",
+            "from": "unit31",
+            "code": "print(9 % 7)",
+            "inputs": [],
+            "expected": "2"
+          },
+          {
+            "kind": "predict",
+            "from": "unit21",
+            "code": "d = \"Sun\"\nprint(d == \"Sat\" or d == \"Sun\")",
+            "inputs": [],
+            "expected": "True"
+          },
+          {
+            "kind": "order",
+            "from": "unit7",
+            "prompt": "리스트의 0번을 보여 주게 놓아 봐. 모두 왼쪽에 맞춰 줘.",
+            "lines": [
+              {
+                "text": "days = [\"Mon\", \"Tue\"]",
+                "indent": 0
+              },
+              {
+                "text": "print(days[0])",
+                "indent": 0
+              }
+            ],
+            "inputs": [],
+            "expected": "Mon"
+          }
+        ],
+        "coach": "Unit 31의 % 7을 이번에는 요일에 써요."
+      },
+      {
+        "n": 1,
+        "type": "reading",
+        "title": "Read: A Calendar Puzzle",
+        "goal": "오늘 요일 번호에 날짜를 더하고 % 7로 요일을 찾는 방법 알기",
+        "paragraphs": [
+          "A week has 7 days: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday and Sunday. After Sunday, Monday comes again. The days go around and around, just like the notes on a piano.",
+          "Let's number the days from 0. Monday is 0, Tuesday is 1, and Sunday is 6. To find the day 10 days after Tuesday, add 1 and 10 to get 11. Then find 11 % 7, which is 4. Day 4 is Friday.",
+          "This trick works for any number of days. 35 days is exactly 5 weeks, so 35 days after Tuesday is Tuesday again. You can also count how many weekend days are coming."
+        ],
+        "predict": {
+          "question": "What will you learn about in this story?",
+          "choices": [
+            "How to find a day of the week",
+            "How to make a clock",
+            "How to plan a party"
+          ],
+          "answer": 0
+        },
+        "numberNotes": [
+          {
+            "number": "7",
+            "note": "한 주의 날 수"
+          },
+          {
+            "number": "10",
+            "note": "화요일에서 지나는 날 수"
+          },
+          {
+            "number": "35",
+            "note": "정확히 5주가 되는 날 수"
+          }
+        ],
+        "keySentences": [
+          "After Sunday, Monday comes again.",
+          "Then find 11 % 7, which is 4.",
+          "35 days is exactly 5 weeks, so 35 days after Tuesday is Tuesday again."
+        ],
+        "keyReasons": [
+          "요일도 피아노 음처럼 7개가 반복돼.",
+          "더한 다음 7로 나눈 나머지가 요일 번호야.",
+          "7의 배수만큼 지나면 같은 요일로 돌아와."
+        ],
+        "coach": "월요일을 0번으로 세요. 캠프 날짜로 '귀국 날은 무슨 요일?' 같은 문제를 만들어 봐도 좋아요."
+      },
+      {
+        "n": 2,
+        "type": "math",
+        "title": "Think: Count the Days",
+        "goal": "요일 번호와 주 수 구하기 · 숫자만 입력해 봐 (0=월, 1=화 … 6=일)",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Wednesday is day 2. What day number is 3 days later?",
+            "answers": [
+              "5"
+            ],
+            "hint": "2에 3을 더해 봐.",
+            "wrongHints": {
+              "6": "2 + 3 = 5야. 0부터 시작하는 번호를 확인해 봐."
+            }
+          },
+          {
+            "id": "q2",
+            "prompt": "Tuesday is day 1. What day number is 10 days later?",
+            "answers": [
+              "4"
+            ],
+            "hint": "(1 + 10)을 7로 나눈 나머지야.",
+            "wrongHints": {
+              "11": "요일은 7개뿐이라 11을 7로 나눈 나머지를 구해야 해.",
+              "3": "10 % 7은 3이고, 화요일(1)도 더해야 해."
+            }
+          },
+          {
+            "id": "q3",
+            "prompt": "Tuesday is day 1. What day number is 35 days later?",
+            "answers": [
+              "1"
+            ],
+            "hint": "35는 7로 나누어떨어져.",
+            "wrongHints": {
+              "0": "35는 7의 배수라서 원래 요일인 1(화요일)로 돌아와."
+            }
+          },
+          {
+            "id": "q4",
+            "prompt": "In exactly 14 days, how many days are Saturday or Sunday?",
+            "answers": [
+              "4"
+            ],
+            "hint": "한 주에 주말은 이틀이야.",
+            "wrongHints": {
+              "2": "1주에 토·일 2일이니까 2주에는 2 × 2일이야."
+            }
+          },
+          {
+            "id": "q5",
+            "prompt": "How many weeks are 35 days?",
+            "answers": [
+              "5"
+            ],
+            "hint": "35를 7로 나눠 봐.",
+            "wrongHints": {
+              "7": "1주가 7일이야. 35를 7로 나눠 봐."
+            }
+          }
+        ],
+        "coach": "2번에서 11을 쓰면 7로 나누는 걸 빠뜨린 거예요."
+      },
+      {
+        "n": 3,
+        "type": "concept",
+        "title": "A List of Days",
+        "goal": "요일 리스트에서 꺼내기",
+        "explain": "Put the days in a list. Monday is number 0.",
+        "example": "days = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"]\nprint(days[0])",
+        "predicts": [
+          {
+            "code": "days = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"]\nprint(days[5])",
+            "inputs": [],
+            "expected": "Sat"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "마지막 요일은?",
+          "code": "days = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"]\nprint(days[6])",
+          "inputs": [],
+          "expected": "Sun",
+          "hints": [
+            "7개 중 마지막은 6번이야.",
+            "Sun이야."
+          ],
+          "solution": "Sun"
+        },
+        "coach": "Unit 31의 음 리스트와 같은 모양이에요."
+      },
+      {
+        "n": 4,
+        "type": "concept",
+        "title": "Days Later",
+        "goal": "며칠 뒤의 요일 번호 구하기",
+        "explain": "Add the days, then use % 7 to stay between 0 and 6.",
+        "example": "start = 2\nafter = (start + 3) % 7\nprint(after)",
+        "predicts": [
+          {
+            "code": "start = 0\nafter = (start + 9) % 7\nprint(after)",
+            "inputs": [],
+            "expected": "2"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "괄호가 없으면 어떻게 될까?",
+          "code": "start = 5\nprint(start + 4 % 7)",
+          "inputs": [],
+          "expected": "9",
+          "hints": [
+            "% 는 + 보다 먼저 계산돼. 4 % 7은 4야.",
+            "5 + 4 = 9야. 요일 번호(0~6)가 아니지?"
+          ],
+          "solution": "9"
+        },
+        "coach": "괄호로 더하기를 먼저 해요. 도전은 괄호를 빼면 9처럼 요일 번호가 아닌 수가 나온다는 걸 보여 줘요."
+      },
+      {
+        "n": 5,
+        "type": "concept",
+        "title": "Into Next Week",
+        "goal": "다음 주로 넘어가는 요일 번호",
+        "explain": "If the sum is 7 or more, % 7 brings it back into this week's numbers.",
+        "example": "start = 5\nafter = (start + 4) % 7\nprint(after)",
+        "predicts": [
+          {
+            "code": "start = 6\nafter = (start + 1) % 7\nprint(after)",
+            "inputs": [],
+            "expected": "0"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "14일 뒤는?",
+          "code": "start = 3\nprint((start + 14) % 7)",
+          "inputs": [],
+          "expected": "3",
+          "hints": [
+            "14일은 정확히 2주야.",
+            "같은 요일로 돌아와."
+          ],
+          "solution": "3"
+        },
+        "coach": "6(일요일) 다음은 0(월요일)이에요."
+      },
+      {
+        "n": 6,
+        "type": "concept",
+        "title": "The Day's Name",
+        "goal": "요일 번호로 이름 꺼내기",
+        "explain": "Find the day number, then use it in the days list.",
+        "example": "days = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"]\nidx = (4 + 5) % 7\nprint(days[idx])",
+        "predicts": [
+          {
+            "code": "days = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"]\nidx = (1 + 10) % 7\nprint(days[idx])",
+            "inputs": [],
+            "expected": "Fri"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "토요일(5)에서 2일 뒤는?",
+          "code": "days = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"]\nprint(days[(5 + 2) % 7])",
+          "inputs": [],
+          "expected": "Mon",
+          "hints": [
+            "5 + 2는 7이야.",
+            "7 % 7은 0, 월요일이야."
+          ],
+          "solution": "Mon"
+        },
+        "coach": "Unit 31 L6과 같은 두 단계예요."
+      },
+      {
+        "n": 7,
+        "type": "concept",
+        "title": "Weekend?",
+        "goal": "주말인지 확인하기 · True나 False로 답해",
+        "explain": "A day is a weekend day if it is Saturday or Sunday.",
+        "example": "d = \"Sat\"\nprint(d == \"Sat\" or d == \"Sun\")",
+        "predicts": [
+          {
+            "code": "d = \"Mon\"\nprint(d == \"Sat\" or d == \"Sun\")",
+            "inputs": [],
+            "expected": "False"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "and로 바꾸면?",
+          "code": "d = \"Sat\"\nprint(d == \"Sat\" and d == \"Sun\")",
+          "inputs": [],
+          "expected": "False",
+          "hints": [
+            "하루가 토요일이면서 일요일일 수 있을까?",
+            "그래서 False야."
+          ],
+          "solution": "False"
+        },
+        "coach": "도전이 미션 a의 버그와 이어져요. and로는 주말을 하나도 못 찾아요."
+      },
+      {
+        "n": 8,
+        "type": "combo",
+        "title": "Two Dates",
+        "goal": "며칠 뒤의 요일 이름 보여 주기",
+        "intro": "금요일(4)에서 시작해. add만큼 지난 요일 번호 idx를 구하고 이름을 보여 줘.",
+        "code": "days = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"]\nstart = 4\nfor add in [2, 5]:\n    idx = (start + add) % 7\n    print(days[idx])",
+        "inputs": [],
+        "expected": "Sun\nWed",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "days": "['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "days": "['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']",
+              "start": "4"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "days": "['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']",
+              "start": "4",
+              "add": "2"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "days": "['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']",
+              "start": "4",
+              "add": "2",
+              "idx": "6"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 5,
+            "vars": {
+              "days": "['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']",
+              "start": "4",
+              "add": "2",
+              "idx": "6"
+            },
+            "output": "Sun",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "days": "['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']",
+              "start": "4",
+              "add": "5",
+              "idx": "6"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "days": "['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']",
+              "start": "4",
+              "add": "5",
+              "idx": "2"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 5,
+            "vars": {
+              "days": "['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']",
+              "start": "4",
+              "add": "5",
+              "idx": "2"
+            },
+            "output": "Wed",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "3일 뒤와 7일 뒤는?",
+          "code": "days = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"]\nstart = 4\nfor add in [3, 7]:\n    idx = (start + add) % 7\n    print(days[idx])",
+          "inputs": [],
+          "expected": "Mon\nFri",
+          "hints": [
+            "(4 + 3) % 7과 (4 + 7) % 7을 구해 봐.",
+            "0은 Mon, 4는 Fri야."
+          ],
+          "solution": "Mon\nFri"
+        },
+        "coach": "L4와 L6을 반복으로 합쳤어요."
+      },
+      {
+        "n": 9,
+        "type": "combo",
+        "title": "Weekend Counter",
+        "goal": "주말 날짜 세기",
+        "intro": "i % 7로 요일을 찾고, 토요일이나 일요일이면 weekends를 1 늘려.",
+        "code": "days = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"]\nweekends = 0\nfor i in [5, 7]:\n    d = days[i % 7]\n    if d == \"Sat\" or d == \"Sun\":\n        weekends += 1\nprint(weekends)",
+        "inputs": [],
+        "expected": "1",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "days": "['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "days": "['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']",
+              "weekends": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "days": "['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']",
+              "weekends": "0",
+              "i": "5"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "days": "['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']",
+              "weekends": "0",
+              "i": "5",
+              "d": "Sat"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 5,
+            "vars": {
+              "days": "['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']",
+              "weekends": "0",
+              "i": "5",
+              "d": "Sat"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 6,
+            "vars": {
+              "days": "['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']",
+              "weekends": "1",
+              "i": "5",
+              "d": "Sat"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "days": "['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']",
+              "weekends": "1",
+              "i": "7",
+              "d": "Sat"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "days": "['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']",
+              "weekends": "1",
+              "i": "7",
+              "d": "Mon"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 5,
+            "vars": {
+              "days": "['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']",
+              "weekends": "1",
+              "i": "7",
+              "d": "Mon"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 7,
+            "vars": {
+              "days": "['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']",
+              "weekends": "1",
+              "i": "7",
+              "d": "Mon"
+            },
+            "output": "1",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "i가 5, 6, 7이면?",
+          "code": "days = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"]\nweekends = 0\nfor i in [5, 6, 7]:\n    d = days[i % 7]\n    if d == \"Sat\" or d == \"Sun\":\n        weekends += 1\nprint(weekends)",
+          "inputs": [],
+          "expected": "2",
+          "hints": [
+            "5는 Sat, 6은 Sun, 7은 Mon이야.",
+            "주말은 두 번이야."
+          ],
+          "solution": "2"
+        },
+        "coach": "L7의 or와 Unit 9의 개수 세기를 합쳤어요."
+      },
+      {
+        "n": 10,
+        "type": "mission",
+        "title": "Mission: The Calendar Machine",
+        "goal": "and를 or로 고치고, 요일 번호 식 채우기",
+        "parts": [
+          {
+            "id": "a",
+            "kind": "bug",
+            "title": "No Weekends?",
+            "guide": "2주 동안 주말이 며칠인지 세는데 0이 나와. 에러는 없어. 주말을 확인하는 줄을 L7 도전과 비교해 봐.",
+            "code": "days = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"]\nweekends = 0\nfor i in range(14):\n    d = days[i % 7]\n    if d == \"Sat\" and d == \"Sun\":\n        weekends += 1\nprint(weekends)",
+            "inputs": [],
+            "expected": "4",
+            "hints": [
+              "하루가 토요일이면서 일요일일 수 있을까?",
+              "and를 ___로 바꿔."
+            ],
+            "solution": "days = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"]\nweekends = 0\nfor i in range(14):\n    d = days[i % 7]\n    if d == \"Sat\" or d == \"Sun\":\n        weekends += 1\nprint(weekends)"
+          },
+          {
+            "id": "b",
+            "kind": "blank",
+            "title": "Any Number of Days",
+            "guide": "화요일(1)에서 6일, 10일, 35일 뒤의 요일을 보여 줘. 빈칸(___)에 요일 번호를 구하는 식을 써 봐. 빈칸을 먼저 채우고 실행해.",
+            "code": "days = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"]\nstart = 1\nfor add in [6, 10, 35]:\n    idx = ___\n    print(days[idx])",
+            "inputs": [],
+            "expected": "Mon\nFri\nTue",
+            "hints": [
+              "시작 요일 번호와 지나는 날을 더한 다음 7로 나눈 나머지야.",
+              "idx = (___ + ___) % 7 모양이야."
+            ],
+            "solution": "days = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"]\nstart = 1\nfor add in [6, 10, 35]:\n    idx = (start + add) % 7\n    print(days[idx])"
+          }
+        ],
+        "celebrate": "달력 기계 완성! 35일 뒤는 다시 화요일이야. 정확히 5주거든.",
+        "coach": "a는 에러 없이 0이 나오는 버그예요. b의 Mon, Fri, Tue가 나오면 성공이에요."
+      }
+    ]
+  },
+  {
+    "id": "unit34",
+    "number": 34,
+    "title": "Pond Fish Model",
+    "titleKo": "연못 물고기 모델",
+    "subject": "Nature & Math",
+    "concepts": [
+      "doubling each month",
+      "a top limit with if",
+      "a top limit with min",
+      "growing to a goal",
+      "a time limit with and"
+    ],
+    "theme": {
+      "main": "#0d3326",
+      "accent": "#7cf2c5",
+      "soft": "#164a39"
+    },
+    "words": {
+      "limit": [
+        "the most that is allowed",
+        "한계, 상한"
+      ],
+      "limits": [
+        "the most that is allowed",
+        "한계들"
+      ],
+      "model": [
+        "a simple copy that shows how something works",
+        "모델(본뜬 것)"
+      ],
+      "past": [
+        "beyond, more than",
+        "~을 넘어"
+      ],
+      "pond": [
+        "a small lake",
+        "연못"
+      ],
+      "ponds": [
+        "small lakes",
+        "연못들"
+      ],
+      "simple": [
+        "easy, not hard",
+        "간단한"
+      ]
+    },
+    "levels": [
+      {
+        "n": 0,
+        "type": "warmup",
+        "title": "Warm-up: Double and Limit",
+        "goal": "두 배 while, min, while 순서",
+        "items": [
+          {
+            "kind": "predict",
+            "from": "unit23",
+            "code": "b = 1\nwhile b < 10:\n    b = b * 2\nprint(b)",
+            "inputs": [],
+            "expected": "16"
+          },
+          {
+            "kind": "predict",
+            "from": "unit29",
+            "code": "print(min(60, 50))",
+            "inputs": [],
+            "expected": "50"
+          },
+          {
+            "kind": "order",
+            "from": "unit18",
+            "prompt": "5에서 시작해 20 이상이 될 때까지 두 배로 해 봐. 두 배 하는 줄만 → 한 번 눌러 줘.",
+            "lines": [
+              {
+                "text": "fish = 5",
+                "indent": 0
+              },
+              {
+                "text": "while fish < 20:",
+                "indent": 0
+              },
+              {
+                "text": "fish = fish * 2",
+                "indent": 1
+              },
+              {
+                "text": "print(fish)",
+                "indent": 0
+              }
+            ],
+            "inputs": [],
+            "expected": "20"
+          }
+        ],
+        "coach": "오늘은 두 배로 늘다가 어느 순간 멈추는 모델을 만들어요."
+      },
+      {
+        "n": 1,
+        "type": "reading",
+        "title": "Read: Fish in a Pond",
+        "goal": "두 배로 늘다가 연못의 한계에서 멈추는 모델 알기",
+        "paragraphs": [
+          "A small pond has 10 fish. Every month, the number of fish doubles. After one month there are 20, then 40, then 80. If this went on forever, the pond would be full of fish. But that cannot really happen.",
+          "The pond only has enough food and space for 100 fish. This number is called the limit. When the fish would grow past the limit, the number stays at 100 instead. Python can check the limit with an if.",
+          "This is a simple model, not a real pond. Real ponds have many other things going on. But a model helps us ask good questions. How many months until the pond is full? What happens if we start with 5 fish?"
+        ],
+        "predict": {
+          "question": "What will you learn about in this story?",
+          "choices": [
+            "How a model shows growth with a limit",
+            "How to catch fish",
+            "How to dig a pond"
+          ],
+          "answer": 0
+        },
+        "numberNotes": [
+          {
+            "number": "10",
+            "note": "처음 물고기 수"
+          },
+          {
+            "number": "100",
+            "note": "연못이 버틸 수 있는 최대 물고기 수"
+          },
+          {
+            "number": "5",
+            "note": "다른 실험에서 시작할 물고기 수"
+          }
+        ],
+        "keySentences": [
+          "Every month, the number of fish doubles.",
+          "When the fish would grow past the limit, the number stays at 100 instead.",
+          "This is a simple model, not a real pond."
+        ],
+        "keyReasons": [
+          "Unit 23의 두 배 폭증과 같아.",
+          "상한(한계)을 넘으면 100으로 맞춰.",
+          "모델은 현실을 단순하게 흉내 낸 거라는 걸 알려 줘."
+        ],
+        "coach": "글 3문단처럼 단순한 모델이라는 점을 꼭 짚어 주세요. 실제 생태계는 훨씬 복잡해요."
+      },
+      {
+        "n": 2,
+        "type": "math",
+        "title": "Think: Months and Limits",
+        "goal": "두 배로 늘 때와 상한이 있을 때 물고기 수 구하기 · 숫자만 입력해 봐",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "There are 10 fish. They double every month. How many fish after 3 months?",
+            "answers": [
+              "80"
+            ],
+            "hint": "10, 20, …처럼 세 번 두 배로 해 봐.",
+            "wrongHints": {
+              "60": "매달 20씩 더하는 게 아니라 2배(10→20→40→80)야.",
+              "40": "2달이 아니라 3달 뒤야. 한 번 더 2배 해 봐."
+            }
+          },
+          {
+            "id": "q2",
+            "prompt": "Next month, 80 fish would become 160. The limit is 100. How many fish are there really?",
+            "answers": [
+              "100"
+            ],
+            "hint": "상한을 넘으면 상한으로 맞춰.",
+            "wrongHints": {
+              "160": "연못 상한 100을 넘으면 100마리까지만 살 수 있어."
+            }
+          },
+          {
+            "id": "q3",
+            "prompt": "Starting with 10 fish, after how many months does the pond reach 100 fish?",
+            "answers": [
+              "4"
+            ],
+            "hint": "80 다음 달에 상한에 닿아.",
+            "wrongHints": {
+              "3": "3달 뒤엔 80마리라 아직 100마리가 안 됐어."
+            }
+          },
+          {
+            "id": "q4",
+            "prompt": "What is the difference between 160 and the limit of 100?",
+            "answers": [
+              "60"
+            ],
+            "hint": "160에서 100을 빼 봐.",
+            "wrongHints": {
+              "260": "더하는 게 아니라 160에서 100을 빼야 해."
+            }
+          },
+          {
+            "id": "q5",
+            "prompt": "Starting with 5 fish and doubling, after how many months are there at least 100 fish?",
+            "answers": [
+              "5"
+            ],
+            "hint": "5, 10, 20, …처럼 적어 봐.",
+            "wrongHints": {
+              "4": "5→10→20→40→80이라 4달째엔 80마리야. 한 달 더 필요해."
+            }
+          }
+        ],
+        "coach": "3번과 5번은 시작 수가 바뀌면 걸리는 달이 바뀌는 걸 확인해요."
+      },
+      {
+        "n": 3,
+        "type": "concept",
+        "title": "Double It",
+        "goal": "두 배로 늘리기",
+        "explain": "fish = fish * 2 doubles the number of fish.",
+        "example": "fish = 10\nfish = fish * 2\nprint(fish)",
+        "predicts": [
+          {
+            "code": "fish = 10\nfish = fish * 2\nfish = fish * 2\nprint(fish)",
+            "inputs": [],
+            "expected": "40"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "세 달 동안 두 배로 하면?",
+          "code": "fish = 10\nfor m in range(3):\n    fish = fish * 2\nprint(fish)",
+          "inputs": [],
+          "expected": "80",
+          "hints": [
+            "10, 20, 40, … 다음은?",
+            "80이야."
+          ],
+          "solution": "80"
+        },
+        "coach": "Unit 23의 기계 B와 같아요."
+      },
+      {
+        "n": 4,
+        "type": "concept",
+        "title": "Top Limit with if",
+        "goal": "상한을 넘으면 상한으로 맞추기",
+        "explain": "If the number goes past the limit, set it to the limit.",
+        "example": "fish = 60\nif fish > 50:\n    fish = 50\nprint(fish)",
+        "predicts": [
+          {
+            "code": "fish = 40\nif fish > 50:\n    fish = 50\nprint(fish)",
+            "inputs": [],
+            "expected": "40"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "딱 50이면?",
+          "code": "fish = 50\nif fish > 50:\n    fish = 40\nprint(fish)",
+          "inputs": [],
+          "expected": "50",
+          "hints": [
+            "50 > 50은 True일까?",
+            "False라서 그대로 50이야."
+          ],
+          "solution": "50"
+        },
+        "coach": "상한보다 작거나 같으면 그대로 둬요."
+      },
+      {
+        "n": 5,
+        "type": "concept",
+        "title": "Top Limit with min",
+        "goal": "min으로 상한 맞추기",
+        "explain": "min(fish, 50) picks the smaller number, so the fish can never be more than 50.",
+        "example": "fish = 60\nfish = min(fish, 50)\nprint(fish)",
+        "predicts": [
+          {
+            "code": "fish = 30\nfish = min(fish, 50)\nprint(fish)",
+            "inputs": [],
+            "expected": "30"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "두 배 한 뒤 상한 100을 적용하면?",
+          "code": "fish = 80\nfish = min(fish * 2, 100)\nprint(fish)",
+          "inputs": [],
+          "expected": "100",
+          "hints": [
+            "80 × 2는 160이야.",
+            "160과 100 중 작은 값이야."
+          ],
+          "solution": "100"
+        },
+        "coach": "L4의 if와 같은 일을 한 줄로 해요. 둘 다 써도 돼요."
+      },
+      {
+        "n": 6,
+        "type": "concept",
+        "title": "Grow to a Goal",
+        "goal": "목표에 닿을 때까지 두 배로 하기",
+        "explain": "while fish < 20 keeps doubling until there are at least 20 fish.",
+        "example": "fish = 5\nwhile fish < 20:\n    fish = fish * 2\nprint(fish)",
+        "predicts": [
+          {
+            "code": "fish = 3\nwhile fish < 20:\n    fish = fish * 2\nprint(fish)",
+            "inputs": [],
+            "expected": "24"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "처음부터 30이면?",
+          "code": "fish = 30\nwhile fish < 20:\n    fish = fish * 2\nprint(fish)",
+          "inputs": [],
+          "expected": "30",
+          "hints": [
+            "30 < 20은 True일까?",
+            "처음부터 False라서 한 번도 안 늘어."
+          ],
+          "solution": "30"
+        },
+        "coach": "Unit 23 L6과 같은 모양이에요."
+      },
+      {
+        "n": 7,
+        "type": "concept",
+        "title": "A Time Limit",
+        "goal": "and로 물고기 수와 달 수를 함께 확인하기 · True나 False로 답해",
+        "explain": "Use and to keep going only while both rules are true.",
+        "example": "fish = 40\nmonths = 2\nprint(fish < 100 and months < 2)",
+        "predicts": [
+          {
+            "code": "fish = 40\nmonths = 1\nprint(fish < 100 and months < 2)",
+            "inputs": [],
+            "expected": "True"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "물고기가 상한에 닿았어. 무엇이 나올까?",
+          "code": "fish = 100\nmonths = 1\nprint(fish < 100 and months < 2)",
+          "inputs": [],
+          "expected": "False",
+          "hints": [
+            "100 < 100은 True일까?",
+            "하나가 False라서 False야."
+          ],
+          "solution": "False"
+        },
+        "coach": "L9에서 이 조건을 while에 써요. Unit 23 L9와 같아요."
+      },
+      {
+        "n": 8,
+        "type": "combo",
+        "title": "Up to the Limit",
+        "goal": "두 배로 늘다가 상한에서 멈추기",
+        "intro": "두 배로 한 뒤 50을 넘으면 50으로 맞춰. fish가 어떻게 바뀌는지 따라가 봐.",
+        "code": "fish = 15\nwhile fish < 50:\n    fish = fish * 2\n    if fish > 50:\n        fish = 50\nprint(fish)",
+        "inputs": [],
+        "expected": "50",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "fish": "15"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "fish": "15"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "fish": "30"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 4,
+            "vars": {
+              "fish": "30"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "fish": "30"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "fish": "60"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 4,
+            "vars": {
+              "fish": "60"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 5,
+            "vars": {
+              "fish": "50"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 2,
+            "vars": {
+              "fish": "50"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 6,
+            "vars": {
+              "fish": "50"
+            },
+            "output": "50",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "10에서 시작하면?",
+          "code": "fish = 10\nwhile fish < 50:\n    fish = fish * 2\n    if fish > 50:\n        fish = 50\nprint(fish)",
+          "inputs": [],
+          "expected": "50",
+          "hints": [
+            "10, 20, 40, 80…",
+            "80은 50을 넘어서 50이 돼."
+          ],
+          "solution": "50"
+        },
+        "coach": "L4의 상한 if를 while 안에 넣었어요. 60이 되었다가 50으로 맞춰지는 순간을 봐 주세요."
+      },
+      {
+        "n": 9,
+        "type": "combo",
+        "title": "Two Months Only",
+        "goal": "물고기 수와 달 수 두 조건으로 멈추기",
+        "intro": "물고기가 100보다 적고, 달 수가 2보다 적은 동안만 두 배로 해.",
+        "code": "fish = 10\nmonths = 0\nwhile fish < 100 and months < 2:\n    fish = fish * 2\n    months += 1\nprint(fish)",
+        "inputs": [],
+        "expected": "40",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "fish": "10"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "fish": "10",
+              "months": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "fish": "10",
+              "months": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "fish": "20",
+              "months": "0"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 5,
+            "vars": {
+              "fish": "20",
+              "months": "1"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "fish": "20",
+              "months": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "fish": "40",
+              "months": "1"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 5,
+            "vars": {
+              "fish": "40",
+              "months": "2"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "fish": "40",
+              "months": "2"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 6,
+            "vars": {
+              "fish": "40",
+              "months": "2"
+            },
+            "output": "40",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "3달까지 하면?",
+          "code": "fish = 10\nmonths = 0\nwhile fish < 100 and months < 3:\n    fish = fish * 2\n    months += 1\nprint(fish)",
+          "inputs": [],
+          "expected": "80",
+          "hints": [
+            "10, 20, 40, … 다음은?",
+            "80이야."
+          ],
+          "solution": "80"
+        },
+        "coach": "L7의 and를 while에 썼어요. 40에서 멈추는 이유는 달 수 규칙이에요."
+      },
+      {
+        "n": 10,
+        "type": "mission",
+        "title": "Mission: The Pond Model",
+        "goal": "빠진 쌍점을 고치고, 상한을 넘으면 맞추는 한 줄 쓰기",
+        "parts": [
+          {
+            "id": "a",
+            "kind": "bug",
+            "title": "Missing Colon",
+            "guide": "물고기가 80마리가 될 때까지 몇 달인지 세는데 SyntaxError가 나. while 줄을 L6과 비교해 봐.",
+            "code": "fish = 10\nmonths = 0\nwhile fish < 80\n    fish = fish * 2\n    months += 1\nprint(months)",
+            "inputs": [],
+            "expected": "3",
+            "hints": [
+              "while 줄 끝에는 무엇이 있어야 하지?",
+              "while fish < 80 끝에 :를 붙여."
+            ],
+            "solution": "fish = 10\nmonths = 0\nwhile fish < 80:\n    fish = fish * 2\n    months += 1\nprint(months)"
+          },
+          {
+            "id": "b",
+            "kind": "blank",
+            "title": "Full Pond",
+            "guide": "10마리가 상한 100마리에 닿을 때까지 몇 달인지 세어 봐. 빈칸(___) 줄에 물고기 수를 상한으로 맞추는 한 줄을 써 봐. 빈칸 줄을 먼저 쓰고 실행해 봐.",
+            "code": "fish = 10\ncap = 100\nmonths = 0\nwhile fish < cap:\n    fish = fish * 2\n    if fish > cap:\n        ___\n    months += 1\nprint(months, fish)",
+            "inputs": [],
+            "expected": "4 100",
+            "hints": [
+              "물고기가 cap을 넘었으니 cap으로 맞춰야 해.",
+              "fish = ___ 모양이야."
+            ],
+            "solution": "fish = 10\ncap = 100\nmonths = 0\nwhile fish < cap:\n    fish = fish * 2\n    if fish > cap:\n        fish = cap\n    months += 1\nprint(months, fish)"
+          }
+        ],
+        "celebrate": "연못 모델 완성! 4달 만에 100마리로 가득 찼어. 시작 수를 5로 바꾸면 몇 달일지 예측하고 돌려 봐!",
+        "coach": "a는 실제로 SyntaxError가 나요. b가 끝나면 fish = 10을 5로 바꿔 실험해 보게 해 주세요(정답 5달)."
+      }
+    ]
+  },
+  {
+    "id": "unit35",
+    "number": 35,
+    "title": "My Camp Lab",
+    "titleKo": "나의 캠프 연구소",
+    "subject": "My Data",
+    "concepts": [
+      "sum and count",
+      "adding with a dictionary",
+      "days that reach the goal",
+      "two goals with and",
+      "the best day"
+    ],
+    "theme": {
+      "main": "#2e1f45",
+      "accent": "#ffd08a",
+      "soft": "#45306a"
+    },
+    "words": {
+      "activities": [
+        "things you do",
+        "활동들"
+      ],
+      "activity": [
+        "a thing you do",
+        "활동"
+      ],
+      "activity's": [
+        "belonging to the activity",
+        "활동의"
+      ],
+      "everything": [
+        "all things",
+        "모든 것"
+      ],
+      "kept": [
+        "held on to",
+        "간직했다, 기록했다"
+      ],
+      "tent": [
+        "a cloth house for camping",
+        "텐트"
+      ],
+      "today": [
+        "this day",
+        "오늘"
+      ],
+      "today's": [
+        "of this day",
+        "오늘의"
+      ]
+    },
+    "levels": [
+      {
+        "n": 0,
+        "type": "warmup",
+        "title": "Warm-up: Scores, Loops, Data",
+        "goal": "딕셔너리 누적, while 조건, 평균 순서",
+        "items": [
+          {
+            "kind": "predict",
+            "from": "unit32",
+            "code": "scores = {\"red\": 0}\nfor t in [\"red\", \"red\"]:\n    scores[t] += 10\nprint(scores[\"red\"])",
+            "inputs": [],
+            "expected": "20"
+          },
+          {
+            "kind": "predict",
+            "from": "unit34",
+            "code": "fish = 40\nprint(fish < 100 and fish > 30)",
+            "inputs": [],
+            "expected": "True"
+          },
+          {
+            "kind": "order",
+            "from": "unit29",
+            "prompt": "점수의 평균을 보여 주게 놓아 봐. 모두 왼쪽에 맞춰 줘.",
+            "lines": [
+              {
+                "text": "scores = [20, 30, 25]",
+                "indent": 0
+              },
+              {
+                "text": "print(sum(scores) // len(scores))",
+                "indent": 0
+              }
+            ],
+            "inputs": [],
+            "expected": "25"
+          }
+        ],
+        "coach": "시즌 마지막 단원이에요. 지금까지 배운 것을 내 기록에 써 봐요."
+      },
+      {
+        "n": 1,
+        "type": "reading",
+        "title": "Read: My Own Lab",
+        "goal": "내 기록으로 어떤 질문을 풀 수 있는지 생각하기",
+        "paragraphs": [
+          "At camp, you do many things every day. You write code, solve math problems and read books. What if you kept a record of everything you did? Your record could become data for your very own lab.",
+          "Give each activity some points. Coding is 10 points, math is 15 points, and reading is 5 points. A dictionary can hold these points. Then a list can keep your activities for each day, and Python can add up the points.",
+          "Now you can ask your own questions. What is my total for today? On how many days did I reach my goal? Which day was my best day? A scientist starts with a question, and so can you."
+        ],
+        "predict": {
+          "question": "What will you learn about in this story?",
+          "choices": [
+            "How to study your own camp record",
+            "How to pack for camp",
+            "How to build a tent"
+          ],
+          "answer": 0
+        },
+        "numberNotes": [
+          null,
+          {
+            "number": "15",
+            "note": "수학 활동 한 번의 점수"
+          },
+          null
+        ],
+        "keySentences": [
+          "Your record could become data for your very own lab.",
+          "A dictionary can hold these points.",
+          "A scientist starts with a question, and so can you."
+        ],
+        "keyReasons": [
+          "내가 한 일의 기록도 데이터가 될 수 있어.",
+          "활동 이름이 이름표, 점수가 값이야.",
+          "먼저 '내가 알고 싶은 것'을 정하는 게 연구의 시작이야."
+        ],
+        "coach": "활동 점수는 수업용 가상 설정이에요. 캠프에서 실제로 한 활동(수영, 피아노 등)으로 이름표와 점수를 바꿔 실험해 보게 해 주세요."
+      },
+      {
+        "n": 2,
+        "type": "math",
+        "title": "Think: My Points",
+        "goal": "활동 점수의 합·평균·차이 구하기 · 숫자만 입력해 봐 (코딩 10, 수학 15, 독서 5)",
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Today you coded 2 times, did math 1 time and read 1 time. How many points did you get?",
+            "answers": [
+              "40"
+            ],
+            "hint": "코딩 점수를 두 번 더해.",
+            "wrongHints": {
+              "30": "코딩을 2번 했으니 10을 두 번 더해야 해.",
+              "35": "독서 5점도 함께 더해 봐."
+            }
+          },
+          {
+            "id": "q2",
+            "prompt": "Your points for 5 days are 20, 35, 25, 40 and 30. What is the total?",
+            "answers": [
+              "150"
+            ],
+            "hint": "두 개씩 묶어서 더해 봐.",
+            "wrongHints": {
+              "140": "35 + 25 = 60, 20 + 40 + 30 = 90을 더해 봐."
+            }
+          },
+          {
+            "id": "q3",
+            "prompt": "What is the average of those 5 days?",
+            "answers": [
+              "30"
+            ],
+            "hint": "합계를 5로 나눠 봐.",
+            "wrongHints": {
+              "150": "합계 150을 5일로 나눠야 평균이야."
+            }
+          },
+          {
+            "id": "q4",
+            "prompt": "Your goal is 30 points or more. On how many of the 5 days did you reach it?",
+            "answers": [
+              "3"
+            ],
+            "hint": "30, 35, 40을 찾아 봐.",
+            "wrongHints": {
+              "2": "30점 '이상'이니까 딱 30점인 날도 포함해야 해."
+            }
+          },
+          {
+            "id": "q5",
+            "prompt": "What is the difference between your best day, 40, and your lowest day, 20?",
+            "answers": [
+              "20"
+            ],
+            "hint": "40에서 20을 빼 봐.",
+            "wrongHints": {
+              "40": "최고 점수가 아니라 최고와 최저의 차이야."
+            }
+          }
+        ],
+        "coach": "4번은 '이상'에 같은 값도 들어간다는 걸 확인해요."
+      },
+      {
+        "n": 3,
+        "type": "concept",
+        "title": "Sum and Count",
+        "goal": "합계와 날짜 수 구하기",
+        "explain": "sum adds the points, and len counts the days.",
+        "example": "scores = [20, 30, 25]\nprint(sum(scores), len(scores))",
+        "predicts": [
+          {
+            "code": "scores = [20, 30, 25]\nprint(sum(scores) // len(scores))",
+            "inputs": [],
+            "expected": "25"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "최고 점수와 최저 점수는?",
+          "code": "scores = [20, 35, 25]\nprint(max(scores), min(scores))",
+          "inputs": [],
+          "expected": "35 20",
+          "hints": [
+            "가장 큰 수와 가장 작은 수야.",
+            "35와 20이야."
+          ],
+          "solution": "35 20"
+        },
+        "coach": "Unit 10과 Unit 29에서 쓴 내장 함수들을 한 번에 써요."
+      },
+      {
+        "n": 4,
+        "type": "concept",
+        "title": "Points from a Dictionary",
+        "goal": "활동 점수 딕셔너리에서 꺼내 더하기",
+        "explain": "Look up each activity's points, then add them.",
+        "example": "pts = {\"code\": 10, \"math\": 15}\nprint(pts[\"code\"] + pts[\"math\"])",
+        "predicts": [
+          {
+            "code": "pts = {\"code\": 10, \"math\": 15, \"book\": 5}\nprint(pts[\"book\"] * 3)",
+            "inputs": [],
+            "expected": "15"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "코딩 두 번과 독서 한 번이면?",
+          "code": "pts = {\"code\": 10, \"math\": 15, \"book\": 5}\nprint(pts[\"code\"] * 2 + pts[\"book\"])",
+          "inputs": [],
+          "expected": "25",
+          "hints": [
+            "10 × 2에 5를 더해.",
+            "25야."
+          ],
+          "solution": "25"
+        },
+        "coach": "Unit 30의 가격표와 같은 모양이에요."
+      },
+      {
+        "n": 5,
+        "type": "concept",
+        "title": "Days That Reach the Goal",
+        "goal": "목표 점수 이상인 날 찾기",
+        "explain": "Check each day. If the points are at least the goal, show them.",
+        "example": "for s in [15, 25, 30]:\n    if s >= 20:\n        print(s)",
+        "predicts": [
+          {
+            "code": "for s in [30, 10, 35]:\n    if s >= 30:\n        print(s)",
+            "inputs": [],
+            "expected": "30\n35"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "목표 30점 이상인 날만 보여 줘.",
+          "code": "for s in [20, 35, 25, 30]:\n    if s >= 30:\n        print(s)",
+          "inputs": [],
+          "expected": "35\n30",
+          "hints": [
+            "30도 목표 이상이야.",
+            "35와 30이 나와."
+          ],
+          "solution": "35\n30"
+        },
+        "coach": ">= 는 같은 값도 포함해요. 수학 4번과 같은 생각이에요."
+      },
+      {
+        "n": 6,
+        "type": "concept",
+        "title": "Two Goals",
+        "goal": "and로 두 목표를 모두 이뤘는지 확인하기 · True나 False로 답해",
+        "explain": "Use and when you want both goals to be reached.",
+        "example": "code = 3\nmath = 2\nprint(code >= 2 and math >= 2)",
+        "predicts": [
+          {
+            "code": "code = 3\nmath = 1\nprint(code >= 2 and math >= 2)",
+            "inputs": [],
+            "expected": "False"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "둘 중 하나만 이뤄도 되면?",
+          "code": "code = 3\nmath = 1\nprint(code >= 2 or math >= 2)",
+          "inputs": [],
+          "expected": "True",
+          "hints": [
+            "or는 하나만 True여도 돼.",
+            "코딩 목표는 이뤘어."
+          ],
+          "solution": "True"
+        },
+        "coach": "Unit 21의 and, or를 내 목표에 써요."
+      },
+      {
+        "n": 7,
+        "type": "concept",
+        "title": "The Best Day",
+        "goal": "max로 최고 점수 찾기",
+        "explain": "Keep the best score with max, one day at a time.",
+        "example": "best = 10\nfor s in [15, 12]:\n    best = max(best, s)\nprint(best)",
+        "predicts": [
+          {
+            "code": "best = 0\nfor s in [20, 35, 25]:\n    best = max(best, s)\nprint(best)",
+            "inputs": [],
+            "expected": "35"
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "최고 점수가 몇 번째 날일까? (0번부터)",
+          "code": "scores = [20, 35, 25]\nprint(scores.index(max(scores)))",
+          "inputs": [],
+          "expected": "1",
+          "hints": [
+            "최고 점수는 35야.",
+            "35는 1번 칸에 있어."
+          ],
+          "solution": "1"
+        },
+        "coach": "Unit 24, 27, 29에서 쓴 최고 기록 패턴이에요."
+      },
+      {
+        "n": 8,
+        "type": "combo",
+        "title": "Today's Points",
+        "goal": "오늘 한 활동의 점수 더하기",
+        "intro": "act가 바뀔 때마다 그 활동의 점수를 total에 더해.",
+        "code": "pts = {\"code\": 10, \"book\": 5}\ntotal = 0\nfor act in [\"code\", \"book\", \"code\"]:\n    total += pts[act]\nprint(total)",
+        "inputs": [],
+        "expected": "25",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "pts": "{'code': 10, 'book': 5}"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "pts": "{'code': 10, 'book': 5}",
+              "total": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "pts": "{'code': 10, 'book': 5}",
+              "total": "0",
+              "act": "code"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "pts": "{'code': 10, 'book': 5}",
+              "total": "10",
+              "act": "code"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "pts": "{'code': 10, 'book': 5}",
+              "total": "10",
+              "act": "book"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "pts": "{'code': 10, 'book': 5}",
+              "total": "15",
+              "act": "book"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 3,
+            "vars": {
+              "pts": "{'code': 10, 'book': 5}",
+              "total": "15",
+              "act": "code"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "pts": "{'code': 10, 'book': 5}",
+              "total": "25",
+              "act": "code"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 5,
+            "vars": {
+              "pts": "{'code': 10, 'book': 5}",
+              "total": "25",
+              "act": "code"
+            },
+            "output": "25",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "독서, 독서, 코딩이면?",
+          "code": "pts = {\"code\": 10, \"book\": 5}\ntotal = 0\nfor act in [\"book\", \"book\", \"code\"]:\n    total += pts[act]\nprint(total)",
+          "inputs": [],
+          "expected": "20",
+          "hints": [
+            "5 + 5 + 10이야.",
+            "20이야."
+          ],
+          "solution": "20"
+        },
+        "coach": "Unit 30 L8과 같은 모양이에요. 가격표가 점수표가 됐어요."
+      },
+      {
+        "n": 9,
+        "type": "combo",
+        "title": "Days to the Goal",
+        "goal": "목표 점수에 닿을 때까지 며칠 걸리는지 세기",
+        "intro": "날마다 점수를 total에 더하고 i를 1 늘려. total이 25 이상이 되면 멈춰.",
+        "code": "pts = [10, 15, 20]\ntotal = 0\ni = 0\nwhile total < 25:\n    total += pts[i]\n    i += 1\nprint(i)",
+        "inputs": [],
+        "expected": "2",
+        "trace": [
+          {
+            "line": 1,
+            "vars": {
+              "pts": "[10, 15, 20]"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 2,
+            "vars": {
+              "pts": "[10, 15, 20]",
+              "total": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 3,
+            "vars": {
+              "pts": "[10, 15, 20]",
+              "total": "0",
+              "i": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "pts": "[10, 15, 20]",
+              "total": "0",
+              "i": "0"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 5,
+            "vars": {
+              "pts": "[10, 15, 20]",
+              "total": "10",
+              "i": "0"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 6,
+            "vars": {
+              "pts": "[10, 15, 20]",
+              "total": "10",
+              "i": "1"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 4,
+            "vars": {
+              "pts": "[10, 15, 20]",
+              "total": "10",
+              "i": "1"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 5,
+            "vars": {
+              "pts": "[10, 15, 20]",
+              "total": "25",
+              "i": "1"
+            },
+            "output": "",
+            "ask": true
+          },
+          {
+            "line": 6,
+            "vars": {
+              "pts": "[10, 15, 20]",
+              "total": "25",
+              "i": "2"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 4,
+            "vars": {
+              "pts": "[10, 15, 20]",
+              "total": "25",
+              "i": "2"
+            },
+            "output": "",
+            "ask": false
+          },
+          {
+            "line": 7,
+            "vars": {
+              "pts": "[10, 15, 20]",
+              "total": "25",
+              "i": "2"
+            },
+            "output": "2",
+            "ask": false
+          }
+        ],
+        "challenge": {
+          "kind": "predict",
+          "prompt": "목표가 40이면 i는?",
+          "code": "pts = [10, 15, 20]\ntotal = 0\ni = 0\nwhile total < 40:\n    total += pts[i]\n    i += 1\nprint(i)",
+          "inputs": [],
+          "expected": "3",
+          "hints": [
+            "10, 25, 45로 커져.",
+            "세 번째 날에 40을 넘어."
+          ],
+          "solution": "3"
+        },
+        "coach": "Unit 18의 while 횟수 세기와 Unit 7의 리스트 번호를 합쳤어요."
+      },
+      {
+        "n": 10,
+        "type": "mission",
+        "title": "Mission: My Lab Report",
+        "goal": "덮어쓰기 버그를 고치고, 점수를 더하는 한 줄 쓰기",
+        "parts": [
+          {
+            "id": "a",
+            "kind": "bug",
+            "title": "Only the Last One",
+            "guide": "오늘 활동 네 개의 점수를 더했는데 5가 나와. 에러는 없어. 마지막 활동 점수만 남은 것 같아. 더하는 줄을 확인해 봐.",
+            "code": "pts = {\"code\": 10, \"math\": 15, \"book\": 5}\ntotal = 0\nfor act in [\"code\", \"math\", \"code\", \"book\"]:\n    total = pts[act]\nprint(total)",
+            "inputs": [],
+            "expected": "40",
+            "hints": [
+              "= 는 상자의 값을 바꿔치기해. 더하려면 무엇을 써야 하지?",
+              "total = 을 total += 로 고쳐."
+            ],
+            "solution": "pts = {\"code\": 10, \"math\": 15, \"book\": 5}\ntotal = 0\nfor act in [\"code\", \"math\", \"code\", \"book\"]:\n    total += pts[act]\nprint(total)"
+          },
+          {
+            "id": "b",
+            "kind": "blank",
+            "title": "My Day in Numbers",
+            "guide": "오늘 한 활동 다섯 개의 총점과 코딩 횟수를 구해. 빈칸(___) 줄에 활동 점수를 total에 더하는 한 줄을 써 봐. 빈칸 줄을 먼저 쓰고 실행해 봐.",
+            "code": "pts = {\"code\": 10, \"math\": 15, \"book\": 5}\nlog = [\"code\", \"book\", \"math\", \"code\", \"code\"]\ntotal = 0\ncodes = 0\nfor act in log:\n    ___\n    if act == \"code\":\n        codes += 1\nprint(total, codes)",
+            "inputs": [],
+            "expected": "50 3",
+            "hints": [
+              "활동 이름 act에 맞는 점수를 pts에서 꺼내 total에 더해.",
+              "total += pts[___] 모양이야."
+            ],
+            "solution": "pts = {\"code\": 10, \"math\": 15, \"book\": 5}\nlog = [\"code\", \"book\", \"math\", \"code\", \"code\"]\ntotal = 0\ncodes = 0\nfor act in log:\n    total += pts[act]\n    if act == \"code\":\n        codes += 1\nprint(total, codes)"
+          }
+        ],
+        "celebrate": "나만의 연구소 완성! 오늘 50점, 코딩은 세 번이야. 이제 pts와 log를 내 진짜 기록으로 바꿔서 나만의 질문을 풀어 봐!",
+        "coach": "a는 Unit 19 미션과 같은 덮어쓰기 버그예요. 마지막으로 예훈이가 직접 '내가 알고 싶은 것'을 하나 정해 보게 해 주세요."
+      }
+    ]
   }
 ];
