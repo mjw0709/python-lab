@@ -209,6 +209,15 @@
     .continue-label { font-size:.85rem; font-weight:800; opacity:.85; }
     .continue-title { font-size:1.15rem; font-weight:800; margin-top:2px; }
     .continue-sub { font-size:.92rem; font-weight:600; opacity:.85; }
+    .season { margin-top:14px; }
+    .season-head { display:flex; align-items:center; gap:10px; cursor:pointer; list-style:none; padding:12px 14px; border-radius:14px;
+      background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); font-weight:800; }
+    .season-head::-webkit-details-marker { display:none; }
+    .season-head::before { content:'▶'; font-size:.75rem; opacity:.8; transition:transform .15s; }
+    .season[open] > .season-head::before { transform:rotate(90deg); }
+    .season-name { flex:1; }
+    .season-range, .season-count { font-size:.85rem; opacity:.75; font-weight:700; }
+    .season[open] > .unit-tiles { margin-top:10px; }
     .unit-tiles { display:grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap:10px; }
     .unit-tile { position:relative; border-radius:14px; padding:10px 11px 11px; border:2px solid transparent; cursor:pointer;
       text-align:left; font-family: var(--font-sans); display:flex; flex-direction:column; gap:6px; min-height:104px;
@@ -2816,6 +2825,7 @@
         return null;
       }
 
+      const plOpenSeasons = {};   // 시즌을 직접 펴거나 접으면 화면을 다시 그려도 그대로 둠
       function renderMainScreen() {
         applyTheme({ main: '#071026', accent: '#ffc94a', soft: '#101f44' }, true);
         const root = document.getElementById('appRoot');
@@ -2837,7 +2847,7 @@
           '</header>' +
           colabBannerHtml() +
           '<div id="continueSlot"></div>' +
-          '<section class="unit-tiles" id="unitGrid"></section>';
+          '<div id="seasonSlot"></div>';
 
         const cont = findContinue(list.filter(function (u) { try { validateUnit(u); return true; } catch (e) { return false; } }));
         if (cont) {
@@ -2860,8 +2870,41 @@
           document.getElementById('continueSlot').appendChild(cbtn);
         }
 
-        const grid = document.getElementById('unitGrid');
+        // 시즌별로 묶어서 보여 줌: 지금 하는 시즌만 펼치고 나머지는 접어 둠
+        const SEASONS = [
+          { from: 1, to: 20, name: '시즌 1 · 문법 배우기' },
+          { from: 21, to: 25, name: '시즌 2 · 규칙 만들기' },
+          { from: 26, to: 30, name: '시즌 3 · 여러 주제에 연결하기' },
+          { from: 31, to: 9999, name: '시즌 4 · 캠프 종합' }
+        ];
+        const slot = document.getElementById('seasonSlot');
+        const seasonOf = function (unit) {
+          const n = Number(unit && unit.number);
+          for (let i = 0; i < SEASONS.length; i++) { if (n >= SEASONS[i].from && n <= SEASONS[i].to) return i; }
+          return SEASONS.length - 1;
+        };
+        let activeSeason = cont ? seasonOf(cont.unit) : 0;
+        const groups = SEASONS.map(function () { return []; });
+        list.forEach(function (unit) { groups[seasonOf(unit)].push(unit); });
+        const grids = [];
+        groups.forEach(function (units, i) {
+          if (!units.length) { grids.push(null); return; }
+          let doneUnits = 0;
+          units.forEach(function (u) { try { const r = getRegularLevels(u).length; if (r > 0 && countCompletedLevels(u) === r) doneUnits++; } catch (e) {} });
+          const isOpen = (typeof plOpenSeasons === 'object' && plOpenSeasons[i] !== undefined) ? plOpenSeasons[i] : (i === activeSeason);
+          const det = document.createElement('details');
+          det.className = 'season';
+          if (isOpen) det.open = true;
+          det.innerHTML = '<summary class="season-head"><span class="season-name">' + esc(SEASONS[i].name) + '</span>' +
+            '<span class="season-range">Unit ' + units[0].number + '~' + units[units.length - 1].number + '</span>' +
+            '<span class="season-count">' + doneUnits + ' / ' + units.length + '</span></summary>' +
+            '<section class="unit-tiles"></section>';
+          det.addEventListener('toggle', function () { plOpenSeasons[i] = det.open; });
+          slot.appendChild(det);
+          grids.push(det.querySelector('.unit-tiles'));
+        });
         list.forEach(function (unit) {
+          const grid = grids[seasonOf(unit)];
           try {
             validateUnit(unit);
             const t = unit.theme || { main: '#0b1a3a', accent: '#ffc94a', soft: '#1c3366' };
